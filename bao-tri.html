@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
     <title>Chùa Vĩnh Hưng - Đang Trùng Tu & Nâng Cấp</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -52,31 +53,12 @@
             border: 1px solid rgba(245, 158, 11, 0.3);
             box-shadow: 0 20px 40px rgba(120, 53, 15, 0.1);
         }
+        @media (prefers-reduced-motion: reduce) { .floating, .animate-pulse { animation:none!important } }
     </style>
-    <!-- Đoạn code tự động chuyển về trang chủ khi tắt bảo trì -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const firebaseConfig = {
-                databaseURL: "https://chuavinhhung-web-default-rtdb.asia-southeast1.firebasedatabase.app"
-            };
-            if (!firebase.apps.length) {
-                firebase.initializeApp(firebaseConfig);
-            }
-
-            // Lắng nghe trạng thái bảo trì thời gian thực
-            firebase.database().ref('settings/maintenance_mode').on('value', (snapshot) => {
-                const isMaintenance = snapshot.val() === true;
-                
-                // Nếu trạng thái đổi thành false (Đã tắt bảo trì) -> Tự động quay về index.html
-                if (!isMaintenance) {
-                    window.location.href = 'index.html';
-                }
-            });
-        });
-    </script>
-
+    <!-- Dùng cùng quy tắc tên miền và công tắc với trang chủ. -->
+    <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script defer src="js/maintenance-config.js?v=3"></script>
 </head>
 <body class="h-full flex flex-col justify-between min-h-screen selection:bg-amber-400 selection:text-amber-950">
 
@@ -88,7 +70,7 @@
     <header class="relative z-10 w-full py-6 px-6 sm:px-12 flex justify-between items-center max-w-7xl mx-auto">
         <div class="flex items-center space-x-3">
             <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-white shadow-md lotus-glow border-2 border-amber-600 overflow-hidden p-1">
-                <img src="images/logo.png" alt="Logo Chùa Vĩnh Hưng" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/e11d48/ffffff?text=VH'">
+                <img src="images/logo.png" alt="Logo Chùa Vĩnh Hưng" class="w-full h-full object-contain" onerror="this.onerror=null;this.parentElement.hidden=true;this.parentElement.style.display='none'">
             </div>
             <div>
                 <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-900">CHÙA VĨNH HƯNG</h1>
@@ -136,9 +118,7 @@
     <footer class="relative z-10 py-6 px-6 text-center text-xs text-amber-900/70 border-t border-amber-300/40 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>&copy; 2026 Chùa Vĩnh Hưng. Nguyện đem công đức này hướng về khắp tất cả.</p>
         <div class="flex space-x-4 text-amber-800">
-            <a href="#" class="hover:text-amber-600 transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f text-base"></i></a>
-            <a href="#" class="hover:text-amber-600 transition" aria-label="YouTube"><i class="fa-brands fa-youtube text-base"></i></a>
-            <a href="#" class="hover:text-amber-600 transition" aria-label="Location"><i class="fa-solid fa-location-dot text-base"></i></a>
+            <a href="lien-he.html" class="inline-flex items-center gap-2 min-h-11 hover:text-amber-600 transition"><i class="fa-solid fa-location-dot text-base" aria-hidden="true"></i> Liên hệ chùa</a>
         </div>
     </footer>
 
