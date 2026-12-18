@@ -548,8 +548,8 @@ select,form input,textarea{font:inherit;color:var(--ink);background:white;border
 .cinema{padding-top:64px}
 .cinema h2,.cinema a{color:white;margin:14px 24px 0}
 .cinema a{margin:0 24px 12px;color:#ffdc98}
-.columns,.visit,#lich-su{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:clamp(30px,4vw,62px);margin-top:34px}
-.qa,.stats,.visit{border:1px solid var(--line);background:white;border-radius:16px}
+.columns,#visit,#lich-su{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:clamp(30px,4vw,62px);margin-top:34px}
+.qa,.stats,#visit{border:1px solid var(--line);background:white;border-radius:16px}
 .qa{margin-top:14px;transition:border-color .2s}
 .qa summary{cursor:pointer;list-style:none;padding:21px 24px}
 .qa summary::-webkit-details-marker{display:none}
@@ -574,7 +574,7 @@ form label{display:block;font-weight:700;margin:13px 0}
 form input,form select,textarea{display:block;width:100%;margin-top:5px;font-weight:400}
 form p{margin:12px 0;font-size:15px}
 #notice,#status{color:var(--wine)}
-.visit{grid-template-columns:minmax(330px,2fr) minmax(0,3fr);gap:0;overflow:hidden}
+#visit{grid-template-columns:minmax(330px,2fr) minmax(0,3fr);gap:0;overflow:hidden}
 .contact-list{padding:clamp(26px,3vw,46px)}
 .info{margin-top:22px;align-items:flex-start;font-size:17px;overflow-wrap:anywhere}
 .contact-action{display:block;color:var(--wine);font-weight:800;overflow-wrap:anywhere}
@@ -626,7 +626,7 @@ form p{margin:12px 0;font-size:15px}
 .stats .line{flex-wrap:wrap;gap:4px}
 }
 @media(max-width:759px){
-.columns,.visit,#lich-su{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+.columns,#visit,#lich-su{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
 #tools{gap:10px;padding:14px 0;margin-top:0}
 #tools .search,#tools .search:first-child{width:100%;flex:auto}
 #tools .section-title{font-size:21px}
@@ -650,7 +650,7 @@ form p{margin:12px 0;font-size:15px}
 .tabs button{gap:5px}
 .stage{padding-left:21px}
 .contact-list .btn{width:100%}
-.visit{gap:0}
+#visit{gap:0}
 .map-panel{min-height:310px}
 .networks,#channels{display:grid;grid-template-columns:1fr;gap:9px}
 #channels a svg:last-child{margin-left:auto}
@@ -1403,7 +1403,7 @@ form p{margin:12px 0;font-size:15px}
         const map=external(data.map),frame=id('map-area').querySelector('iframe');
         const destination=encodeURIComponent('Chùa Vĩnh Hưng, '+address);
         if(frame||address){
-            const live=frame||make('iframe');live.title='Vị trí Chùa Vĩnh Hưng';live.allowFullscreen=true;
+            const live=frame?.cloneNode(false)||make('iframe');live.title='Vị trí Chùa Vĩnh Hưng';live.allowFullscreen=true;
             if(!frame)live.src='https://www.google.com/maps?q='+destination+'&output=embed';
             right.append(live);
         }else right.append(photo('images/ngoichua3.jpg','Chùa Vĩnh Hưng'));
