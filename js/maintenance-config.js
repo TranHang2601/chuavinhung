@@ -8,9 +8,11 @@
     if (!['https:', 'http:'].includes(page.protocol) || page.port ||
         page.hostname.toLowerCase() !== OFFICIAL_HOST.trim().toLowerCase()) return;
 
-    const home = /^\/(?:index(?:\.html)?)?$/.test(page.pathname);
-    const maintenance = /^\/bao-tri(?:\.html)?$/.test(page.pathname);
-    if ((!home && !maintenance) || window.vinhhungMaintenanceConfigLoaded) return;
+    let path = page.pathname;
+    try { path = decodeURIComponent(path); } catch {}
+    path = path.replace(/\/+$/, '').toLowerCase();
+    if (/(?:^|\/)admin(?:\.html|\/|$)/.test(path) || window.vinhhungMaintenanceConfigLoaded) return;
+    const maintenance = /^\/bao-tri(?:\.html)?$/.test(path);
     window.vinhhungMaintenanceConfigLoaded = true;
 
     const databaseURL = 'https://chuavinhhung-web-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -18,7 +20,7 @@
     let navigating = false, live = false, pending = false, pollId = null, timeoutId;
     function apply(value) {
         if (navigating) return;
-        const target = home && value === true ? '/bao-tri.html'
+        const target = !maintenance && value === true ? '/bao-tri.html'
             : maintenance && (value === false || value === null) ? '/' : '';
         if (target) {
             navigating = true;
@@ -48,14 +50,18 @@
     function fallback() {
         live = false;
         clearTimeout(timeoutId);
-        if (pollId === null) pollId = setInterval(check, 30000);
+        if (pollId === null) pollId = setInterval(check, 15000);
         check();
     }
+    window.addEventListener('online',check);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+    window.addEventListener('pageshow',e=>{if(e.persisted)fallback();});
+    function connect() {
     try {
         const sdk = window.firebase;
         if (!sdk?.database) { fallback(); return; }
         if (!sdk.apps.length) sdk.initializeApp({databaseURL});
-        timeoutId = setTimeout(fallback, 4500);
+        timeoutId = setTimeout(fallback, 3200);
         sdk.database().ref(key).on('value', snap => {
             live = true;
             clearTimeout(timeoutId);
@@ -63,4 +69,9 @@
             apply(snap.val());
         }, fallback);
     } catch { fallback(); }
+    }
+    if(document.readyState==='loading'){
+        document.addEventListener('DOMContentLoaded',connect,{once:true});
+        setTimeout(check,1800);
+    }else connect();
 })();
