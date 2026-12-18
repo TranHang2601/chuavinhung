@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-vh-home data-vh-version="4">
+<html lang="vi" data-vh-home data-vh-version="5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -343,14 +343,21 @@ h1 { color:#fffaf1; font-size:clamp(60px,6.15vw,91px); letter-spacing:-.046em; t
 .gallery-controls button { width:44px; height:44px; background:#24151045; backdrop-filter:blur(8px); border-radius:50%; border:1px solid #fff9 }
 .gallery-controls .icon { width:18px }
 /* Ba biểu mẫu */
-.forms { position:relative; z-index:1; display:grid; grid-template-columns:.74fr repeat(3,1fr); background:#fffdf9; border-radius:17px; box-shadow:0 12px 36px #5d311413,0 1px 3px #6d42131c; margin-top:-53px }
+.forms { position:relative; z-index:1; display:grid; grid-template-columns:19.8% minmax(0,1fr); background:#fffdf9; border-radius:17px; box-shadow:0 12px 36px #5d311413,0 1px 3px #6d42131c; margin-top:-53px }
 .reg-heading { color:#ffdf9f; background:linear-gradient(110deg,#692225,#863637); border-radius:17px 0 0 17px; display:flex; align-items:center; position:relative; isolation:isolate; padding:25px 0 25px clamp(22px,2.5vw,48px); overflow:hidden }
 .reg-heading h2 { font-size:clamp(23px,1.95vw,30px); color:inherit; line-height:1.28; letter-spacing:-.015em }
 .reg-heading h2 span { display:block }
 .reg-heading svg { position:absolute; width:167px; height:120px; bottom:-12px; right:-50px; z-index:-1; color:#ffe2a524; stroke:currentColor; stroke-width:.38; fill:none }
 .reg { display:flex; align-items:center; padding:18px clamp(20px,2.25vw,35px); gap:clamp(12px,1.1vw,20px); text-align:left; position:relative; border-radius:0; color:var(--deep); transition:background .2s }
-.reg:last-child { border-radius:0 17px 17px 0 }
-.reg+.reg::before { content:""; position:absolute; inset:25% auto 25% 0; width:1px; background:var(--line) }
+.reg-panel { display:grid; min-width:0; overflow:hidden; border-radius:0 17px 17px 0 }
+.reg-options { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column }
+.reg-options .reg:focus-visible,#reg-retry:focus-visible { outline-offset:-3px }
+.reg-feedback { display:flex; flex-wrap:wrap; gap:6px 15px; align-items:center; justify-content:center; padding:18px 20px; color:var(--soft); line-height:1.5; text-align:center; font-size:16px; font-weight:600 }
+.reg-options:not([hidden])+.reg-feedback { border-top:1px solid var(--line); padding-block:6px; font-size:14px }
+#reg-status { text-wrap:balance }
+#reg-retry { font-weight:800; font-size:14px; color:var(--wine); background:#f8efdf; border-radius:8px; padding:8px 18px; min-height:44px }
+#reg-retry:hover { background:#f1dfbf }
+.reg:not([hidden])~.reg::before { content:""; position:absolute; inset:25% auto 25% 0; width:1px; background:var(--line) }
 .reg .emblem,.reg-info { flex:none }
 .emblem { width:58px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; color:var(--wine); background:#f8efdf }
 .emblem .icon { width:34px; height:34px; stroke-width:1.23 }
@@ -359,8 +366,6 @@ h1 { color:#fffaf1; font-size:clamp(60px,6.15vw,91px); letter-spacing:-.046em; t
 .reg-state { font-size:13px; line-height:1.45; color:#6c5f55; font-weight:600; display:flex; align-items:center; gap:7px; margin-top:5px }
 .reg-state::before { content:""; width:6px; height:6px; border-radius:50%; background:#b27a2e }
 [data-state=open] .reg-state::before { background:#44805e }
-[data-state=closed] .reg-state { color:#8d3835 }
-[data-state=closed] .reg-state::before { background:#a34343 }
 .reg>.icon { color:var(--bronze); margin-left:auto }
 /* Tin tức */
 #tin-tuc { padding-top:clamp(52px,4.75vw,78px) }
@@ -414,7 +419,35 @@ h1 { color:#fffaf1; font-size:clamp(60px,6.15vw,91px); letter-spacing:-.046em; t
 html.has-dialog { overflow:hidden; overscroll-behavior:none }
 dialog { position:fixed; padding:0; inset:0; max-width:calc(100% - 32px); max-height:94vh; max-height:94dvh; margin:auto; border:0; border-radius:18px; color:var(--ink); background:#fffdfa; box-shadow:0 20px 90px #31171140; overscroll-behavior:contain }
 dialog::backdrop { background:#2116159c; backdrop-filter:blur(4px) }
-.form-box { width:800px; height:90vh; height:90dvh }
+/* Biểu mẫu nhúng có tiêu đề và nút đóng riêng để dễ dùng khi cuộn. */
+.form-box { width:856px; height:92vh; height:92dvh }
+.form-box .dlg-heading { display:flex; justify-content:space-between; align-items:center; flex:none; gap:12px;
+    padding:17px 24px 17px 32px; border-bottom:1px solid #ead7bd; position:relative; isolation:isolate;
+    background:linear-gradient(117deg,#fff9ef,#ffefdb 67%,#fce3be); overflow:hidden }
+.form-box .dlg-heading h2 { font-size:28px; line-height:1.3; text-wrap:balance; letter-spacing:-.025em }
+.form-box .dlg-heading .temple-name { display:flex; align-items:center; gap:8px; color:#925d2b; font-size:11px;
+    font-weight:800; text-transform:uppercase; letter-spacing:.16em; margin-bottom:5px }
+.form-box .dlg-heading .temple-name .icon { width:22px; height:22px; stroke-width:1.2 }
+.form-box .dlg-heading .round { background:#fffaf0e8; color:var(--wine); border:1px solid #d9bda5 }
+.form-box .dlg-heading .round:hover { background:#fff; box-shadow:0 4px 12px #69222516 }
+.form-box .dlg-heading .panorama { position:absolute; inset:0 0 0 auto; width:55%; z-index:-1;
+    mask-image:linear-gradient(to right,transparent,#000 44%,#000 80%,#0004); pointer-events:none }
+.panorama>svg { position:absolute; right:0; bottom:-1px; height:67%; width:100% }
+.panorama>svg+svg { height:95%; width:auto; right:16% }
+@media (max-width:680px) {
+    .form-box .dlg-heading { padding:12px 16px }
+    .form-box .dlg-heading h2 { font-size:clamp(18px,5.3vw,23px) }
+    .form-box .dlg-heading .temple-name { font-size:10px; margin-bottom:3px }
+    .form-box .dlg-heading .temple-name .icon { width:19px; height:19px }
+    .form-box .dlg-heading .panorama { width:46% }
+    .panorama>svg+svg { height:80%; right:22% }
+}
+@media (max-width:532px) { .form-box .panorama { display:none } }
+@media (max-height:510px) {
+    .form-box .dlg-heading { padding:6px 16px }
+    .form-box .dlg-heading .temple-name { display:none }
+    .form-box .dlg-heading h2 { font-size:18px }
+}
 .form-box[open] { display:flex; flex-direction:column }
 .form-box iframe { flex:1; min-height:0; width:100%; background:white }
 #closedFormModal { text-align:center; width:430px; padding:32px }
@@ -436,7 +469,8 @@ dialog::backdrop { background:#2116159c; backdrop-filter:blur(4px) }
     :root { --gutter:4.4vw; --bar:76px; --gap:21px }
     .brand { font-size:22px; gap:9px }
     .seal,.real-logo { width:43px }
-    .forms { grid-template-columns:.73fr 1fr 1fr 1.09fr }
+    .forms { grid-template-columns:19.1% minmax(0,1fr) }
+    .reg-options[data-count="3"] { grid-template-columns:1fr 1fr 1.09fr }
     .reg { padding:18px; gap:12px }
     .emblem { width:50px }
     .emblem .icon { width:30px; height:30px }
@@ -449,14 +483,16 @@ dialog::backdrop { background:#2116159c; backdrop-filter:blur(4px) }
     .hero-text { width:90% }
     .invocation { font-size:13px }
     .gallery-controls { bottom:72px }
-    .forms { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:-40px }
+    .forms { grid-template-columns:1fr; margin-top:-40px }
+    .reg-options[data-count="3"] { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .reg-panel { border-radius:0 0 17px 17px }
+    .reg-feedback { min-height:90px }
     .reg-heading { grid-column:1/-1; border-radius:17px 17px 0 0; justify-content:center; padding:12px }
     .reg-heading h2 { font-size:20px }
     .reg-heading h2 span { display:inline }
     .reg-heading svg { display:none }
     .reg { padding:20px 12px; justify-content:center }
     .reg>.icon { display:none }
-    .reg:last-child,.reg { border-radius:0 0 14px 14px }
     .news-track { --cols:2 }
     .section-head { margin-bottom:24px }
     .about { gap:36px; grid-template-columns:1fr 1.2fr }
@@ -491,8 +527,15 @@ dialog::backdrop { background:#2116159c; backdrop-filter:blur(4px) }
     .reg-heading { border-radius:14px 14px 0 0; padding:11px }
     .reg-heading h2 { font-size:18px }
     .reg { flex-direction:column; text-align:center; padding:17px 0; gap:8px; justify-content:start }
-    .reg+.reg::before { inset:19% auto 19% 0 }
+    .reg:not([hidden])~.reg::before { inset:19% auto 19% 0 }
     .reg-info { max-width:100% }
+    .reg-feedback { font-size:15px; min-height:105px }
+    .reg-options:not([hidden])+.reg-feedback { min-height:0; padding-block:12px }
+    .reg-options[data-count="1"] .reg { flex-direction:row; align-items:center; justify-content:center; gap:14px; padding:18px }
+    .reg-options[data-count="1"] .reg-info strong { font-size:18px }
+    .reg-options[data-count="1"] .reg-state { font-size:13px; justify-content:start }
+    .reg-options[data-count="1"] .reg-info { text-align:left }
+    .reg-options[data-count="1"] .reg>.icon { display:block; margin:0 0 0 12px }
     .reg-info strong { font-size:clamp(14px,3.85vw,18px) }
     .reg-state { font-size:12px; justify-content:center; gap:5px; margin-top:4px }
     .reg-state::before { width:5px; height:5px }
@@ -914,19 +957,26 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
             <h2 id="reg-title">Đăng ký <span>Phật sự</span></h2>
             <svg viewBox="0 0 180 100" aria-hidden="true"><use href="#ic-lotus" width="167" height="167"/></svg>
         </div>
-        <button class="reg" type="button" id="btn-open-cauan" data-form="cauan" data-stem="cauAn" data-state="wait" aria-haspopup="dialog" aria-controls="cauAnModal">
-    <span class="emblem"><svg class="icon i-pray" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-pray"/></svg></span>
-    <span class="reg-info"><strong>Cầu an</strong><span class="reg-state">Đang kiểm tra…</span></span><svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg>
-</button>
-<button class="reg" type="button" id="btn-open-causieu" data-form="causieu" data-stem="cauSieu" data-state="wait" aria-haspopup="dialog" aria-controls="cauSieuModal">
-    <span class="emblem"><svg class="icon i-lotus" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-lotus"/></svg></span>
-    <span class="reg-info"><strong>Cầu siêu</strong><span class="reg-state">Đang kiểm tra…</span></span><svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg>
-</button>
-<button class="reg" type="button" id="btn-open-quyy" data-form="quyy" data-stem="quyY" data-state="wait" aria-haspopup="dialog" aria-controls="quyYModal">
-    <span class="emblem"><svg class="icon i-wheel" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-wheel"/></svg></span>
-    <span class="reg-info"><strong>Quy y Tam Bảo</strong><span class="reg-state">Đang kiểm tra…</span></span><svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg>
-</button>
-
+        <div class="reg-panel">
+            <div class="reg-options" id="reg-options" data-count="0" hidden>
+                <button hidden class="reg" type="button" id="btn-open-cauan" data-form="cauan" data-stem="cauAn" data-state="wait" aria-haspopup="dialog" aria-controls="cauAnModal">
+                    <span class="emblem"><svg class="icon i-pray" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-pray"/></svg></span>
+                    <span class="reg-info"><strong>Cầu an</strong><span class="reg-state">Đang mở</span></span><svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg>
+                </button>
+                <button hidden class="reg" type="button" id="btn-open-causieu" data-form="causieu" data-stem="cauSieu" data-state="wait" aria-haspopup="dialog" aria-controls="cauSieuModal">
+                    <span class="emblem"><svg class="icon i-lotus" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-lotus"/></svg></span>
+                    <span class="reg-info"><strong>Cầu siêu</strong><span class="reg-state">Đang mở</span></span><svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg>
+                </button>
+                <button hidden class="reg" type="button" id="btn-open-quyy" data-form="quyy" data-stem="quyY" data-state="wait" aria-haspopup="dialog" aria-controls="quyYModal">
+                    <span class="emblem"><svg class="icon i-wheel" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-wheel"/></svg></span>
+                    <span class="reg-info"><strong>Quy y Tam Bảo</strong><span class="reg-state">Đang mở</span></span><svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg>
+                </button>
+            </div>
+            <div class="reg-feedback" id="reg-feedback">
+                <span id="reg-status" role="status">Đang kiểm tra các mục đăng ký…</span>
+                <button type="button" id="reg-retry" hidden>Thử lại</button>
+            </div>
+        </div>
     </section>
     <section id="tin-tuc" class="wrap block" aria-labelledby="news-title">
         <div class="section-head">
@@ -990,7 +1040,7 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
             </svg></div>
             <p>Gửi lại giông bão ngoài kia,<br>giữ trọn tâm an giữa cửa thiền.</p>
         </div>
-        <svg class="vh-range" viewBox="0 0 1600 252" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+        <svg class="vh-range" viewBox="0 0 1600 252" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g id="vh-reg-range">
             <defs>
                 <linearGradient id="cloud-ink" x2="0" y2="1">
                     <stop stop-color="#c79071"/><stop offset="1" stop-color="#ecc596"/>
@@ -1003,8 +1053,8 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
             <path d="M0 137Q122 125 222 148T462 189L604 207 729 214 969 207 1153 178Q1245 161 1439 157L1600 124V252H0Z" fill="#763034"/>
             <path d="M0 147 165 147 327 169 429 199 685 220 742 221 903 219 1087 200 1182 184 1243 159 1411 157 1523 136 1600 132V252H0Z" fill="#62212b"/>
             <path d="M395 160q89 2 142-4l38 4 66-2-97 6zm599 19 78-7 139-2-85 5zm-87 8 84-2 41 1-57 3zM195 128l137-3 56 4-148 2z" fill="#f8d692" opacity=".62"/>
-        </svg>
-        <svg class="vh-shrine" viewBox="0 0 455 235" aria-hidden="true" focusable="false">
+        </g></svg>
+        <svg class="vh-shrine" viewBox="0 0 455 235" aria-hidden="true" focusable="false"><g id="vh-reg-shrine">
             <defs>
                 <g id="vh-tier">
                     <path fill="#6a2530" d="M-45-1H45V41H-45Z"/>
@@ -1036,7 +1086,7 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
             </g>
             <path fill="#62212b" d="M0 235q45-38 128-35l43-5h142l47-30 51-5 44 25v50Z"/>
             <g color="#62212b"><use href="#vh-cedar" transform="translate(352 196) scale(.61 .9)"/><use href="#vh-cedar" transform="translate(89 223) scale(.56 .96)"/><use href="#vh-cedar" transform="translate(119 219) scale(.38 .67)"/></g>
-        </svg>
+        </g></svg>
         <svg class="vh-grove" viewBox="0 0 390 184" aria-hidden="true" focusable="false">
             <path stroke="#ad674a" stroke-width="1.8" stroke-linecap="round" fill="none" d="M245 44q11-1 16 5 2-7 13-9m-38-16q8-2 12 2 0-5 8-6m27 8q6-1 10 3 2-5 10-4"/>
             <g color="#6e2730"><use href="#vh-cedar" transform="translate(175 159) scale(.8 1.1)"/><use href="#vh-cedar" transform="translate(224 176) scale(.64 .94)"/><use href="#vh-cedar" transform="translate(261 178) scale(.4 .66)"/></g>
@@ -1078,15 +1128,27 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
 </footer>
 </div>
 <dialog id="cauAnModal" class="form-box" aria-labelledby="cauAnTitle">
-<div class="dlg-heading"><h2 id="cauAnTitle">Đăng ký Cầu an</h2><button type="button" class="round" aria-label="Đóng biểu mẫu" data-close autofocus><svg class="icon i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
+<div class="dlg-heading">
+    <div class="panorama" aria-hidden="true"><svg viewBox="0 0 1600 252" preserveAspectRatio="none" fill="none"><use href="#vh-reg-range"/></svg>
+        <svg viewBox="0 0 455 235"><use href="#vh-reg-shrine"/></svg></div>
+    <div><span class="temple-name"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-lotus"/></svg>Chùa Vĩnh Hưng</span><h2 id="cauAnTitle">Đăng ký Cầu an</h2></div>
+    <button type="button" class="round" aria-label="Đóng biểu mẫu" data-close autofocus><svg class="icon i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
 <iframe id="cauAnIframe" title="Biểu mẫu đăng ký Cầu an" data-src="Form-cau-an.html"></iframe>
 </dialog>
 <dialog id="cauSieuModal" class="form-box" aria-labelledby="cauSieuTitle">
-<div class="dlg-heading"><h2 id="cauSieuTitle">Đăng ký Cầu siêu</h2><button type="button" class="round" aria-label="Đóng biểu mẫu" data-close autofocus><svg class="icon i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
+<div class="dlg-heading">
+    <div class="panorama" aria-hidden="true"><svg viewBox="0 0 1600 252" preserveAspectRatio="none" fill="none"><use href="#vh-reg-range"/></svg>
+        <svg viewBox="0 0 455 235"><use href="#vh-reg-shrine"/></svg></div>
+    <div><span class="temple-name"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-lotus"/></svg>Chùa Vĩnh Hưng</span><h2 id="cauSieuTitle">Đăng ký Cầu siêu</h2></div>
+    <button type="button" class="round" aria-label="Đóng biểu mẫu" data-close autofocus><svg class="icon i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
 <iframe id="cauSieuIframe" title="Biểu mẫu đăng ký Cầu siêu" data-src="Form-cau-sieu.html"></iframe>
 </dialog>
 <dialog id="quyYModal" class="form-box" aria-labelledby="quyYTitle">
-<div class="dlg-heading"><h2 id="quyYTitle">Đăng ký Quy y Tam Bảo</h2><button type="button" class="round" aria-label="Đóng biểu mẫu" data-close autofocus><svg class="icon i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
+<div class="dlg-heading">
+    <div class="panorama" aria-hidden="true"><svg viewBox="0 0 1600 252" preserveAspectRatio="none" fill="none"><use href="#vh-reg-range"/></svg>
+        <svg viewBox="0 0 455 235"><use href="#vh-reg-shrine"/></svg></div>
+    <div><span class="temple-name"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-lotus"/></svg>Chùa Vĩnh Hưng</span><h2 id="quyYTitle">Đăng ký Quy&nbsp;y Tam Bảo</h2></div>
+    <button type="button" class="round" aria-label="Đóng biểu mẫu" data-close autofocus><svg class="icon i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-close"/></svg></button></div>
 <iframe id="quyYIframe" title="Biểu mẫu đăng ký Quy y Tam Bảo" data-src="Form-quy-y.html"></iframe>
 </dialog>
 
@@ -1775,7 +1837,7 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
     function refresh() {
         if (document.visibilityState!=='hidden' && navigator.onLine) pollers.forEach(fn=>fn());
     }
-    setInterval(refresh,30000);
+    setInterval(refresh,12000);
     document.addEventListener('visibilitychange',refresh);
     window.addEventListener('online',refresh);
     const notice=id('closedFormModal');
@@ -1798,7 +1860,35 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
             }
         });
     });
-    function message(name,offline=false) {
+    // Firebase có thể trả về từng khóa vào các thời điểm khác nhau.
+    // Chỉ hiện các mục đã xác nhận mở. Một lỗi không ảnh hưởng hai mục còn lại.
+    const regButtons=all('button[data-form]');
+    const options=id('reg-options'), feedback=id('reg-feedback'), statusLine=id('reg-status'), retry=id('reg-retry');
+    function renderAvailability() {
+        const count=regButtons.filter(button=>!button.hidden).length;
+        const waiting=regButtons.some(button=>button.dataset.state==='wait');
+        const errors=regButtons.filter(button=>button.dataset.state==='error');
+        options.hidden=count===0;
+        options.dataset.count=String(count);
+        retry.hidden=errors.length===0;
+        feedback.hidden=count>0 && !errors.length;
+        const text=errors.length
+            ? 'Chưa kiểm tra được đăng ký '+errors.map(button=>button.querySelector('strong').textContent).join(', ')+'.'
+            : waiting ? 'Đang kiểm tra các mục đăng ký…' : count ? '' : 'Hiện chùa tạm ngưng nhận đăng ký trực tuyến.';
+        if (statusLine.textContent!==text) statusLine.textContent=text;
+    }
+    retry.addEventListener('click',async()=>{
+        if (retry.disabled) return;
+        retry.disabled=true;
+        retry.textContent='Đang kiểm tra…';
+        try { await Promise.all(Array.from(pollers,check=>check())); }
+        finally {
+            retry.disabled=false;
+            retry.textContent='Thử lại';
+        }
+    });
+    function message(form,name,offline=false) {
+        notice.dataset.formKey=form;
         id('closedFormTitle').textContent=offline?'Chưa thể mở biểu mẫu':'Tạm ngưng đăng ký '+name;
         id('closedFormMessage').textContent=offline
             ?'Chưa kiểm tra được trạng thái đăng ký. Quý Phật tử vui lòng kiểm tra kết nối rồi thử lại.'
@@ -1810,37 +1900,53 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
         const label=button.querySelector('strong').textContent;
         const modal=id(stem+'Modal'), iframe=id(stem+'Iframe');
         const name=stem[0].toUpperCase()+stem.slice(1);
+        button.setAttribute('aria-label','Đăng ký '+label);
         function state(status) {
             button.dataset.state=status;
-            const captions={open:'Đang mở',closed:'Tạm ngưng',error:'Thử lại',wait:'Đang kiểm tra…'};
-            button.querySelector('.reg-state').textContent=captions[status];
-            button.setAttribute('aria-label','Đăng ký '+label+', '+captions[status]);
+            button.hidden=status!=='open';
+            renderAvailability();
             if (status==='closed' && modal.open) {
                 close(modal);
-                message(label);
+                message(form,label);
+            } else if (status==='open' && notice.open && notice.dataset.formKey===form) {
+                close(notice);
             }
         }
         const watcher=watch('settings/registration_forms/'+form,
-            v=>state(v==null || v===true ? 'open':'closed'),()=>state('error'));
+            v=>state(v===null || v===true ? 'open':'closed'),()=>state('error'));
         let pending=false;
         async function openForm() {
-            if (pending || modal.open) return;
+            if (pending || modal.open || button.hidden || button.dataset.state!=='open') return;
             if (!watcher.live()) {
+                // Giữ nguyên vị trí nút khi đọc lại trạng thái qua REST.
                 pending=true;
                 button.setAttribute('aria-busy','true');
-                state('wait');
-                await watcher.check();
-                pending=false;
-                button.removeAttribute('aria-busy');
+                try { await watcher.check(); }
+                finally {
+                    pending=false;
+                    button.removeAttribute('aria-busy');
+                }
             }
             if (document.querySelector('dialog[open]')) return;
             if (!navigator.onLine || button.dataset.state!=='open') {
-                message(label,button.dataset.state!=='closed');
+                message(form,label,button.dataset.state!=='closed');
                 return;
             }
             if (!iframe.hasAttribute('src')) iframe.src=iframe.dataset.src;
             show(modal);
         }
+        window.addEventListener('message',event=>{
+            if (modal.open && event.origin===location.origin && event.source===iframe.contentWindow &&
+                event.data?.type==='vh:close-form' && event.data?.form===form) close(modal);
+        });
+        // Xóa phiếu đã gửi sau khi đóng, để lần sau hiện biểu mẫu trống.
+        modal.addEventListener('close',()=>{
+            if (modal.open || !iframe.hasAttribute('src')) return;
+            try {
+                if (iframe.contentDocument?.getElementById('app')?.dataset.state==='success')
+                    iframe.removeAttribute('src');
+            } catch { /* Biểu mẫu cũ khác nguồn. */ }
+        });
         button.addEventListener('click',openForm);
         window['open'+name+'Modal']=openForm;
         window['close'+name+'Modal']=()=>close(modal);
@@ -1961,7 +2067,7 @@ html[data-motion=on] .cover img { scale:var(--frame-zoom,1) }
     loadFeed('news');
     loadFeed('videos');
     function start() {
-        all('[data-form]').forEach(initForm);
+        regButtons.forEach(initForm);
     }
     if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
     else start();
