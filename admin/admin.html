@@ -562,7 +562,249 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
 #vh-page .av-placeholder{display:grid;place-items:center;width:100%;height:100%;background:#eaf3ff;color:#507ac1;font-size:22px}
 
 </style>
-</head>
+<style>#modal-confirm>div{max-height:94dvh;overflow:auto}
+#modal-confirm #confirm-msg{overflow-wrap:anywhere}
+#modal-confirm .reg-confirm,#reg-danger .reg-confirm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:10px}
+#modal-confirm .reg-confirm button,#reg-danger .reg-confirm button{margin:0;width:100%;min-width:0;border-radius:12px;min-height:46px;padding:10px 5px;font-weight:800;font-size:14px;text-transform:none;background:#eef3fa;color:#344461}
+#modal-confirm .reg-confirm button:last-child,#reg-danger #reg-yes{background:#d51f48!important;color:white!important}
+#menu-table-body .vh-row-actions button{white-space:nowrap;word-break:normal;overflow-wrap:normal;flex:none}
+@media(min-width:1024px){#tab-sec-menu thead th:last-child,#menu-table-body .vh-menu-actions{width:190px;min-width:190px}#menu-table-body .vh-row-actions button{min-width:70px}}
+#tab-sec-phattuc{container-type:inline-size}
+#reg-tabs,.reg-tools,#reg-nav{display:flex;align-items:center;gap:12px}
+#reg-tabs button,.reg-tools button,#reg-nav button,#reg-list button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #dfe6f0;background:white;color:#405471;font-weight:750;font-size:14px;border-radius:12px;transition:background .18s;white-space:nowrap}
+#reg-tabs button{flex:1;min-width:0;font-size:16px;padding:14px 5px}
+#reg-tabs button i{color:var(--ink);font-size:18px}
+#reg-tabs button span{font-size:13px;border-radius:20px;padding:2px 10px;background:#eff4fa}
+#reg-tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 7%,white);border-color:var(--ink);color:var(--ink)}
+#reg-tabs button[aria-pressed=true] span{background:var(--ink);color:white}
+.reg-tools{flex-wrap:wrap}
+.reg-tools label{display:flex;flex:1;min-width:0;align-items:center;position:relative}
+.reg-tools label i{position:absolute;left:15px;color:#74859b}
+#tab-sec-phattuc #reg-search{width:100%;height:46px;padding:8px 10px 8px 40px;font-size:15px;color:#162843;background:transparent;border-radius:12px;border:1px solid #dbe4ef}
+#reg-export{background:#04795e;color:white;border-color:transparent}
+#reg-clear,#reg-list button{color:#bf2446;background:#fff5f6;border-color:#ffdae3}
+#tab-sec-phattuc button[hidden]{display:none}
+#tab-sec-phattuc button:disabled{opacity:.48;cursor:not-allowed}
+#tab-sec-phattuc button:enabled:hover{filter:brightness(.96);box-shadow:0 3px 9px #14448014}
+#reg-summary,#reg-nav{font-size:14px;color:#51647e;font-weight:700}
+#tab-sec-phattuc #reg-list{display:grid;gap:12px;margin-top:12px;font-size:15px;color:#40516b}
+#reg-list article{display:grid;grid-template-columns:1fr 1fr 1.65fr auto;align-items:start;gap:20px;padding:20px;border-radius:15px;border:1px solid #dfe6f0;box-shadow:0 2px 7px #25499506;overflow-wrap:anywhere}
+#reg-list article:hover{border-color:#afc8ed}
+#reg-list article>div{display:grid;gap:5px;min-width:0}
+#reg-list small{font-size:13px;font-weight:750;color:#64748b}
+#reg-list strong{font-size:18px;color:#142441;font-weight:800}
+#reg-list .reg-owner b,#reg-list .reg-detail small{color:var(--ink)}
+#reg-list a{color:#185bc1;font-weight:800}
+.reg-person{padding:9px 12px;background:color-mix(in srgb,var(--ink) 5%,white);border-radius:10px}
+.reg-person b,.reg-person span{display:block}
+.reg-person b{color:#20324e}
+.reg-person span{font-size:14px}
+.reg-detail p{white-space:pre-wrap;margin-top:6px}
+#reg-list button{padding:8px 12px}
+#reg-nav{justify-content:center}
+#reg-danger{margin:auto;max-width:min(440px,94vw);padding:24px;border:0;border-radius:20px;color:#283857}
+#reg-danger::backdrop{background:#14244085;backdrop-filter:blur(4px)}
+#reg-danger h3{font-size:21px;font-weight:800;color:#b42344}
+#reg-danger p{margin:12px 0 18px}
+#reg-danger input{width:100%;border:1px solid #cad6e5;padding:10px;border-radius:10px;margin:8px 0}
+@container(max-width:900px){
+#reg-list article{grid-template-columns:1fr 1fr;gap:14px}
+#reg-list .reg-detail{grid-column:1/-1}
+#reg-list article button{grid-column:2;justify-self:end}
+.reg-tools label{flex-basis:70%}
+}
+@container(max-width:600px){
+#reg-tabs,.reg-tools{gap:7px}
+#reg-tabs button{flex-direction:column;gap:4px;font-size:14px;padding:10px 2px}
+#reg-tabs button i{display:none}
+#reg-list article{grid-template-columns:minmax(0,1fr);padding:14px;gap:12px}
+#reg-list article button{grid-column:1}
+#reg-export,#reg-clear{flex:1;padding:9px 4px;font-size:13px;gap:5px}
+#reg-refresh{width:44px}
+#tab-sec-phattuc #reg-search{font-size:16px}
+}
+@media(max-width:400px){#modal-confirm .reg-confirm,#reg-danger .reg-confirm{grid-template-columns:1fr}}
+@media(min-width:1024px) and (max-width:1260px){
+ #tab-sec-menu .vh-menu-holder :is(th,td){padding-inline:7px}
+ #tab-sec-menu th:first-child{width:34px}
+ #tab-sec-menu th:nth-child(4){width:76px}
+ #tab-sec-menu th:nth-child(5){width:108px}
+ #tab-sec-menu thead th:last-child,#menu-table-body .vh-menu-actions{min-width:162px;width:162px}
+}
+#tag-list-container>div>div{min-width:0;overflow-wrap:anywhere}
+</style><style>body:has(#modal-news:not(.hidden)){overflow:hidden}
+#modal-news{background:#12203b87;backdrop-filter:blur(5px);padding:2vh 2vw;align-items:center;justify-content:center}
+#modal-news:not(.hidden){display:flex}
+#modal-news .writer{width:min(1320px,100%);height:95vh;height:95dvh;background:#f4f7fc;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;color:#172743;box-shadow:0 20px 70px #08183842}
+#modal-news .wtop{background:white;border-bottom:1px solid #dfe6f0;display:flex;align-items:center;gap:12px;padding:15px 22px}
+#modal-news .wtop>i{padding:12px;background:#e5eeff;color:#255bea;border-radius:12px}
+#modal-news .wtop h3{flex:1;font:800 20px/1.3 'Nunito Sans',sans-serif}
+#modal-news button{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:9px;font:750 14px/1.25 'Nunito Sans',sans-serif;color:#40526c;padding:8px;min-height:38px;min-width:36px}
+#modal-news button:hover,#modal-news button[aria-pressed=true]{background:#e1ecff;color:#164fd4}
+#modal-news #w-save,#modal-news #w-preview{padding:10px 16px;min-height:42px}
+#modal-news #w-save{background:#225be2;color:white}
+#modal-news #w-preview{border:1px solid #ccd9f3;color:#2258cc}
+#modal-news #w-save:hover{background:#1644bc}
+#modal-news button:disabled{opacity:.55}
+#modal-news #news-form{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px;padding:18px}
+#modal-news :is(.w-page,.w-side,#w-reader){overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cad4e4 transparent}
+#modal-news :is(.w-page,.w-side section,#w-reader article){border-radius:16px;background:white;border:1px solid #e0e7f0}
+#modal-news .w-page{display:flex;flex-direction:column;min-width:0}
+#modal-news .w-title{padding:24px 30px 14px}
+#modal-news label{display:block;font:750 14px/1.5 'Nunito Sans',sans-serif;color:#475976;margin:14px 0 6px}
+#modal-news .w-title label{color:#2259d5;margin:0 0 8px}
+#modal-news #news-title{display:block;border:0;outline:none;resize:none;padding:0;width:100%;font:800 clamp(23px,2.1vw,32px)/1.35 'Nunito Sans',sans-serif;letter-spacing:-.035em;max-height:21dvh;background:white;box-shadow:none}
+#modal-news #w-tools{position:sticky;top:0;z-index:2;background:#f8faff;border-block:1px solid #e3eaf3;padding:8px 15px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#modal-news #w-tools button{min-height:34px;min-width:34px}
+#modal-news #w-tools button[data-op=image]{color:#1758cc;background:#e6efff}
+#modal-news #w-tools button[data-op=facebook]{color:#6441bc;background:#f0eaff}
+#modal-news #w-tools span{width:1px;height:20px;background:#d7dfec;margin-inline:4px}
+#modal-news #wysiwyg-editor{flex:1;padding:24px 30px;min-height:310px;outline:0;scroll-margin-top:110px}
+#modal-news #wysiwyg-editor:empty:before{content:'Bắt đầu viết nội dung tại đây…';color:#8997ac;pointer-events:none}
+#modal-news .w-foot{color:#627590;display:flex;justify-content:space-between;gap:8px;padding:13px 22px;font-size:13px;border-top:1px solid #edf0f5}
+#modal-news .w-side section{padding:19px}
+#modal-news .w-side section+section{margin-top:14px}
+#modal-news h4{font-size:17px;font-weight:800}
+#modal-news h4 i{color:#2563eb;margin-right:6px}
+#modal-news .w-side section+section h4 i{color:#0a9677}
+#modal-news .w-side :is(input:not([type=file]),select),#w-caption{border:1px solid #dae2ec;background:#fafcff;border-radius:10px;width:100%;min-width:0;font-size:15px;padding:10px 12px;color:#192a46;min-height:44px;box-shadow:none}
+#modal-news #imagekit-dropzone{position:relative;padding:18px 5px;text-align:center;border:1px dashed #7cbbaf;background:#effbf7;color:#076b56;border-radius:12px;margin:15px 0 8px;cursor:pointer}
+#dropzone-prompt>*{display:block;font-size:14px}
+#dropzone-prompt i{font-size:24px;margin-bottom:6px}
+#dropzone-prompt small{font-size:12px;color:#466e68}
+#dropzone-loading{position:absolute;inset:0;background:white;overflow:auto;font-size:14px}
+#modal-news .w-url{display:flex;gap:6px}
+#modal-news .w-url button{color:#bf2844;background:#fff1f4}
+#news-preview-img{width:100%;border-radius:10px;margin-top:10px}
+#modal-news .w-prose{font:400 17px/1.8 'Nunito Sans',Arial,sans-serif;overflow-wrap:anywhere;color:#263650}
+.w-prose :is(h2,h3){font:700 1.5em/1.35 Georgia,serif;color:#592325;margin:1em 0 .5em}
+.w-prose h3{font-size:1.22em}
+.w-prose p,.w-prose>div,.w-prose figure,.w-prose :is(ul,ol){margin:0 0 .85em}
+.w-prose ul{list-style:disc}.w-prose ol{list-style:decimal}.w-prose :is(ul,ol){padding-left:1.5em}
+.w-prose blockquote{background:#fff7e9;border-left:4px solid #c28939;border-radius:0 12px 12px 0;color:#663120;padding:16px 22px;font:italic 1.12em/1.65 Georgia,serif;margin:1em 0}
+.w-prose a{color:#225bd1;text-decoration:underline}
+.w-prose img{max-width:100%;margin:10px auto;border-radius:12px;max-height:62vh;object-fit:contain}
+.w-prose figcaption{text-align:center;color:#627084;font:italic 15px/1.6 'Nunito Sans',sans-serif}
+#modal-news #w-reader article{max-width:820px;margin:18px auto;padding:clamp(20px,4vw,58px)}
+#modal-news #w-reader h1{font:700 clamp(26px,3vw,42px)/1.32 Georgia,serif;color:#511c22;margin:12px 0 24px}
+#modal-news .w-tabs,#modal-news.preview #news-form,#modal-news.preview .w-tabs,#modal-news [hidden]{display:none!important}
+#modal-inline-image,#modal-facebook-embed{z-index:70}
+#modal-inline-image button,#modal-facebook-embed button{min-width:0;flex-shrink:1}
+#modal-inline-image>div{overflow:auto;max-height:94dvh}
+@media(max-width:900px){
+ #modal-news{padding:0}
+ #modal-news .writer{height:100dvh;border-radius:0}
+ #modal-news .wtop{padding:9px 10px;gap:6px}
+ #modal-news .wtop h3{font-size:16px}
+ #modal-news .wtop>i,#modal-news .wtop button i:not(.fa-xmark){display:none}
+ #modal-news #w-preview,#modal-news #w-save{font-size:13px;padding:7px 9px;white-space:nowrap}
+ #modal-news .writer:not(.preview) .w-tabs{display:flex!important;background:white;border-bottom:1px solid #dae3ec;padding:5px 10px;gap:6px}
+ #modal-news .w-tabs button{flex:1}
+ #modal-news #news-form{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:7px}
+ #modal-news #news-form:not(.settings) .w-side,#modal-news #news-form.settings .w-page{display:none}
+ #modal-news .w-title,#modal-news #wysiwyg-editor{padding:15px}
+ #modal-news #w-tools{padding:5px;gap:3px}
+ #modal-news #w-tools span{display:none}
+ #modal-news #w-tools button{padding:6px;min-width:36px;min-height:37px}
+ #modal-news .w-foot{padding:10px}
+ #modal-news .w-side :is(input,select){font-size:16px!important}
+}
+@media(max-height:525px){#modal-news #w-tools{position:relative}}
+@media(min-width:1280px){
+ #modal-news #w-tools{padding-inline:10px;gap:2px}
+ #modal-news #w-tools button{min-width:32px;padding:7px}
+ #modal-news #w-tools span{margin-inline:2px}
+}
+#modal-news #news-title:focus-visible,#modal-news #wysiwyg-editor:focus-visible{outline:none!important;box-shadow:none!important}
+#modal-news .w-title:focus-within{box-shadow:inset 3px 0 #4084eb}
+#modal-news .w-page:focus-within{border-color:#aac6ee}
+#modal-news .w-page>*{flex-shrink:0}
+#modal-news #wysiwyg-editor{flex:1 0 auto}
+#modal-news .w-prose iframe{max-width:100%}
+#modal-news .w-prose a[href*="facebook.com/"]{border-radius:9px;background:#eaf4ff;display:inline-block;padding:7px 14px;font-size:14px}
+#modal-news .w-prose .w-old-picture{display:block;max-width:100%}
+#modal-news .w-side{min-width:0}
+#modal-news .w-side input[type=date]{appearance:none}
+#modal-news #news-file-input{display:none!important}
+:is(#wysiwyg-editor,.vh-write) a[data-img-preview]{display:inline-block;max-width:min(100%,320px);padding:2px 10px;border:1px solid #cddfff;color:#215ac9;background:#eff5ff;line-height:1.55;font-size:14px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;cursor:zoom-in;text-underline-offset:3px}
+:is(#wysiwyg-editor,.vh-write) a[data-img-preview]:before{content:"\f03e";font:900 14px 'Font Awesome 6 Free';display:inline-block;margin-right:7px}
+:is(#wysiwyg-editor,.vh-write) a[data-img-preview]:hover{background:#dfebff}
+#w-peek{position:fixed;pointer-events:none;width:min(290px,92vw);z-index:99999;background:white;border:1px solid #d8e3f2;padding:7px;border-radius:14px;box-shadow:0 10px 32px #13274636}
+#w-peek[hidden]{display:none!important}
+#w-peek img{height:min(175px,32dvh);width:100%;object-fit:contain;background:#f3f6fb;border-radius:9px}
+#w-peek div{padding:6px 4px 1px;font-size:13px;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#233650}
+.w-prose .w-caption{display:block;text-align:center;font-style:italic;font-size:15px;color:#526079}
+</style><style>body:has(#modal-monk:not(.hidden)),body:has(#vh-review-dialog[open]){overflow:hidden}
+.vh-compose,.vh-profile-fields{min-width:0;min-height:0;background:white;border:1px solid #dbe5f2;border-radius:16px;display:flex;flex-direction:column;color:#213353}
+.vh-comp-head,.vh-save-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:13px 18px;font-size:16px;font-weight:800}
+.vh-comp-head strong{line-height:1.3}
+.vh-comp-head button.vh-review,.vh-profile-tabs button{background:#edf4ff;color:#2156c9;padding:9px 12px;font-size:14px;line-height:1.3;font-weight:750;border-radius:10px;white-space:nowrap}
+.vh-comp-head button.vh-review:hover{background:#deebff}
+.vh-scroll{overflow:auto;max-height:63dvh;min-height:0;scrollbar-width:thin;scrollbar-color:#bbcde5 transparent}
+.vh-tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:3px;background:#f7faff;border-block:1px solid #e3ebf6;padding:8px}
+.vh-tools button[data-op]{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:35px;min-height:35px;padding:6px;color:#344a68;font-size:14px;border-radius:8px;font-weight:800}
+.vh-tools span{width:1px;height:19px;background:#d8e2f2;margin-inline:3px}
+.vh-tools button[data-op=image]{background:#e7f1ff;color:#2158c7}
+.vh-tools button[data-op=facebook]{color:#6732be;background:#efeaff}
+.vh-tools button:hover,.vh-tools button[aria-pressed=true]{color:#164ecc;background:#dfeaff}
+.vh-compose .vh-write,.vh-compose .vh-write[contenteditable]:focus-visible,#vh-review-dialog article{padding:20px 24px;font:400 17px/1.8 "Nunito Sans",Arial,sans-serif;color:#263650;overflow-wrap:anywhere;min-height:235px;outline:none!important;box-shadow:none!important}
+.vh-compose:focus-within{border-color:#83aefa}
+.vh-write:empty::before{content:"Bắt đầu viết nội dung tại đây…";color:#7888a2;pointer-events:none}
+.vh-meter{border-top:1px solid #edf0f5;font-size:13px;color:#586c89;padding:11px 18px}
+#vh-review-dialog{width:min(820px,95vw);margin:auto;background:white;max-height:92dvh;border-radius:18px;overscroll-behavior:contain;overflow:hidden;color:#203657}
+#vh-review-dialog[open]{display:flex;flex-direction:column}
+#vh-review-dialog::backdrop{background:#1325449c;backdrop-filter:blur(4px)}
+#vh-review-dialog .vh-comp-head{border-bottom:1px solid #e4eaf2}
+#vh-review-dialog article{overflow:auto;min-height:0;padding:clamp(18px,4vw,44px);background:#fffefa}
+#vh-review-dialog h1{font:700 clamp(24px,3vw,34px)/1.35 Georgia,serif;color:#551f25;margin-bottom:20px}
+#vh-review-dialog small{color:#99601a;font-weight:800}
+#vh-review-dialog iframe,.vh-write iframe{max-width:100%}
+#modal-monk{padding:2vh 2vw;background:#12203b87}
+.vh-profile-dialog{width:min(1320px,100%);height:95dvh;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#f5f8fd}
+.vh-profile-dialog>div:first-child{padding:12px 20px;background:white}
+#monk-modal-title{font:800 20px/1.3 'Nunito Sans',sans-serif;text-transform:none}
+#monk-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(335px,34%);grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0;flex:1;padding:16px 16px 0}
+#monk-form>*{margin:0}
+#monk-form .vh-compose{grid-area:1/1}
+#monk-form .vh-scroll{flex:1;display:flex;flex-direction:column;max-height:none}
+#monk-bio-editor{flex:1 0 auto}
+#monk-form .vh-profile-fields{grid-area:1/2;padding:18px;overflow:auto;gap:18px;font-size:14px;scrollbar-width:thin}
+#monk-form .vh-profile-fields>div{flex:none}
+#monk-form .vh-profile-fields label{font-weight:750;text-transform:none;color:#30435e;font-size:14px}
+#monk-form input[type=text]{box-shadow:none;padding:11px;font-size:16px}
+#monk-form .vh-profile-fields>div+div>div:nth-child(2){flex-wrap:wrap}
+#monk-form .vh-save-row{grid-column:1/-1;justify-content:flex-end;background:white;border-top:1px solid #dde6f3;margin:0 -16px}
+#monk-form .vh-save-row button{margin:0;min-width:0;padding:12px 20px;text-transform:none;font-size:15px}
+.vh-profile-tabs{display:none}
+#tab-sec-gioithieu .history-stage-item{background:#f5f8fe;border:1px solid #e1e8f3;border-radius:18px}
+#tab-sec-gioithieu .history-stage-item label{font-size:14px;text-transform:none}
+#tab-sec-gioithieu .history-stage-item input{font-size:16px;box-shadow:none}
+@media(max-width:900px){
+ #modal-monk{padding:0}
+ .vh-profile-dialog{height:100dvh;border-radius:0}
+ .vh-profile-dialog>div:first-child{padding:9px 14px}
+ .vh-profile-tabs{display:flex;gap:6px;padding:4px 10px;background:white}
+ .vh-profile-tabs button{flex:1;background:white;color:#54637c}
+ .vh-profile-tabs button[aria-pressed=true]{background:#eaf2ff;color:#2357d1}
+ #monk-form{grid-template-columns:minmax(0,1fr);padding:8px 8px 0;gap:8px}
+ #monk-form .vh-profile-fields{grid-area:1/1;padding:12px}
+ #monk-form.vh-info .vh-compose,#monk-form:not(.vh-info) .vh-profile-fields{display:none}
+ #monk-form .vh-save-row{margin:0 -8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+ #monk-form .vh-save-row button{flex:1}
+ .vh-compose .vh-write,.vh-compose .vh-write[contenteditable]:focus-visible{padding:14px}
+ .vh-tools{padding:5px;gap:2px}
+ .vh-tools span{display:none}
+ .vh-comp-head{font-size:15px;padding:10px 12px}
+ .vh-meter{padding:8px 12px}
+ #tab-sec-gioithieu .history-stage-item{padding:10px}
+}
+@media(max-width:540px){
+ #tab-sec-gioithieu :is(.history-stage-item,#form-about-architecture)>div:has(.vh-compose){padding:6px}
+ .vh-comp-head button.vh-review{padding:9px;font-size:13px}
+ .vh-tools button[data-op]{min-width:36px;min-height:37px}
+}
+@media(max-height:580px),(max-width:365px){.vh-tools{position:static}}
+</style></head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
     <symbol id="vh-i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
@@ -969,9 +1211,13 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                                     <input type="text" id="about-arch-title" class="w-full px-4 py-3 border border-slate-300 rounded-xl outline-none font-bold text-slate-800 bg-slate-50 shadow-inner">
                                 </div>
                                 <div class="md:col-span-2">
-                                    <label class="block font-bold text-slate-700 uppercase mb-2">Mô tả phần kiến trúc</label>
-                                    <input type="text" id="about-arch-desc" class="w-full px-4 py-3 border border-slate-300 rounded-xl outline-none font-medium text-slate-800 bg-slate-50 shadow-inner">
-                                </div>
+<div class="vh-compose">
+ <div class="vh-comp-head"><strong>Giới thiệu cảnh chùa</strong><button type="button" class="vh-review"><i class="fa-regular fa-eye"></i> Xem trước</button></div>
+ <div class="vh-scroll">
+ <div class="vh-tools" role="toolbar" aria-label="Định dạng Giới thiệu cảnh chùa"></div>
+ <div id="about-arch-desc" class="w-prose vh-write " contenteditable="true" role="textbox" aria-label="Giới thiệu cảnh chùa" aria-multiline="true"></div>
+ </div>
+ <div class="vh-meter"></div></div>                                </div>
                             </div>
 
                             <div class="space-y-4">
@@ -1212,165 +1458,24 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                         </div>
                     </div>
 
-                    <!-- 3 Sub-tabs -->
-                    <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 bg-slate-50 p-2 rounded-2xl border border-slate-200">
-                        <button onclick="switchSubTabPhatTu('causieu')" id="subtab-phattuc-causieu" class="subtab-btn active flex-1 py-3 px-4 sm:px-5 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 shadow-sm">
-                            <i class="fa-solid fa-dove"></i>
-                            <span>1. Cầu Siêu</span>
-                        </button>
-                        <button onclick="switchSubTabPhatTu('cauan')" id="subtab-phattuc-cauan" class="subtab-btn flex-1 py-3 px-4 sm:px-5 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 shadow-sm">
-                            <i class="fa-solid fa-hands-praying"></i>
-                            <span>2. Cầu An</span>
-                        </button>
-                        <button onclick="switchSubTabPhatTu('quyy')" id="subtab-phattuc-quyy" class="subtab-btn flex-1 py-3 px-4 sm:px-5 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 shadow-sm">
-                            <i class="fa-solid fa-dharmachakra"></i>
-                            <span>3. Quy Y</span>
-                        </button>
-                    </div>
+                    
+<div id="reg-tabs"></div>
+<div class="reg-tools">
+<label><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="reg-search" aria-label="Tìm trong danh sách" placeholder="Tìm tên, pháp danh, điện thoại…" oninput="regPage=1;drawReg()"></label>
+<button onclick="reloadReg()" title="Làm mới" aria-label="Làm mới" id="reg-refresh"><i class="fa-solid fa-rotate"></i></button>
+<button id="reg-export" onclick="exportReg()"><i class="fa-solid fa-file-excel"></i> Xuất Excel</button>
+<button id="reg-clear" hidden onclick="askClear()"><i class="fa-regular fa-trash-can"></i> Xóa toàn bộ</button>
+</div>
+<div id="reg-summary" aria-live="polite"></div>
+<div id="reg-list"></div>
+<div id="reg-nav"></div>
+<dialog id="reg-danger" aria-labelledby="reg-title">
+<h3 id="reg-title"></h3><p id="reg-desc"></p>
+<label for="reg-key">Nhập <b>XÓA</b> để xác nhận</label><input id="reg-key" autocomplete="off" oninput="regId('reg-yes').disabled=this.value.trim()!=='XÓA'">
+<div class="reg-confirm"><button onclick="regId('reg-danger').close()">Hủy bỏ</button><button id="reg-yes" disabled onclick="commitClear()">Xóa toàn bộ</button></div>
+</dialog>
 
-                    <!-- Sub-tab 1: Cầu Siêu -->
-                    <div id="subpane-phattuc-causieu" class="space-y-4 pt-2">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-slate-100 pb-3">
-                            <div>
-                                <h3 class="text-sm sm:text-base font-bold text-slate-800 uppercase flex items-center">
-                                    <i class="fa-solid fa-table mr-2 text-rose-600"></i> Bảng Đăng Ký Cầu Siêu
-                                </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">
-                                    Tổng số lượt đăng ký cầu siêu: <span id="cau-sieu-total-count" class="font-bold text-rose-600 text-sm">0</span>
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="exportCauSieuToExcel()" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center shadow cursor-pointer">
-                                    <i class="fa-solid fa-file-excel mr-1.5 text-sm"></i> Xuất File Excel Cầu Siêu
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200">
-                            <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2.5 text-xs"></i>
-                            <input type="text" id="cau-sieu-search" oninput="cauSieuCurrentPage = 1; renderCauSieuAdminList()" placeholder="Tìm kiếm theo Tín chủ, SĐT, Hương linh, Pháp danh..." class="w-full bg-transparent outline-none text-xs font-medium text-slate-700">
-                        </div>
-
-                        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-                            <table id="registrations_cau_sieu" class="w-full text-left border-collapse min-w-[950px]">
-                                <thead>
-                                    <tr class="bg-amber-100/80 text-amber-950 text-xs uppercase font-bold border-b border-amber-200">
-                                        <th class="py-3 px-4 w-12 text-center">STT</th>
-                                        <th class="py-3 px-4 w-36">Ngày Gửi</th>
-                                        <th class="py-3 px-4 w-48">Tín Chủ & Lời Nguyện</th>
-                                        <th class="py-3 px-4 w-52">Liên Hệ & Địa Chỉ</th>
-                                        <th class="py-3 px-4">Danh Sách Hương Linh Cầu Siêu</th>
-                                        <th class="py-3 px-4 w-24 text-center">Thao Tác</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="cau-sieu-admin-list-body" class="divide-y divide-slate-100 text-sm">
-                                    <tr><td colspan="6" class="text-center py-8 text-slate-400 italic">Đang tải danh sách cầu siêu...</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div id="cau-sieu-pagination" class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-200 text-xs text-slate-600">
-                            <div id="cau-sieu-pagination-info" class="italic">Hiển thị 0 - 0 trên 0 bản ghi</div>
-                            <div id="cau-sieu-pagination-controls" class="flex items-center space-x-1.5 flex-wrap"></div>
-                        </div>
-                    </div>
-
-                    <!-- Sub-tab 2: Cầu An -->
-                    <div id="subpane-phattuc-cauan" class="hidden space-y-4 pt-2">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-slate-100 pb-3">
-                            <div>
-                                <h3 class="text-sm sm:text-base font-bold text-slate-800 uppercase flex items-center">
-                                    <i class="fa-solid fa-table mr-2 text-sky-600"></i> Bảng Đăng Ký Cầu An
-                                </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">
-                                    Tổng số lượt đăng ký cầu an: <span id="cau-an-total-count" class="font-bold text-sky-600 text-sm">0</span>
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="exportCauAnToExcel()" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold transition flex items-center shadow cursor-pointer">
-                                    <i class="fa-solid fa-file-excel mr-1.5 text-sm"></i> Xuất File Excel Cầu An
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200">
-                            <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2.5 text-xs"></i>
-                            <input type="text" id="cau-an-search" oninput="cauAnCurrentPage = 1; renderCauAnAdminList()" placeholder="Tìm kiếm theo Tín chủ, SĐT, Thành viên, Pháp danh..." class="w-full bg-transparent outline-none text-xs font-medium text-slate-700">
-                        </div>
-
-                        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-                            <table id="registrations_cau_an" class="w-full text-left border-collapse min-w-[950px]">
-                                <thead>
-                                    <tr class="bg-sky-100/80 text-sky-950 text-xs uppercase font-bold border-b border-sky-200">
-                                        <th class="py-3 px-4 w-12 text-center">STT</th>
-                                        <th class="py-3 px-4 w-36">Ngày Gửi</th>
-                                        <th class="py-3 px-4 w-48">Tín Chủ & Lời Nguyện</th>
-                                        <th class="py-3 px-4 w-52">Liên Hệ & Địa Chỉ</th>
-                                        <th class="py-3 px-4">Danh Sách Thành Viên Cầu An</th>
-                                        <th class="py-3 px-4 w-24 text-center">Thao Tác</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="cau-an-admin-list-body" class="divide-y divide-slate-100 text-sm">
-                                    <tr><td colspan="6" class="text-center py-8 text-slate-400 italic">Đang tải danh sách cầu an...</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div id="cau-an-pagination" class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-200 text-xs text-slate-600">
-                            <div id="cau-an-pagination-info" class="italic">Hiển thị 0 - 0 trên 0 bản ghi</div>
-                            <div id="cau-an-pagination-controls" class="flex items-center space-x-1.5 flex-wrap"></div>
-                        </div>
-                    </div>
-
-                    <!-- Sub-tab 3: Quy Y -->
-                    <div id="subpane-phattuc-quyy" class="hidden space-y-4 pt-2">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-slate-100 pb-3">
-                            <div>
-                                <h3 class="text-sm sm:text-base font-bold text-slate-800 uppercase flex items-center">
-                                    <i class="fa-solid fa-table mr-2 text-emerald-600"></i> Bảng Đăng Ký Quy Y Tam Bảo
-                                </h3>
-                                <p class="text-xs text-slate-500 mt-0.5">
-                                    Tổng số lượt đăng ký quy y: <span id="quy-y-total-count" class="font-bold text-emerald-600 text-sm">0</span>
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="exportQuyYToExcel()" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center shadow cursor-pointer">
-                                    <i class="fa-solid fa-file-excel mr-1.5 text-sm"></i> Xuất File Excel Quy Y
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200">
-                            <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2.5 text-xs"></i>
-                            <input type="text" id="quy-y-search" oninput="quyYCurrentPage = 1; renderQuyYAdminList()" placeholder="Tìm kiếm theo Họ tên, SĐT, Địa chỉ,..." class="w-full bg-transparent outline-none text-xs font-medium text-slate-700">
-                        </div>
-
-                        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-                            <table id="registrations_quy_y" class="w-full text-left border-collapse min-w-[950px]">
-                                <thead>
-                                    <tr class="bg-emerald-100/80 text-emerald-950 text-xs uppercase font-bold border-b border-emerald-200">
-                                        <th class="py-3 px-4 w-12 text-center">STT</th>
-                                        <th class="py-3 px-4 w-36">Ngày Gửi</th>
-                                        <th class="py-3 px-4 w-44">Họ Và Tên</th>
-                                        <th class="py-3 px-4 w-36">Ngày Sinh & Giới Tính</th>
-                                        <th class="py-3 px-4 w-52">Số Điện Thoại & Địa Chỉ</th>
-                                        <th class="py-3 px-4">Phát Nguyện Ngũ Giới</th>
-                                        <th class="py-3 px-4 w-24 text-center">Thao Tác</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="quy-y-admin-list-body" class="divide-y divide-slate-100 text-sm">
-                                    <tr><td colspan="7" class="text-center py-8 text-slate-400 italic">Đang tải danh sách quy y...</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div id="quy-y-pagination" class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-200 text-xs text-slate-600">
-                            <div id="quy-y-pagination-info" class="italic">Hiển thị 0 - 0 trên 0 bản ghi</div>
-                            <div id="quy-y-pagination-controls" class="flex items-center space-x-1.5 flex-wrap"></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+</section>
 
             <section id="tab-sec-menu" class="hidden space-y-4">
                 <div class="bg-white rounded-3xl p-4 sm:p-6 lg:p-8 custom-shadow border border-slate-200/80 space-y-5 sm:space-y-6">
@@ -1686,159 +1791,47 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
     </div>
 </div>
 
-<div id="modal-news" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-6 hidden">
-    <div class="bg-white rounded-3xl max-w-6xl w-full h-[96vh] sm:h-[95vh] max-h-[96vh] flex flex-col p-4 sm:p-6 lg:p-10 shadow-2xl border border-slate-200">
-        <div class="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 gap-2">
-            <h3 id="news-modal-title" class="text-base sm:text-xl font-bold font-serif text-slate-900 uppercase truncate">Thêm Bài Viết Mới</h3>
-            <button onclick="closeNewsModal()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-600 text-slate-500 flex items-center justify-center transition flex-shrink-0"><i class="fa-solid fa-xmark text-lg"></i></button>
-        </div>
-
-        <form id="news-form" onsubmit="saveNews(event)" class="overflow-y-auto my-3 sm:my-4 py-2 space-y-5 sm:space-y-6 flex-1 text-xs pr-1">
-            <input type="hidden" id="news-key">
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                <div class="md:col-span-2">
-                    <label class="block font-bold text-slate-700 text-xs sm:text-sm uppercase mb-2">Tiêu đề bài viết <span class="text-rose-600">*</span></label>
-                    <input type="text" id="news-title" required oninput="autoGenerateSlug()" placeholder="Nhập tiêu đề tin tức, sự kiện..." class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none text-sm sm:text-base font-semibold text-slate-800 bg-slate-50/50 shadow-inner">
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 text-xs sm:text-sm uppercase mb-2">Ngày đăng bài <span class="text-rose-600">*</span></label>
-                    <input type="date" id="news-date" required class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none text-sm font-semibold text-slate-800 bg-slate-50/50 shadow-inner">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-                        <label class="font-bold text-slate-700 text-xs sm:text-sm uppercase">Đường dẫn tĩnh (Slug) <span class="text-rose-600">*</span></label>
-                        <span class="text-[11px] text-slate-400 font-medium">Tự động tạo từ tiêu đề</span>
-                    </div>
-                    <input type="text" id="news-slug" required placeholder="duong-dan-bai-viet" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl bg-slate-100 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-rose-500 outline-none text-slate-700 shadow-inner">
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 text-xs sm:text-sm uppercase mb-2">Chọn Chuyên Mục Chính <span class="text-rose-600">*</span></label>
-                    <select id="news-category" onchange="onCategoryChange(this.value)" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl bg-white font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-rose-500 shadow-sm text-sm appearance-none cursor-pointer">
-                        <option value="tin-tuc">Tin Tức (Chung)</option>
-                        <option value="thong-bao">Thông Báo (Khóa tu & Sự kiện)</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="news-tag-group" class="bg-amber-50/40 p-4 sm:p-6 rounded-3xl border border-amber-200/80 shadow-sm">
-                <label class="block font-bold text-slate-700 text-xs sm:text-sm uppercase mb-2">Thẻ Tag Thông Báo / Khóa Tu</label>
-                <select id="news-tag" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl bg-white font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-rose-500 shadow-sm text-sm appearance-none cursor-pointer">
-                </select>
-            </div>
-
-            <div>
-                <label class="block font-bold text-slate-700 text-xs sm:text-sm uppercase mb-2">Ảnh đại diện bài viết</label>
-                <div class="space-y-3">
-                    <div id="imagekit-dropzone"
-                         class="border-2 border-dashed border-rose-300 bg-rose-50/30 hover:bg-rose-50/70 rounded-3xl p-5 sm:p-8 text-center cursor-pointer transition flex flex-col items-center justify-center relative shadow-sm"
-                         ondragover="handleDragOver(event)" 
-                         ondragleave="handleDragLeave(event)" 
-                         ondrop="handleDrop(event)"
-                         onclick="document.getElementById('news-file-input').click()">
-                        
-                        <input type="file" id="news-file-input" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
-                        
-                        <div id="dropzone-prompt" class="space-y-2 pointer-events-none">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl sm:text-2xl shadow-inner">
-                                <i class="fa-solid fa-file-image"></i>
-                            </div>
-                            <p class="font-bold text-slate-800 text-xs sm:text-sm">Kéo thả ảnh vào đây hoặc <span class="text-rose-600 underline">bấm để chọn ảnh</span></p>
-                            <p class="text-[11px] sm:text-xs text-emerald-700 font-semibold"><i class="fa-solid fa-bolt mr-1"></i> Tự động tối ưu hóa nén và chuyển đổi sang định dạng .WebP siêu nhẹ</p>
-                        </div>
-
-                        <div id="dropzone-loading" class="hidden absolute inset-0 bg-white/95 rounded-3xl flex flex-col items-center justify-center space-y-2 p-4">
-                            <i class="fa-solid fa-spinner fa-spin text-rose-600 text-2xl sm:text-3xl"></i>
-                            <p id="dropzone-status-text" class="font-bold text-xs sm:text-sm text-slate-700">Đang nén WebP & tải lên ImageKit...</p>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
-                        <input type="text" id="news-input-image" placeholder="Hoặc dán URL ảnh trực tiếp tại đây..." class="flex-1 px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-rose-500 outline-none bg-slate-50/50 shadow-inner" oninput="previewDirectUrl(this.value)">
-                        <button type="button" onclick="clearNewsImage()" class="px-5 py-3.5 sm:py-4 bg-slate-100 hover:bg-rose-100 hover:text-rose-600 rounded-2xl text-xs font-bold transition shadow-sm">Xóa ảnh</button>
-                    </div>
-
-                    <div id="news-preview-container" class="hidden mt-2 relative w-48 sm:w-56 h-32 sm:h-36 rounded-2xl overflow-hidden border-2 border-rose-200 bg-slate-50 shadow-md">
-                        <img id="news-preview-img" alt="Xem trước ảnh" class="w-full h-full object-cover">
-                        <div id="news-preview-badge" class="absolute bottom-2 right-2 bg-black/75 text-amber-200 text-xs px-2.5 py-1 rounded-lg font-mono font-bold">WebP</div>
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <div class="flex flex-col gap-2.5 mb-2">
-                    <div class="flex items-center justify-between">
-                        <label class="font-bold text-slate-700 text-xs sm:text-sm uppercase">Nội dung chi tiết bài viết <span class="text-rose-600">*</span></label>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-slate-100 p-2.5 sm:p-3 rounded-2xl border border-slate-300 shadow-inner">
-                        <button type="button" onclick="execCmd('bold')" title="In đậm" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl font-bold shadow-sm transition text-xs"><i class="fa-solid fa-bold"></i></button>
-                        <button type="button" onclick="execCmd('italic')" title="In nghiêng" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl italic shadow-sm transition text-xs"><i class="fa-solid fa-italic"></i></button>
-                        <button type="button" onclick="execCmd('underline')" title="Gạch chân" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl underline shadow-sm transition text-xs"><i class="fa-solid fa-underline"></i></button>
-                        
-                        <span class="text-slate-300 font-light hidden sm:inline">|</span>
-                        
-                        <button type="button" onclick="execCmd('justifyLeft')" title="Căn Trái" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl shadow-sm transition text-xs"><i class="fa-solid fa-align-left"></i></button>
-                        <button type="button" onclick="execCmd('justifyCenter')" title="Căn Giữa" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl shadow-sm transition text-xs"><i class="fa-solid fa-align-center"></i></button>
-                        <button type="button" onclick="execCmd('justifyRight')" title="Căn Phải" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl shadow-sm transition text-xs"><i class="fa-solid fa-align-right"></i></button>
-                        <button type="button" onclick="execCmd('justifyFull')" title="Căn Đều" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl shadow-sm transition text-xs"><i class="fa-solid fa-align-justify"></i></button>
-                        
-                        <span class="text-slate-300 font-light hidden sm:inline">|</span>
-                        
-                        <button type="button" onclick="formatHeading('H2')" title="Tiêu đề chính (H2)" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl font-bold shadow-sm transition text-xs">H2</button>
-                        <button type="button" onclick="formatHeading('H3')" title="Tiêu đề phụ (H3)" class="px-3 py-2 bg-white hover:bg-rose-100 hover:text-rose-700 text-slate-800 rounded-xl font-bold shadow-sm transition text-xs">H3</button>
-                        <button type="button" onclick="formatQuote()" title="Trích dẫn" class="px-3 py-2 bg-white hover:bg-amber-100 text-amber-800 rounded-xl shadow-sm transition text-xs font-bold"><i class="fa-solid fa-quote-left mr-1"></i>Trích dẫn</button>
-                        
-                        <span class="text-slate-300 font-light hidden sm:inline">|</span>
-
-                        <button type="button" onclick="openInlineImageModal()" title="Chèn ảnh tự động nén WebP vào đoạn văn" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl font-bold shadow-sm transition text-xs flex items-center gap-1.5">
-                            <i class="fa-solid fa-image text-blue-600 text-sm"></i> Chèn Ảnh
-                        </button>
-
-                        <button type="button" onclick="openFacebookEmbedModal()" title="Gắn link hoặc khung nhúng bài viết Facebook" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold shadow-sm transition text-xs flex items-center gap-1.5">
-                            <i class="fa-brands fa-facebook text-indigo-600 text-sm"></i> Gắn Bài Facebook
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="relative">
-                    <div id="wysiwyg-editor" contenteditable="true" onkeydown="handleWysiwygKeyDown(event)" class="w-full px-4 sm:px-6 py-4 sm:py-5 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-rose-500 outline-none font-sans text-sm sm:text-base leading-relaxed text-slate-800 bg-white shadow-inner overflow-y-auto" placeholder="Soạn thảo nội dung chi tiết bài viết tại đây..."></div>
-                </div>
-            </div>
-
-            <div class="border-t border-slate-200 pt-5 sm:pt-6 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <label class="font-bold text-slate-700 text-xs sm:text-sm uppercase flex items-center gap-2">
-                        <i class="fa-solid fa-images text-rose-600 text-base"></i> Bộ sưu tập ảnh đính kèm phía dưới bài viết
-                    </label>
-                    <div class="flex items-center gap-2.5">
-                        <button type="button" onclick="triggerBatchGalleryUpload()" class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Tải nhiều ảnh
-                        </button>
-                        <button type="button" onclick="addGalleryImageInput()" class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-plus"></i> Thêm ô URL
-                        </button>
-                    </div>
-                </div>
-                <input type="file" id="gallery-batch-file-input" multiple accept="image/*" class="hidden" onchange="handleBatchGalleryUpload(event)">
-                <div id="gallery-images-container" class="space-y-3"></div>
-            </div>
-
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-4 pt-4 sm:pt-5 border-t border-slate-200">
-                <button type="button" onclick="closeNewsModal()" class="w-full sm:w-auto px-7 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition text-xs uppercase">Hủy</button>
-                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white font-bold rounded-2xl transition shadow-lg shadow-rose-600/25 text-xs uppercase tracking-wider">Lưu Bài Viết</button>
-            </div>
-        </form>
-    </div>
+<div id="modal-news" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+<div class="writer">
+<header class="wtop">
+<i class="fa-solid fa-pen-nib"></i><h3 id="news-modal-title">Viết bài mới</h3>
+<button type="button" id="w-preview" onclick="writer.preview()"><i class="fa-regular fa-eye"></i> Xem trước</button>
+<button type="submit" form="news-form" id="w-save"><i class="fa-solid fa-check"></i> Lưu bài</button>
+<button type="button" onclick="closeNewsModal()" aria-label="Đóng trình soạn thảo"><i class="fa-solid fa-xmark"></i></button>
+</header>
+<nav class="w-tabs"><button onclick="writer.panel(false)">Nội dung</button><button onclick="writer.panel(true)">Thiết lập bài</button></nav>
+<form id="news-form" onsubmit="saveNews(event)">
+<input type="hidden" id="news-key">
+<div class="w-page">
+<div class="w-title"><label for="news-title">Tiêu đề bài viết</label><textarea id="news-title" required rows="1" oninput="autoGenerateSlug();writer.size()" placeholder="Nhập tiêu đề bài viết…"></textarea></div>
+<div id="w-tools" role="toolbar" aria-label="Định dạng bài viết"></div>
+<div id="wysiwyg-editor" role="textbox" aria-label="Nội dung bài viết" aria-multiline="true" contenteditable="true" class="w-prose" spellcheck="true"></div>
+<div class="w-foot"><span id="w-count"></span><span>Ctrl + Z để hoàn tác</span></div>
 </div>
+<aside class="w-side">
+<section><h4><i class="fa-solid fa-sliders"></i> Thiết lập bài viết</h4>
+<label for="news-date">Ngày đăng</label><input type="date" id="news-date" required>
+<label for="news-category">Chuyên mục</label>
+<select id="news-category" onchange="onCategoryChange(this.value)"><option value="tin-tuc">Tin tức</option><option value="thong-bao">Thông báo & Khóa tu</option></select>
+<div id="news-tag-group"><label for="news-tag">Thẻ chủ đề</label><select id="news-tag"></select></div>
+<label for="news-slug">Đường dẫn bài viết</label><input id="news-slug" oninput="this.dataset.manual=this.value?'1':''" placeholder="Tạo tự động theo tiêu đề">
+</section>
+<section><h4><i class="fa-regular fa-image"></i> Ảnh đại diện</h4>
+<div id="imagekit-dropzone" tabindex="0" role="button" onkeydown="if(event.target===this && ['Enter',' '].includes(event.key)){event.preventDefault();this.click()}" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="if(event.target!==this.querySelector('input'))document.getElementById('news-file-input').click()">
+<input type="file" hidden id="news-file-input" accept="image/*" onchange="handleFileSelect(event)">
+<div id="dropzone-prompt"><i class="fa-solid fa-cloud-arrow-up"></i><b>Chọn ảnh hoặc kéo thả</b><small>Tự động nén sang WebP</small></div>
+<div id="dropzone-loading" class="hidden"><span id="dropzone-status-text"></span></div>
+</div>
+<div class="w-url"><input id="news-input-image" type="text" aria-label="Đường dẫn ảnh đại diện" placeholder="Hoặc dán liên kết ảnh" oninput="previewDirectUrl(this.value)"><button type="button" title="Xóa ảnh" aria-label="Xóa ảnh" onclick="clearNewsImage()"><i class="fa-regular fa-trash-can"></i></button></div>
+<div id="news-preview-container" class="hidden"><img id="news-preview-img" alt="Ảnh đại diện"></div>
+</section></aside></form>
+<div id="w-reader" hidden><article class="w-prose"></article></div>
+</div></div>
 
 <div id="modal-inline-image" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[92vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 gap-2">
-            <h3 class="text-sm sm:text-base font-bold font-serif text-slate-900 uppercase"><i class="fa-solid fa-file-image mr-2 text-rose-600 text-base sm:text-lg"></i> Chèn Đường Dẫn Ảnh Vào Đoạn Văn</h3>
+            <h3 class="text-sm sm:text-base font-bold font-serif text-slate-900 uppercase"><i class="fa-solid fa-file-image mr-2 text-rose-600 text-base sm:text-lg"></i> Chèn ảnh vào nội dung</h3>
             <button onclick="closeInlineImageModal()" class="text-slate-400 hover:text-slate-600 text-lg p-1"><i class="fa-solid fa-xmark"></i></button>
         </div>
         
@@ -1851,11 +1844,11 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 <span class="bg-white px-3 text-slate-400 font-bold text-xs uppercase">Hoặc Dán URL Ảnh Có Sẵn</span>
             </div>
             <div>
-                <input type="text" id="inline-image-url" placeholder="https://ik.imagekit.io/.../image.webp" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-xs sm:text-sm outline-none bg-slate-50 font-medium">
+                <input type="text" id="inline-image-url" placeholder="https://ik.imagekit.io/.../image.webp" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-xs sm:text-sm outline-none bg-slate-50 font-medium"><input type="text" id="w-caption" hidden placeholder="Chú thích ảnh (không bắt buộc)" aria-label="Chú thích ảnh" style="margin-top:12px">
             </div>
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-3 pt-4 border-t border-slate-100">
+<div class="vh-save-row">
                 <button type="button" onclick="closeInlineImageModal()" class="w-full sm:w-auto px-6 py-3 bg-slate-100 rounded-2xl font-bold uppercase text-xs">Hủy</button>
-                <button type="button" onclick="confirmInsertInlineImage()" class="w-full sm:w-auto px-7 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Chèn Link Ảnh</button>
+                <button type="button" onclick="confirmInsertInlineImage()" class="w-full sm:w-auto px-7 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Chèn ảnh</button>
             </div>
         </div>
     </div>
@@ -1872,7 +1865,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 <label class="block font-bold text-slate-700 uppercase mb-2">Dán Link Bài Viết hoặc Video Facebook <span class="text-rose-600">*</span></label>
                 <input type="url" id="fb-post-url" placeholder="https://www.facebook.com/permalink.php?story_fbid=..." class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-xs sm:text-sm outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50 font-medium">
             </div>
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-3 pt-4 border-t border-slate-100">
+<div class="vh-save-row">
                 <button type="button" onclick="closeFacebookEmbedModal()" class="w-full sm:w-auto px-6 py-3 bg-slate-100 rounded-2xl font-bold uppercase text-xs">Hủy</button>
                 <button type="button" onclick="confirmInsertFacebookEmbed()" class="w-full sm:w-auto px-7 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md shadow-indigo-600/20 transition uppercase text-xs">Gắn Vào Bài</button>
             </div>
@@ -1913,7 +1906,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                     <img id="video-thumb-preview-img" alt="Thumbnail preview" class="w-full h-full object-cover">
                 </div>
             </div>
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-3 pt-4 border-t border-slate-100">
+<div class="vh-save-row">
                 <button type="button" onclick="closeVideoModal()" class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-2xl font-bold uppercase text-xs">Hủy</button>
                 <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-2xl shadow-md shadow-amber-600/20 transition uppercase text-xs">Lưu Video</button>
             </div>
@@ -1923,17 +1916,18 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
 
 <!-- TOPCV-STYLE AVATAR CROPPER MODAL (MONK MODAL) -->
 <div id="modal-monk" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-4xl w-full p-4 sm:p-6 lg:p-8 shadow-2xl border border-slate-200 space-y-5 sm:space-y-6 max-h-[95vh] overflow-y-auto">
+<div class="vh-profile-dialog">
         <div class="flex items-center justify-between pb-3.5 sm:pb-4 border-b border-slate-100 gap-2">
             <h3 id="monk-modal-title" class="text-base sm:text-xl font-bold font-serif text-slate-900 uppercase">Thêm / Sửa Thành Viên Chư Tăng Ni </h3>
             <button onclick="closeMonkModal()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-600 flex items-center justify-center transition flex-shrink-0"><i class="fa-solid fa-xmark text-lg"></i></button>
         </div>
 
-        <form id="monk-form" onsubmit="saveMonk(event)" class="space-y-5 sm:space-y-6 text-xs sm:text-sm">
+<nav class="vh-profile-tabs"><button type="button" onclick="bioPanel(false)">Tiểu sử</button><button type="button" onclick="bioPanel(true)">Thông tin & ảnh</button></nav>
+<form id="monk-form" onsubmit="saveMonk(event)">
             <input type="hidden" id="monk-key">
             <input type="hidden" id="monk-original-image">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+<div class="vh-profile-fields">
                 <div class="space-y-4">
                     <div>
                         <label class="block font-bold text-slate-700 uppercase mb-1.5">Pháp danh / Họ tên <span class="text-rose-600">*</span></label>
@@ -1952,7 +1946,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 <div class="bg-slate-50 p-3.5 sm:p-4 rounded-2xl border border-slate-200 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <label class="font-bold text-slate-800 uppercase text-xs flex items-center gap-1.5">
-                            <i class="fa-solid fa-crop text-rose-600"></i> Cắt Ảnh Đại Diện Hình Vuông (1:1)
+                            <i class="fa-solid fa-crop text-rose-600"></i> Ảnh đại diện
                         </label>
                         <input type="file" id="monk-file-input" accept="image/*" class="hidden" onchange="initTopCVCropper(event)">
                         <button type="button" onclick="document.getElementById('monk-file-input').click()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs uppercase shadow-sm transition">
@@ -1989,59 +1983,25 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 </div>
             </div>
 
-            <div>
-                <div class="flex items-center justify-between mb-2">
-                    <label class="block font-bold text-slate-700 uppercase text-xs">Tiểu sử chi tiết</label>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 bg-slate-200/80 p-2 rounded-xl mb-2">
-                    <button type="button" onclick="execMonkCmd('bold')" class="px-2.5 py-1 bg-white rounded-lg text-xs font-bold text-slate-800 hover:bg-rose-100 transition"><i class="fa-solid fa-bold"></i></button>
-                    <button type="button" onclick="execMonkCmd('italic')" class="px-2.5 py-1 bg-white rounded-lg text-xs italic text-slate-800 hover:bg-rose-100 transition"><i class="fa-solid fa-italic"></i></button>
-                    <button type="button" onclick="execMonkCmd('underline')" class="px-2.5 py-1 bg-white rounded-lg text-xs underline text-slate-800 hover:bg-rose-100 transition"><i class="fa-solid fa-underline"></i></button>
-                    <span class="text-slate-400">|</span>
-                    <button type="button" onclick="formatMonkHeading('H2')" class="px-2.5 py-1 bg-white rounded-lg text-xs font-bold text-slate-800 hover:bg-rose-100 transition">H2</button>
-                    <button type="button" onclick="formatMonkHeading('H3')" class="px-2.5 py-1 bg-white rounded-lg text-xs font-bold text-slate-800 hover:bg-rose-100 transition">H3</button>
-                    <button type="button" onclick="formatMonkQuote()" class="px-2.5 py-1 bg-white rounded-lg text-xs font-bold text-amber-900 hover:bg-amber-100 transition"><i class="fa-solid fa-quote-left mr-1"></i>Trích dẫn</button>
-                    <span class="text-slate-400">|</span>
-                    <button type="button" onclick="openMonkInlineImageModal()" class="px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-bold flex items-center gap-1 transition">
-                        <i class="fa-solid fa-image"></i> Chèn Ảnh
-                    </button>
-                </div>
-                <div id="monk-bio-editor" contenteditable="true" onmouseover="handleStageEditorMouseOver(event)" onmouseout="handleStageEditorMouseOut(event)" class="w-full min-h-[140px] px-4 py-3 border border-slate-300 rounded-2xl outline-none bg-slate-50 text-xs font-normal text-slate-800 shadow-inner leading-relaxed"></div>
-            </div>
-
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-3 pt-4 border-t border-slate-100">
+<div class="vh-compose">
+ <div class="vh-comp-head"><strong>Tiểu sử chi tiết</strong><button type="button" class="vh-review"><i class="fa-regular fa-eye"></i> Xem trước</button></div>
+ <div class="vh-scroll">
+ <div class="vh-tools" role="toolbar" aria-label="Định dạng Tiểu sử chi tiết"></div>
+ <div id="monk-bio-editor" class="w-prose vh-write " contenteditable="true" role="textbox" aria-label="Tiểu sử chi tiết" aria-multiline="true"></div>
+ </div>
+ <div class="vh-meter"></div></div>
+<div class="vh-save-row">
                 <button type="button" onclick="closeMonkModal()" class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-2xl font-bold uppercase text-xs">Hủy</button>
-                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Lưu Thông Tin</button>
+                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Lưu thông tin</button>
             </div>
         </form>
     </div>
 </div>
 
-<div id="modal-monk-inline-image" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[92vh] overflow-y-auto">
-        <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 gap-2">
-            <h3 class="text-sm sm:text-base font-bold font-serif text-slate-900 uppercase"><i class="fa-solid fa-file-image mr-2 text-rose-600 text-base sm:text-lg"></i> Chèn Ảnh Vào Tiểu Sử Chư Tăng Ni</h3>
-            <button onclick="closeMonkInlineImageModal()" class="text-slate-400 hover:text-slate-600 text-lg p-1"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="space-y-4 text-xs sm:text-sm">
-            <div>
-                <label class="block font-bold text-slate-700 uppercase mb-2">Chọn ảnh từ máy tính (Tự động WebP)</label>
-                <input type="file" id="monk-inline-file-input" accept="image/*" class="w-full px-3 sm:px-4 py-3 border border-slate-300 rounded-xl outline-none bg-slate-50 text-xs" onchange="processMonkInlineImageFile(event)">
-            </div>
-            <div class="relative text-center border-t border-slate-200 pt-3">
-                <span class="bg-white px-3 text-slate-400 font-bold text-xs uppercase">Hoặc Dán URL Ảnh Có Sẵn</span>
-            </div>
-            <div>
-                <input type="text" id="monk-inline-image-url" placeholder="https://..." class="w-full px-4 py-3 border border-slate-300 rounded-xl text-xs outline-none bg-slate-50">
-            </div>
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-3 pt-4 border-t border-slate-100">
-                <button type="button" onclick="closeMonkInlineImageModal()" class="w-full sm:w-auto px-6 py-3 bg-slate-100 rounded-2xl font-bold uppercase text-xs">Hủy</button>
-                <button type="button" onclick="confirmInsertMonkInlineImage()" class="w-full sm:w-auto px-7 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md transition uppercase text-xs">Chèn Link Ảnh</button>
-            </div>
-        </div>
-    </div>
-</div>
-
+<dialog id="vh-review-dialog" aria-label="Xem trước nội dung">
+ <div class="vh-comp-head"><strong>Xem trước</strong><button type="button" class="vh-review" onclick="this.closest('dialog').close()">Quay lại</button></div>
+ <article class="w-prose"></article>
+</dialog>
 <div id="modal-menu" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl border border-slate-200 space-y-5 sm:space-y-6 max-h-[92vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3.5 sm:pb-4 border-b border-slate-100 gap-2">
@@ -2062,7 +2022,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 <label class="block font-bold text-slate-700 uppercase mb-2">Thứ tự hiển thị (Số nguyên)</label>
                 <input type="number" id="menu-order" value="1" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-sm outline-none bg-slate-50 font-bold text-slate-700 shadow-inner">
             </div>
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-3 pt-4 border-t border-slate-100">
+<div class="vh-save-row">
                 <button type="button" onclick="closeMenuModal()" class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-2xl font-bold uppercase text-xs">Hủy</button>
                 <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Lưu Menu</button>
             </div>
@@ -2093,7 +2053,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 <label class="block font-bold text-slate-700 uppercase mb-2">Mã PIN Đăng Nhập (4-8 ký tự) <span class="text-rose-600">*</span></label>
                 <input type="text" id="admin-acc-pin" required placeholder="Ví dụ: 9999" maxlength="8" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-sm sm:text-base font-bold tracking-widest outline-none bg-slate-50 font-mono shadow-inner">
             </div>
-            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:space-x-3 pt-4 border-t border-slate-100">
+<div class="vh-save-row">
                 <button type="button" onclick="closeAddAdminModal()" class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-2xl font-bold uppercase text-xs">Hủy</button>
                 <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Cấp Tài Khoản</button>
             </div>
@@ -2101,7 +2061,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
     </div>
 </div>
 
-<div id="modal-confirm" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+<div id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-msg" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5 border border-rose-100">
         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-2xl sm:text-3xl shadow-inner">
             <i class="fa-solid fa-triangle-exclamation"></i>
@@ -2110,7 +2070,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             <h4 class="text-lg sm:text-xl font-bold font-serif text-slate-900">Xác Nhận Xóa</h4>
             <p id="confirm-msg" class="text-xs sm:text-sm text-slate-500 font-medium mt-2">Hành động này không thể hoàn tác. Bạn có chắc chắn muốn xóa?</p>
         </div>
-        <div class="flex flex-col-reverse sm:flex-row gap-2.5 sm:space-x-3 pt-2">
+        <div class="reg-confirm">
             <button onclick="closeConfirmModal(false)" class="w-full py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-2xl transition uppercase">Hủy bỏ</button>
             <button onclick="closeConfirmModal(true)" class="w-full py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-2xl shadow-md shadow-rose-600/20 transition uppercase">Xác Nhận Xóa</button>
         </div>
@@ -2159,7 +2119,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
         let adminAccountsData = {};
         let confirmResolver = null;
         let currentAdminRole = 'super';
-        let activeStageEditor = null;
+        let insertMedia = null;
         let activeTooltip = null;
         let overviewPieChartInstance = null;
         
@@ -2170,7 +2130,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
         let currentQAPage = 1;
         let qaPerPage = 10;
 
-        let lastMonkSelectionRange = null;
+        
 
         /* TOPCV CROPPER STATE */
         let topcvImage = null;
@@ -2218,7 +2178,18 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             settings: 'Cài đặt hệ thống'
         };
 
+        function nextTagHue(){
+            const hues=[39,148,196,270,352,25,173,325,...Object.values(tagsData).map(t=>t.hue).filter(Number.isInteger)];
+            let best=-1,hue=0;
+            for(let h=0;h<360;h++){
+                const gap=Math.min(...hues.map(k=>Math.min(Math.abs(k-h),360-Math.abs(k-h))));
+                if(gap>best){best=gap;hue=h}
+            }
+            return hue;
+        }
         function getTagStyleObject(tagName) {
+            const hue=Object.values(tagsData).find(t=>t.name===tagName)?.hue;
+            if(Number.isInteger(hue))return {bg:'hsl('+hue+' 90% 95%)',text:'hsl('+hue+' 79% 26%)',border:'hsl('+hue+' 74% 76%)'};
             if (!tagName) return PRESET_TAG_COLORS[0];
             const lower = tagName.toLowerCase().trim();
             
@@ -2794,7 +2765,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
 
                 if(config.arch_badge) document.getElementById('about-arch-badge').value = config.arch_badge || '';
                 if(config.arch_title) document.getElementById('about-arch-title').value = config.arch_title || '';
-                if(config.arch_desc) document.getElementById('about-arch-desc').value = config.arch_desc || '';
+                archComposer.reset(config.arch_desc||'');
 
                 const archContainer = document.getElementById('architecture-items-container');
                 archContainer.innerHTML = '';
@@ -2893,94 +2864,23 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block font-bold text-slate-800 text-xs uppercase mb-1.5">Nhãn mốc thời gian (Ví dụ: Giai Đoạn Khởi Nguyên (1985))</label>
-                        <input type="text" class="stage-badge-input w-full px-4 sm:px-5 py-3 sm:py-3.5 border border-slate-300 rounded-xl outline-none bg-white font-semibold text-sm text-slate-900 shadow-inner" value="${data.badge || ''}">
+                        <input type="text" class="stage-badge-input w-full px-4 sm:px-5 py-3 sm:py-3.5 border border-slate-300 rounded-xl outline-none bg-white font-semibold text-sm text-slate-900 shadow-inner" value="${regEsc(data.badge || '')}">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-800 text-xs uppercase mb-1.5">Tiêu đề giai đoạn</label>
-                        <input type="text" class="stage-subtitle-input w-full px-4 sm:px-5 py-3 sm:py-3.5 border border-slate-300 rounded-xl outline-none bg-white font-semibold text-sm text-slate-900 shadow-inner" value="${data.subtitle || ''}">
+                        <input type="text" class="stage-subtitle-input w-full px-4 sm:px-5 py-3 sm:py-3.5 border border-slate-300 rounded-xl outline-none bg-white font-semibold text-sm text-slate-900 shadow-inner" value="${regEsc(data.subtitle || '')}">
                     </div>
                 </div>
-                <div>
-                    <label class="block font-bold text-slate-800 text-xs uppercase mb-1.5">Mô tả chi tiết giai đoạn (Hỗ trợ định dạng rich text & chèn link ảnh)</label>
-                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-slate-200/80 p-2 sm:p-2.5 rounded-xl mb-2.5">
-                        <button type="button" onclick="execStageCmd(this, 'bold')" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs font-bold shadow-2xs text-slate-800 hover:bg-rose-100 transition" title="In đậm"><i class="fa-solid fa-bold"></i></button>
-                        <button type="button" onclick="execStageCmd(this, 'italic')" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs italic shadow-2xs text-slate-800 hover:bg-rose-100 transition" title="In nghiêng"><i class="fa-solid fa-italic"></i></button>
-                        <button type="button" onclick="execStageCmd(this, 'underline')" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs underline shadow-2xs text-slate-800 hover:bg-rose-100 transition" title="Gạch chân"><i class="fa-solid fa-underline"></i></button>
-                        <span class="text-slate-400 font-light hidden sm:inline">|</span>
-                        <button type="button" onclick="execStageCmd(this, 'justifyLeft')" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs shadow-2xs text-slate-800 hover:bg-rose-100 transition" title="Căn trái"><i class="fa-solid fa-align-left"></i></button>
-                        <button type="button" onclick="execStageCmd(this, 'justifyCenter')" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs shadow-2xs text-slate-800 hover:bg-rose-100 transition" title="Căn giữa"><i class="fa-solid fa-align-center"></i></button>
-                        <button type="button" onclick="execStageCmd(this, 'justifyRight')" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs shadow-2xs text-slate-800 hover:bg-rose-100 transition" title="Căn phải"><i class="fa-solid fa-align-right"></i></button>
-                        <span class="text-slate-400 font-light hidden sm:inline">|</span>
-                        <button type="button" onclick="formatStageHeading(this, 'H2')" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs font-bold shadow-2xs text-slate-800 hover:bg-rose-100 transition">H2</button>
-                        <button type="button" onclick="formatStageHeading(this, 'H3')" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs font-bold shadow-2xs text-slate-800 hover:bg-rose-100 transition">H3</button>
-                        <button type="button" onclick="formatStageQuote(this)" class="px-2.5 sm:px-3 py-1.5 bg-white rounded-lg text-xs font-bold text-amber-900 shadow-2xs hover:bg-amber-100 transition"><i class="fa-solid fa-quote-left mr-1"></i>Trích dẫn</button>
-                        <span class="text-slate-400 font-light hidden sm:inline">|</span>
-                        <button type="button" onclick="openStageInlineImageModal(this)" class="px-3 sm:px-3.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-bold shadow-2xs flex items-center gap-1.5 transition">
-                            <i class="fa-solid fa-image text-blue-600"></i> Chèn Ảnh
-                        </button>
-                    </div>
-                    <div contenteditable="true" class="stage-desc-editor w-full min-h-[150px] px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-xl outline-none bg-white text-sm font-medium leading-relaxed text-slate-900 shadow-inner relative" onmouseover="handleStageEditorMouseOver(event)" onmouseout="handleStageEditorMouseOut(event)">${cleanDesc}</div>
-                </div>
-            `;
+<div class="vh-compose">
+ <div class="vh-comp-head"><strong>Nội dung giai đoạn</strong><button type="button" class="vh-review"><i class="fa-regular fa-eye"></i> Xem trước</button></div>
+ <div class="vh-scroll">
+ <div class="vh-tools" role="toolbar" aria-label="Định dạng Nội dung giai đoạn"></div>
+ <div  class="w-prose vh-write stage-desc-editor" contenteditable="true" role="textbox" aria-label="Nội dung giai đoạn" aria-multiline="true"></div>
+ </div>
+ <div class="vh-meter"></div></div>            `;
             container.appendChild(div);
+            attachComposer(div.querySelector('.stage-desc-editor'),cleanDesc);
         }
-
-        function execStageCmd(btn, cmd) {
-            const editor = btn.closest('.history-stage-item').querySelector('.stage-desc-editor');
-            editor.focus();
-            document.execCommand(cmd, false, null);
-        }
-
-        function formatStageHeading(btn, tag) {
-            const editor = btn.closest('.history-stage-item').querySelector('.stage-desc-editor');
-            editor.focus();
-            document.execCommand('formatBlock', false, tag === 'H2' ? '<h2>' : '<h3>');
-        }
-
-        function formatStageQuote(btn) {
-            const editor = btn.closest('.history-stage-item').querySelector('.stage-desc-editor');
-            editor.focus();
-            document.execCommand('formatBlock', false, '<blockquote>');
-        }
-
-        function openStageInlineImageModal(btn) {
-            activeStageEditor = btn.closest('.history-stage-item').querySelector('.stage-desc-editor');
-            activeStageEditor.focus();
-            document.getElementById('inline-image-url').value = '';
-            document.getElementById('inline-file-input').value = '';
-            document.getElementById('modal-inline-image').classList.remove('hidden');
-        }
-
-        function handleStageEditorMouseOver(event) {
-            const target = event.target.closest('a[data-img-preview]');
-            if (!target) return;
-            const imgUrl = target.getAttribute('data-img-preview');
-            if (!imgUrl) return;
-
-            if (activeTooltip) activeTooltip.remove();
-
-            const tooltip = document.createElement('div');
-            tooltip.className = "fixed z-50 p-2 bg-white rounded-xl shadow-2xl border border-slate-200 pointer-events-none flex flex-col items-center animate-fade-in";
-            tooltip.innerHTML = `
-                <img src="${imgUrl}" class="w-48 h-32 object-cover rounded-lg border border-slate-100 shadow-sm" onerror="this.src='https://placehold.co/200x150/f3f4f6/9ca3af?text=Image'">
-                <span class="text-[10px] text-slate-500 font-mono mt-1 font-bold">Xem trước ảnh</span>
-            `;
-            document.body.appendChild(tooltip);
-            activeTooltip = tooltip;
-
-            const rect = target.getBoundingClientRect();
-            tooltip.style.left = `${Math.min(rect.left, window.innerWidth - 220)}px`;
-            tooltip.style.top = `${rect.top - 150 > 10 ? rect.top - 150 : rect.bottom + 10}px`;
-        }
-
-        function handleStageEditorMouseOut(event) {
-            const target = event.target.closest('a[data-img-preview]');
-            if (target && activeTooltip) {
-                activeTooltip.remove();
-                activeTooltip = null;
-            }
-        }
-
         async function saveAboutHistory(e) {
             e.preventDefault();
             try {
@@ -2997,7 +2897,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 stageItems.forEach(item => {
                     const badge = item.querySelector('.stage-badge-input').value.trim();
                     const subtitle = item.querySelector('.stage-subtitle-input').value.trim();
-                    const desc = item.querySelector('.stage-desc-editor').innerHTML.trim();
+                    const desc = writer.clean(item.querySelector('.stage-desc-editor').innerHTML).trim();
                     stages.push({ badge, subtitle, desc });
                 });
                 config.stages = stages;
@@ -3017,7 +2917,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
 
                 config.arch_badge = document.getElementById('about-arch-badge').value.trim();
                 config.arch_title = document.getElementById('about-arch-title').value.trim();
-                config.arch_desc = document.getElementById('about-arch-desc').value.trim();
+                config.arch_desc = writer.clean(document.getElementById('about-arch-desc').innerHTML).trim();
 
                 const cards = document.querySelectorAll('.arch-item-card');
                 const archItems = [];
@@ -3124,10 +3024,11 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 }
             }
             try {
-                await database.ref(`tags/${slug}`).set({ name, slug });
+                if(!slug||['tin-tuc','thong-bao','constructor','prototype','__proto__'].includes(slug))return showToast('Tên thẻ không hợp lệ hoặc đã được dành riêng.',true);
+                await database.ref(`tags/${slug}`).set({ name, slug, hue:nextTagHue() });
                 nameInput.value = '';
-                showToast("Thêm thẻ tag mới thành công!");
-                await loadTags();
+                showToast("Đã thêm thẻ và gán màu mới.");
+                await loadTags(); renderTagStatistics();renderNewsTable();renderOverviewRecentNews();
             } catch (err) {
                 showToast("Lỗi khi thêm tag: " + err.message, true);
             }
@@ -3150,9 +3051,9 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                     <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
                         <div class="flex flex-wrap items-center gap-2 sm:space-x-3">
                             <span class="px-3 py-1 rounded-lg text-xs font-bold border" style="background-color: ${styleObj.bg}; color: ${styleObj.text}; border-color: ${styleObj.border}">
-                                ${tag.name}
+                                ${regEsc(tag.name)}
                             </span>
-                            <span class="text-[11px] text-slate-400 font-mono">slug: ${tag.slug || key}</span>
+                            <span class="text-[11px] text-slate-400 font-mono">slug: ${regEsc(tag.slug || key)}</span>
                         </div>
                         <button onclick="deleteTag('${key}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition shadow-xs"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
                     </div>
@@ -3581,7 +3482,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
         function autoGenerateSlug() {
             const titleVal = document.getElementById('news-title').value;
             const slugInput = document.getElementById('news-slug');
-            if (slugInput) slugInput.value = generateSlug(titleVal);
+            if (slugInput && !slugInput.dataset.manual) slugInput.value = generateSlug(titleVal);
         }
 
         function onCategoryChange(val) {
@@ -3593,76 +3494,253 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             }
         }
 
-        function execCmd(command, value = null) {
-            document.execCommand(command, false, value);
-            document.getElementById('wysiwyg-editor').focus();
-        }
+        const writer=(()=>{
+ const by=id=>document.getElementById(id),ed=by('wysiwyg-editor'),tools=by('w-tools'),form=by('news-form'),page=form.querySelector('.w-page'),root=form.parentElement;
+ const peek=document.createElement('div');
+ peek.id='w-peek';peek.hidden=true;peek.setAttribute('role','tooltip');
+ peek.innerHTML='<img alt=""><div></div>';
+ document.body.append(peek);
+ let active=null;
+ function dismiss(){peek.hidden=true;active=null}
+ function showImage(a){
+   if(!a||!a.closest('.vh-write,#wysiwyg-editor'))return;
+   const src=safe(a.dataset.imgPreview);if(!src)return;
+   active=a;
+   const img=peek.firstChild,caption=a.dataset.caption||a.title||'Ảnh trong bài';
+   img.hidden=false;img.alt=caption;
+   img.onerror=()=>{img.hidden=true;peek.lastChild.textContent='Không tải được ảnh xem trước'};
+   peek.lastChild.textContent=caption;img.src=src;peek.hidden=false;
+   const r=a.getBoundingClientRect(),w=peek.offsetWidth,h=peek.offsetHeight;
+   peek.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2))+'px';
+   peek.style.top=Math.max(8,r.top>=h+12?r.top-h-8:Math.min(innerHeight-h-8,r.bottom+8))+'px';
+ }
+ const imgLink=e=>e.target.closest?.(':is(.vh-write,#wysiwyg-editor) a[data-img-preview]');
+ document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')showImage(imgLink(e))});
+ document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&imgLink(e)===active)dismiss()});
+ document.addEventListener('click',e=>{
+   const a=imgLink(e);if(!a)return;
+   e.preventDefault();showImage(a)
+ });
+ document.addEventListener('focusin',e=>showImage(imgLink(e)));
+ document.addEventListener('focusout',dismiss);
+ document.addEventListener('pointerdown',e=>{if(active!==imgLink(e))dismiss()},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.target.closest?.('.vh-write,#wysiwyg-editor'))dismiss()});
+ document.addEventListener('scroll',dismiss,true);
+ window.addEventListener('resize',dismiss);
 
-        function formatHeading(tag) {
-            execCmd('formatBlock', tag === 'H2' ? '<h2>' : '<h3>');
-        }
+ const syncMap=new WeakMap();
+ document.addEventListener('selectionchange',()=>{
+   const node=getSelection()?.anchorNode;
+   const host=(node?.nodeType===1?node:node?.parentElement)?.closest('.vh-write,#wysiwyg-editor');
+   if(host)syncMap.get(host)?.()
+ });
+ function create(ed,tools,meter){
+ let saved=null;
+ const actions=[
+ ['undo','Hoàn tác','rotate-left'],['redo','Làm lại','rotate-right'],null,
+ ['bold','In đậm','bold'],['italic','In nghiêng','italic'],['underline','Gạch chân','underline'],['strikeThrough','Gạch ngang','strikethrough'],null,
+ ['p','Đoạn văn','paragraph'],['h2','Tiêu đề lớn'],['h3','Tiêu đề nhỏ'],['blockquote','Trích dẫn','quote-left'],null,
+ ['justifyLeft','Căn trái','align-left'],['justifyCenter','Căn giữa','align-center'],['justifyRight','Căn phải','align-right'],['justifyFull','Căn đều','align-justify'],null,
+ ['insertUnorderedList','Danh sách dấu chấm','list-ul'],['insertOrderedList','Danh sách đánh số','list-ol'],
+ ['link','Gắn liên kết','link'],['unlink','Bỏ liên kết','link-slash'],['removeFormat','Xóa định dạng chữ','eraser'],
+ ['image','Chèn ảnh','image','Ảnh'],['facebook','Gắn bài Facebook','facebook','Facebook']];
+ function safe(value){
+   try{const u=new URL(value);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}
+ }
+ function clean(html){
+   const t=document.createElement('template');t.innerHTML=html;
+   for(const el of t.content.querySelectorAll('*')){
+     if(!/^(p|div|span|b|strong|i|em|s|del|strike|u|br|hr|ul|ol|li|h[1-6]|blockquote|a|img|figure|figcaption|pre|code|table|thead|tbody|tfoot|th|tr|td|caption|mark|sub|sup|small|font|center|iframe|abbr|cite|q|ins|dl|dt|dd)$/.test(el.localName)||el.namespaceURI!=='http://www.w3.org/1999/xhtml'){el.remove();continue}
+     const st=el.style,style=['text-align','font-weight','font-style','text-decoration-line','color'].map(k=>[k,st.getPropertyValue(k)]);
+     for(const a of [...el.attributes]){
+       if(['src','data-img-preview','href','data-href'].includes(a.name)){
+         if(safe(a.value)||/^(?:\.\.?\/|\/[^/]|images\/|#)/.test(a.value))continue;
+       }else if(['data-caption','alt','title','align','colspan','rowspan','start','color'].includes(a.name))continue;
+       else if(a.name==='class'&&/^(fb-post|fb-video)$/.test(a.value))continue;
+       el.removeAttribute(a.name);
+     }
+     for(const [key,val] of style)if(val)el.style.setProperty(key,val);
+     if(el.localName==='iframe'){
+       const src=safe(el.getAttribute('src'));if(!src||!/^https:\/\/(?:www\.)?(?:facebook\.com\/plugins\/|youtube(?:-nocookie)?\.com\/embed\/)/i.test(src)){el.remove();continue}
+       el.setAttribute('sandbox','');el.loading='lazy';
+     }
+   }
+   for(const a of t.content.querySelectorAll('a[data-img-preview]')){
+      if(safe(a.dataset.imgPreview)){
+        a.setAttribute('contenteditable','false');
+        a.setAttribute('tabindex','0');
+        a.textContent=a.dataset.caption?'Ảnh · '+a.dataset.caption:'Xem ảnh';
+      }
+   }
+   return t.innerHTML
+ }
+ function capture(){
+   const s=getSelection();
+   if(s.rangeCount&&ed.contains(s.getRangeAt(0).commonAncestorContainer))saved=s.getRangeAt(0).cloneRange()
+ }
+ function restore(){
+   ed.focus({preventScroll:true});
+   if(!saved||!ed.contains(saved.commonAncestorContainer)){saved=document.createRange();saved.selectNodeContents(ed);saved.collapse(false)}
+   const s=getSelection();s.removeAllRanges();s.addRange(saved.cloneRange())
+ }
+ function update(){
+   const words=ed.textContent.trim().split(/\s+/).filter(Boolean).length;
+   meter.textContent=words+' từ  ·  '+ed.querySelectorAll('img,a[data-img-preview]').length+' ảnh';
+ }
+ function sync(){
+   if(!ed.contains(getSelection().anchorNode))return;
+   capture();
+   const tag=String(document.queryCommandValue('formatBlock')).toLowerCase();
+   for(const b of tools.querySelectorAll('button')){
+     const op=b.dataset.op;
+     if(['p','h2','h3','blockquote'].includes(op))b.setAttribute('aria-pressed',String(tag===op));
+     else if(/^(bold|italic|underline|strikeThrough|justify|insert.*List)/.test(op))b.setAttribute('aria-pressed',String(document.queryCommandState(op)));
+   }
+ }
+ function insert(html){
+   restore();document.execCommand('insertHTML',false,html);capture();update();sync()
+ }
+ function run(op){
+   restore();capture();
+   if(op==='image'){insertMedia=insert;by('w-caption').value='';by('w-caption').hidden=false;openInlineImageModal();return}
+   if(op==='facebook'){insertMedia=insert;openFacebookEmbedModal();return}
+   if(op==='link'){
+     const value=prompt('Dán đường dẫn liên kết (https://…)');if(!value)return;
+     const url=safe(value.trim());if(!url)return showToast('Đường dẫn không hợp lệ.',true);
+     restore();
+     if(getSelection().isCollapsed)return insert('<a href="'+regEsc(url)+'">'+regEsc(url)+'</a> ');
+     document.execCommand('createLink',false,url);
+   }else if(['p','h2','h3','blockquote'].includes(op)){
+     const current=String(document.queryCommandValue('formatBlock')).toLowerCase();
+     document.execCommand('formatBlock',false,current===op?'p':op);
+   }else document.execCommand(op,false,null);
+   capture();sync();update()
+ }
+ for(const action of actions){
+   if(!action){tools.append(document.createElement('span'));continue}
+   const [op,label,icon,text]=action,b=document.createElement('button');
+   b.type='button';b.dataset.op=op;b.title=label;b.setAttribute('aria-label',label);
+   b.innerHTML=icon?'<i aria-hidden="true" class="'+(op==='facebook'?'fa-brands':'fa-solid')+' fa-'+icon+'"></i>'+(text||''):op.toUpperCase();
+   b.onmousedown=e=>e.preventDefault();b.onclick=()=>run(op);tools.append(b)
+ }
+ syncMap.set(ed,sync);
+ ed.addEventListener('input',update);ed.addEventListener('blur',capture);
+ ed.addEventListener('paste',e=>{
+   e.preventDefault();capture();
+   const html=e.clipboardData.getData('text/html'),plain=e.clipboardData.getData('text/plain');
+   if(html)insert(clean(html));else if(plain)document.execCommand('insertText',false,plain);
+   else showToast('Dùng nút Ảnh để tải hình từ máy.',true)
+ });
+ ed.addEventListener('drop',e=>{e.preventDefault();showToast('Hãy chèn ảnh bằng nút Ảnh trên thanh công cụ.',true)});
+ ed.addEventListener('keydown',e=>{
+   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();run('link')}
+   if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;
+   const s=getSelection();if(!s.isCollapsed||!s.rangeCount)return;
+   const el=s.anchorNode?.parentElement?.closest('blockquote,h2,h3');if(!el||!ed.contains(el))return;
+   const tail=s.getRangeAt(0).cloneRange();tail.setEnd(el,el.childNodes.length);
+   if(tail.toString().trim())return;
+   e.preventDefault();document.execCommand('insertParagraph');document.execCommand('formatBlock',false,'p');capture();
+ });
+ function previewBody(){
+   const t=document.createElement('template');t.innerHTML=clean(ed.innerHTML);
+   for(const a of t.content.querySelectorAll('a[data-img-preview]')){
+      const src=safe(a.dataset.imgPreview);if(!src)continue;
+      const photo=document.createElement('span'),img=document.createElement('img');
+      img.src=src;img.alt=a.dataset.caption||a.title||'Ảnh trong bài';photo.append(img);
+      if(a.dataset.caption){const c=document.createElement('span');c.className='w-caption';c.textContent=a.dataset.caption;photo.append(c)}
+      a.replaceWith(photo)
+   }
+   return t.innerHTML
+ }
 
-        function formatQuote() {
-            execCmd('formatBlock', '<blockquote>');
-        }
+ function reset(raw){
+   saved=null;
+   ed.innerHTML=clean(raw);
+   tools.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));
+   ed.parentElement.scrollTop=0;
+   update()
+ }
+ return {clean,safe,reset,insert,previewBody,update};
+ }
+ const {clean,safe,insert,previewBody,update,reset}=create(ed,tools,by('w-count'));
+ function panel(settings){
+   form.classList.toggle('settings',settings);
+   root.querySelectorAll('.w-tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===settings)));
+   if(!settings)size()
+ }
+ function size(){const t=by('news-title');if(!t.clientWidth)return;t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+ window.addEventListener('resize',size);
+ form.addEventListener('invalid',e=>{if(root.classList.contains('preview'))preview();panel(e.target!==by('news-title'))},true);
+ function preview(){
+   const show=root.classList.toggle('preview'),host=by('w-reader');
+   host.hidden=!show;
+   by('w-preview').innerHTML=show?'Quay lại':'<i class="fa-regular fa-eye"></i> Xem trước';
+   if(!show){size();return}
+   const url=safe(by('news-input-image').value.trim());
+   const title=by('news-title').value.trim()||'Chưa có tiêu đề';
+   host.querySelector('article').innerHTML='<small>'+regEsc(by('news-category').selectedOptions[0]?.text||'')+' · '+regEsc(by('news-date').value.split('-').reverse().join('/'))+'</small><h1>'+regEsc(title)+'</h1>'+(url?'<img src="'+regEsc(url)+'" alt="">':'')+previewBody();
+   host.scrollTop=0
+ }
+ function start(){
+   if(root.classList.contains('preview'))preview();
+   reset(ed.innerHTML);panel(false);page.scrollTop=0;form.querySelector('aside').scrollTop=0;
+   by('news-file-input').value='';by('news-slug').dataset.manual=by('news-key').value?'1':'';
+   by('news-modal-title').textContent=by('news-key').value?'Sửa bài viết':'Viết bài mới';
+   if(!by('news-key').value)by('w-count').textContent='0 từ';
+   by('news-title').focus({preventScroll:true});tools.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));
+   update();size()
+ }
+ return {create,insert,start,preview,panel,size,clean,safe,ed}
+})();
 
-        function handleWysiwygKeyDown(event) {
-            if (event.key === 'Enter') {
-                const selection = window.getSelection();
-                if (!selection.rangeCount) return;
-                let node = selection.anchorNode;
-                
-                let blockquote = null;
-                while (node && node !== document.getElementById('wysiwyg-editor')) {
-                    if (node.nodeName && node.nodeName.toLowerCase() === 'blockquote') {
-                        blockquote = node;
-                        break;
-                    }
-                    node = node.parentNode;
-                }
+ function attachComposer(ed,initial=''){
+    const box=ed.closest('.vh-compose'),unit=writer.create(ed,box.querySelector('.vh-tools'),box.querySelector('.vh-meter'));
+    unit.reset(initial);
+    box.querySelector('.vh-review').onclick=()=>{
+       const dialog=document.getElementById('vh-review-dialog'),body=dialog.querySelector('article'),stage=ed.closest('.history-stage-item');
+       let title='',label='';
+       if(stage){
+          title=stage.querySelector('.stage-subtitle-input').value;label=stage.querySelector('.stage-badge-input').value
+       }else if(ed.id==='monk-bio-editor'){
+          title=['monk-halap','monk-name'].map(k=>document.getElementById(k).value.trim()).filter(Boolean).join(' ');
+          label=document.getElementById('monk-role').value;
+       }else{
+          title=document.getElementById('about-arch-title').value;label=document.getElementById('about-arch-badge').value;
+       }
+       body.innerHTML='<small>'+regEsc(label)+'</small><h1>'+regEsc(title||box.querySelector('strong').textContent)+'</h1>'+(unit.previewBody()||'<p>Chưa có nội dung.</p>');
+       dialog.showModal();body.scrollTop=0
+    };
+    return unit
+ }
+ function bioPanel(info){
+    document.getElementById('monk-form').classList.toggle('vh-info',info);
+    document.querySelectorAll('.vh-profile-tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===info)))
+ }
+ const bioComposer=attachComposer(document.getElementById('monk-bio-editor'));
+ const archComposer=attachComposer(document.getElementById('about-arch-desc'));
+ document.getElementById('monk-form').addEventListener('invalid',()=>bioPanel(true),true);
+ document.getElementById('vh-review-dialog').addEventListener('close',e=>e.target.querySelector('article').replaceChildren());
 
-                if (blockquote) {
-                    const range = selection.getRangeAt(0);
-                    const isAtEnd = range.endOffset === blockquote.textContent.length || (range.endContainer.nodeType === Node.TEXT_NODE && range.endOffset === range.endContainer.length && blockquote.lastChild && range.endContainer.parentNode === blockquote);
-                    
-                    if (blockquote.textContent.trim() === '' || isAtEnd) {
-                        event.preventDefault();
-                        const div = document.createElement('div');
-                        div.innerHTML = '<br>';
-                        blockquote.parentNode.insertBefore(div, blockquote.nextSibling);
-                        
-                        const newRange = document.createRange();
-                        newRange.setStart(div, 0);
-                        newRange.collapse(true);
-                        selection.removeAllRanges();
-                        selection.addRange(newRange);
-                    }
-                }
-            }
-        }
-
-        function openInlineImageModal() {
+function openInlineImageModal() {
             document.getElementById('inline-image-url').value = '';
             document.getElementById('inline-file-input').value = '';
             document.getElementById('modal-inline-image').classList.remove('hidden');
         }
 
-        function closeInlineImageModal() {
+        function closeInlineImageModal() { document.getElementById('w-caption').hidden=true;
             document.getElementById('modal-inline-image').classList.add('hidden');
         }
 
-        async function processInlineImageFile(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            showToast("Đang nén WebP và tải lên ảnh inline...");
-            try {
-                const webpResult = await compressAndConvertToWebP(file, 1200, 0.82);
-                document.getElementById('inline-image-url').value = await uploadToImageKit(webpResult.file);
-                showToast("Đã tải ảnh lên thành công!");
-            } catch (err) {
-                event.target.value = '';
-                showToast("Lỗi: " + err.message, true);
-            }
+        async function processInlineImageFile(event){
+            const file=event.target.files[0];if(!file)return;
+            const input=document.getElementById('inline-image-url'),btn=document.querySelector('#modal-inline-image button[onclick="confirmInsertInlineImage()"]');
+            const old=btn.textContent;btn.disabled=true;btn.textContent='Đang tải ảnh…';input.disabled=true;input.value='';
+            try{
+                const result=await compressAndConvertToWebP(file,1200,0.82);
+                const src=await uploadToImageKit(result.file);
+                if(event.target.files[0]===file)input.value=src;
+            }catch(err){showToast('Không thể tải ảnh. '+err.message,true)}
+            finally{btn.disabled=false;btn.textContent=old;input.disabled=false;event.target.value=''}
         }
 
         function confirmInsertInlineImage() {
@@ -3671,66 +3749,11 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 showToast("Vui lòng chọn hoặc nhập URL ảnh!", true);
                 return;
             }
-            if (activeStageEditor) {
-                activeStageEditor.focus();
-                const linkHtml = `<a href="${url}" target="_blank" data-img-preview="${url}" class="text-blue-600 underline font-mono text-xs mx-1 inline hover:text-blue-800">${url}</a>`;
-                document.execCommand('insertHTML', false, linkHtml);
-                activeStageEditor = null;
-                closeInlineImageModal();
-                showToast("Đã chèn link ảnh vào giai đoạn lịch sử!");
-                return;
-            }
-
-            if (window.activeMonkEditor) {
-                const editor = window.activeMonkEditor;
-                editor.focus();
-                
-                if (lastMonkSelectionRange) {
-                    const sel = window.getSelection();
-                    sel.removeAllRanges();
-                    sel.addRange(lastMonkSelectionRange);
-                }
-
-                const linkHtml = `<a href="${url}" target="_blank" data-img-preview="${url}" class="text-blue-600 underline font-mono text-xs mx-1 inline hover:text-blue-800">${url}</a>`;
-                
-                const sel = window.getSelection();
-                if (sel.rangeCount > 0) {
-                    const range = sel.getRangeAt(0);
-                    if (editor.contains(range.commonAncestorContainer)) {
-                        range.deleteContents();
-                        const el = document.createElement('div');
-                        el.innerHTML = linkHtml;
-                        let frag = document.createDocumentFragment(), node, lastNode;
-                        while ((node = el.firstChild)) {
-                            lastNode = frag.appendChild(node);
-                        }
-                        range.insertNode(frag);
-                        if (lastNode) {
-                            range.setStartAfter(lastNode);
-                            range.collapse(true);
-                            sel.removeAllRanges();
-                            sel.addRange(range);
-                        }
-                    } else {
-                        document.execCommand('insertHTML', false, linkHtml);
-                    }
-                } else {
-                    document.execCommand('insertHTML', false, linkHtml);
-                }
-
-                window.activeMonkEditor = null;
-                lastMonkSelectionRange = null;
-                closeInlineImageModal();
-                showToast("Đã chèn link ảnh vào tiểu sử chư tăng ni!");
-                return;
-            }
-
-            const editor = document.getElementById('wysiwyg-editor');
-            editor.focus();
-            const linkHtml = `<a href="${url}" target="_blank" data-img-preview="${url}" class="text-blue-600 underline font-mono text-xs mx-1 inline hover:text-blue-800">${url}</a>`;
-            document.execCommand('insertHTML', false, linkHtml);
+            const src=writer.safe(url);
+            if(!src)return showToast('Hãy nhập liên kết ảnh http hoặc https hợp lệ.',true);
+            const caption=regEsc(document.getElementById('w-caption').value.trim());
             closeInlineImageModal();
-            showToast("Đã chèn link ảnh vào văn bản thành công!");
+            insertMedia('<a href="'+regEsc(src)+'" data-img-preview="'+regEsc(src)+'" data-caption="'+caption+'" contenteditable="false" tabindex="0">'+(caption?'Ảnh · '+caption:'Xem ảnh')+'</a>&nbsp;');
         }
 
         function openFacebookEmbedModal() {
@@ -3748,35 +3771,10 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 showToast("Vui lòng nhập đường dẫn Facebook!", true);
                 return;
             }
-            const editor = document.getElementById('wysiwyg-editor');
-            editor.focus();
-            const embedHtml = `<div class="my-4 p-4 border border-indigo-200 bg-indigo-50/50 rounded-2xl text-center"><p class="text-xs font-bold text-indigo-800 mb-2"><i class="fa-brands fa-facebook mr-1"></i> Bài viết liên kết Facebook</p><a href="${fbUrl}" target="_blank" class="text-xs text-blue-600 font-mono underline break-all">${fbUrl}</a></div>`;
-            document.execCommand('insertHTML', false, embedHtml);
+            const src=writer.safe(fbUrl);
+            if(!/^https:\/\/(?:(?:www|web|m)\.)?facebook\.com\/(?!plugins\/|login\/|dialog\/|sharer|l\.php).+/i.test(src))return showToast('Hãy dán liên kết bài viết công khai trên Facebook.',true);
             closeFacebookEmbedModal();
-            showToast("Đã gắn bài viết Facebook thành công!");
-        }
-
-        function addGalleryImageInput(urlValue = '') {
-            const container = document.getElementById('gallery-images-container');
-            const div = document.createElement('div');
-            div.className = "flex items-center gap-2.5 gallery-row";
-            div.innerHTML = `
-                <input type="text" value="${urlValue}" placeholder="Dán URL ảnh bổ sung..." class="flex-1 px-4 py-2.5 border border-slate-300 rounded-2xl text-xs outline-none focus:ring-2 focus:ring-rose-500 gallery-url-input bg-slate-50 font-medium">
-                <button type="button" onclick="this.parentElement.remove()" class="px-3 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-2xl text-xs transition shadow-sm"><i class="fa-solid fa-trash"></i></button>
-            `;
-            container.appendChild(div);
-        }
-
-        function triggerBatchGalleryUpload() {
-            document.getElementById('gallery-batch-file-input').click();
-        }
-
-        async function handleBatchGalleryUpload(event) {
-            const files = event.target.files;
-            if (!files || files.length === 0) return;
-            showToast(`Đang nén và tải lên ${files.length} ảnh...`);
-            await uploadImageKitBatch(files, addGalleryImageInput, "Đã tải lên toàn bộ ảnh đính kèm thành công!");
-            event.target.value = '';
+            insertMedia('<p><a href="'+regEsc(src)+'">'+regEsc(src)+'</a></p><p><br></p>');
         }
 
         async function unlockAdmin() {
@@ -3887,9 +3885,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             if (tabName === 'overview') {
                 updateOverviewPhatTuStats();
             } else if (tabName === 'phattuc') {
-                renderCauSieuAdminList();
-                renderCauAnAdminList();
-                renderQuyYAdminList();
+                reloadReg();
             }
         }
 
@@ -3906,9 +3902,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 loadAboutConfigData(), 
                 loadMaintenanceState(),
                 loadRegistrationFormsState(),
-                renderCauSieuAdminList(),
-                renderCauAnAdminList(),
-                renderQuyYAdminList(),
+                reloadReg(),
                 updateOverviewPhatTuStats()
             ]);
         }
@@ -3956,7 +3950,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 const styleObj = getTagStyleObject(tagObj.name);
                 html += `
                     <span class="px-3 py-1.5 rounded-xl text-xs font-bold border shadow-xs flex items-center gap-1.5" style="background-color: ${styleObj.bg}; color: ${styleObj.text}; border-color: ${styleObj.border}">
-                        <i class="fa-solid fa-tag text-[11px]"></i> ${tagObj.name}: <strong>${count} bài</strong>
+                        <i class="fa-solid fa-tag text-[11px]"></i> ${regEsc(tagObj.name)}: <strong>${count} bài</strong>
                     </span>
                 `;
             }
@@ -3988,7 +3982,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                             <div class="overflow-hidden space-y-1 sm:space-y-1.5 min-w-0">
                                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                                     <span class="px-2 sm:px-2.5 py-0.5 rounded-md text-[10px] sm:text-xs font-bold border inline-flex items-center gap-1 shadow-2xs uppercase" style="background-color: ${tagStyle.bg}; color: ${tagStyle.text}; border-color: ${tagStyle.border}">
-                                        <i class="fa-solid fa-circle text-[6px]"></i> ${tagName}
+                                        <i class="fa-solid fa-circle text-[6px]"></i> ${regEsc(tagName)}
                                     </span>
                                     <span class="text-[11px] sm:text-xs text-slate-500 font-semibold flex items-center gap-1">
                                         <i class="fa-regular fa-calendar text-xs"></i> ${dateStr}
@@ -4068,7 +4062,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                             <div class="font-bold text-slate-900">${item.title || ''}</div>
                             <div class="mt-1.5 flex items-center gap-2">
                                 <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border inline-flex items-center gap-1 shadow-xs uppercase" style="background-color: ${tagStyle.bg}; color: ${tagStyle.text}; border-color: ${tagStyle.border}">
-                                    <i class="fa-solid fa-tag text-[9px]"></i> ${tagName}
+                                    <i class="fa-solid fa-tag text-[9px]"></i> ${regEsc(tagName)}
                                 </span>
                             </div>
                         </td>
@@ -4117,19 +4111,22 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             document.getElementById('news-title').value = '';
             document.getElementById('news-slug').value = '';
             
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});
             document.getElementById('news-date').value = todayStr;
 
             document.getElementById('news-category').value = 'tin-tuc';
-            document.getElementById('news-tag').value = '';
+            document.getElementById('news-tag').selectedIndex = 0;
             document.getElementById('news-input-image').value = '';
             document.getElementById('news-preview-container').classList.add('hidden');
             document.getElementById('wysiwyg-editor').innerHTML = '';
-            document.getElementById('gallery-images-container').innerHTML = '';
-            document.getElementById('modal-news').classList.remove('hidden');
+            
+            document.getElementById('modal-news').classList.remove('hidden');writer.start();
         }
 
-        function closeNewsModal() { document.getElementById('modal-news').classList.add('hidden'); }
+        function closeNewsModal() {
+            document.getElementById('modal-news').classList.add('hidden');
+            document.querySelector('#w-reader article').replaceChildren();
+        }
 
         function editNews(key) {
             populateTagSelects();
@@ -4142,7 +4139,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             
             if (item.created_at) {
                 const d = new Date(item.created_at);
-                document.getElementById('news-date').value = d.toISOString().split('T')[0];
+                document.getElementById('news-date').value=d.toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});
             } else {
                 document.getElementById('news-date').value = new Date().toISOString().split('T')[0];
             }
@@ -4157,13 +4154,9 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             } else {
                 document.getElementById('news-preview-container').classList.add('hidden');
             }
-            document.getElementById('wysiwyg-editor').innerHTML = item.content || '';
-            const galleryContainer = document.getElementById('gallery-images-container');
-            galleryContainer.innerHTML = '';
-            if (item.gallery && Array.isArray(item.gallery)) {
-                item.gallery.forEach(imgUrl => addGalleryImageInput(imgUrl));
-            }
-            document.getElementById('modal-news').classList.remove('hidden');
+            writer.ed.innerHTML=writer.clean(item.content||'');
+
+            document.getElementById('modal-news').classList.remove('hidden');writer.start();
         }
 
         async function saveNews(e) {
@@ -4175,25 +4168,27 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             const category = document.getElementById('news-category').value;
             const tag = category === 'thong-bao' ? document.getElementById('news-tag').value : 'tin-tuc';
             const image = document.getElementById('news-input-image').value.trim();
-            const content = document.getElementById('wysiwyg-editor').innerHTML;
+            const content=writer.clean(writer.ed.innerHTML);
+            if(currentAdminRole==='viewer')return showToast('Tài khoản này chỉ được xem.',true);
+            if(!title||!slug)return showToast('Vui lòng nhập tiêu đề và đường dẫn bài viết.',true);
+            if(!writer.ed.textContent.trim()&&!writer.ed.querySelector('img,iframe,a[data-img-preview]'))return showToast('Vui lòng nhập nội dung bài viết.',true);
+            if(!document.getElementById('dropzone-loading').classList.contains('hidden'))return showToast('Vui lòng chờ ảnh tải xong.',true);
+            const button=document.getElementById('w-save');
+            if(button.disabled)return;
+            button.disabled=true;
 
             let timestamp = Date.now();
             if (dateVal) {
-                const parsedDate = new Date(dateVal);
-                const now = new Date();
-                parsedDate.setHours(now.getHours(), now.getMinutes(), now.getSeconds());
-                timestamp = parsedDate.getTime();
+                const old=key&&newsData[key]?.created_at;
+                const zone={timeZone:'Asia/Ho_Chi_Minh'};
+                timestamp=old&&new Date(old).toLocaleDateString('sv-SE',zone)===dateVal?old:
+                    Date.parse(dateVal+'T'+new Date().toLocaleTimeString('en-GB',zone)+'+07:00');
             }
 
-            const galleryInputs = document.querySelectorAll('.gallery-url-input');
-            const gallery = [];
-            galleryInputs.forEach(input => {
-                if (input.value.trim()) gallery.push(input.value.trim());
-            });
 
             const author = sessionStorage.getItem('vinhhung_admin_name') || 'Super Admin';
             const payload = {
-                title, slug, category, tag, image, content, gallery, author,
+                title, slug, category, tag, image, content, author,
                 created_at: timestamp,
                 updated_at: Date.now()
             };
@@ -4211,7 +4206,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 loadNews();
             } catch (err) {
                 showToast("Lỗi lưu bài viết: " + err.message, true);
-            }
+            } finally {button.disabled=false}
         }
 
         async function toggleHideNews(key) {
@@ -4404,10 +4399,10 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             
             let timestamp = Date.now();
             if (dateVal) {
-                const parsedDate = new Date(dateVal);
-                const now = new Date();
-                parsedDate.setHours(now.getHours(), now.getMinutes(), now.getSeconds());
-                timestamp = parsedDate.getTime();
+                const old=key&&newsData[key]?.created_at;
+                const zone={timeZone:'Asia/Ho_Chi_Minh'};
+                timestamp=old&&new Date(old).toLocaleDateString('sv-SE',zone)===dateVal?old:
+                    Date.parse(dateVal+'T'+new Date().toLocaleTimeString('en-GB',zone)+'+07:00');
             }
 
             const payload = { title, url, thumbnail, created_at: timestamp };
@@ -4728,75 +4723,6 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             }
         }
 
-        function execMonkCmd(cmd) {
-            const editor = document.getElementById('monk-bio-editor');
-            editor.focus();
-            document.execCommand(cmd, false, null);
-        }
-
-        function formatMonkHeading(tag) {
-            const editor = document.getElementById('monk-bio-editor');
-            editor.focus();
-            document.execCommand('formatBlock', false, tag === 'H2' ? '<h2>' : '<h3>');
-        }
-
-        function formatMonkQuote() {
-            const editor = document.getElementById('monk-bio-editor');
-            editor.focus();
-            document.execCommand('formatBlock', false, '<blockquote>');
-        }
-
-        function openMonkInlineImageModal() {
-            const editor = document.getElementById('monk-bio-editor');
-            const sel = window.getSelection();
-            if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
-                lastMonkSelectionRange = sel.getRangeAt(0).cloneRange();
-            } else {
-                lastMonkSelectionRange = null;
-            }
-            window.activeMonkEditor = editor;
-            document.getElementById('monk-inline-image-url').value = '';
-            document.getElementById('monk-inline-file-input').value = '';
-            document.getElementById('modal-monk-inline-image').classList.remove('hidden');
-        }
-
-        function closeMonkInlineImageModal() {
-            document.getElementById('modal-monk-inline-image').classList.add('hidden');
-        }
-
-        async function processMonkInlineImageFile(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            showToast("Đang nén WebP và tải lên ảnh tiểu sử...");
-            try {
-                const webpResult = await compressAndConvertToWebP(file, 1200, 0.82);
-                document.getElementById('monk-inline-image-url').value = await uploadToImageKit(webpResult.file);
-                showToast("Đã tải ảnh lên thành công!");
-            } catch (err) {
-                event.target.value = '';
-                showToast("Lỗi: " + err.message, true);
-            }
-        }
-
-        function confirmInsertMonkInlineImage() {
-            const url = document.getElementById('monk-inline-image-url').value.trim();
-            if (!url) {
-                showToast("Vui lòng chọn hoặc nhập URL ảnh!", true);
-                return;
-            }
-            const editor = document.getElementById('monk-bio-editor');
-            editor.focus();
-            if (lastMonkSelectionRange) {
-                const sel = window.getSelection();
-                sel.removeAllRanges();
-                sel.addRange(lastMonkSelectionRange);
-            }
-            const linkHtml = `<a href="${url}" target="_blank" data-img-preview="${url}" class="text-blue-600 underline font-mono text-xs mx-1 inline hover:text-blue-800">${url}</a>`;
-            document.execCommand('insertHTML', false, linkHtml);
-            closeMonkInlineImageModal();
-            showToast("Đã chèn link ảnh vào tiểu sử!");
-        }
-
         function openMonkModal() {
             if (monkSaving) return;
             ++monkPhotoRequest;
@@ -4806,11 +4732,11 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             topcvImage = null;
             isDraggingCrop = false;
             setMonkReading(false);
-            document.getElementById('monk-modal-title').textContent = "Thêm Thành Viên Chư Tăng Ni";
+            document.getElementById('monk-modal-title').textContent = "Thêm thành viên";
             document.getElementById('monk-form').reset();
             document.getElementById('monk-key').value = '';
             document.getElementById('monk-original-image').value = '';
-            document.getElementById('monk-bio-editor').innerHTML = '';
+            bioComposer.reset('');bioPanel(false);
             document.getElementById('topcv-crop-canvas').width = 220;
             document.getElementById('topcv-preview-canvas').width = MONK_CROP_SIZE;
             document.getElementById('zoom-value-label').textContent = '100%';
@@ -4831,12 +4757,12 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             const item = monksData[key];
             if (!item || monkSaving) return;
             openMonkModal();
-            document.getElementById('monk-modal-title').textContent = "Chỉnh Sửa Thông Tin Chư Tăng Ni";
+            document.getElementById('monk-modal-title').textContent = "Chỉnh sửa hồ sơ";
             document.getElementById('monk-key').value = key;
             document.getElementById('monk-name').value = item.name || '';
             document.getElementById('monk-role').value = item.role || '';
             document.getElementById('monk-halap').value = item.halap || '';
-            document.getElementById('monk-bio-editor').innerHTML = item.bio || '';
+            bioComposer.reset(item.bio||'');
             const urls = getMonkPhotoSources(item);
             if (!urls.length) return;
             const request = monkPhotoRequest;
@@ -4874,7 +4800,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 name: document.getElementById('monk-name').value.trim(),
                 role: document.getElementById('monk-role').value.trim(),
                 halap: document.getElementById('monk-halap').value.trim(),
-                bio: document.getElementById('monk-bio-editor').innerHTML.trim()
+                bio: writer.clean(document.getElementById('monk-bio-editor').innerHTML).trim()
             };
 
             monkSaving = true;
@@ -4923,7 +4849,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 monkSaving = false;
                 form.inert = false;
                 button.disabled = false;
-                button.textContent = 'Lưu Thông Tin';
+                button.textContent = 'Lưu thông tin';
             }
             closeMonkModal();
             showToast(key ? "Cập nhật thông tin thành viên thành công!" : "Thêm thành viên mới thành công!");
@@ -4941,29 +4867,8 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
            DANH SÁCH PHẬT TỬ LOGIC (CẦU SIÊU, CẦU AN, QUY Y)
            - ĐÃ ĐỒNG BỘ CHÍNH XÁC VỚI CẤU TRÚC DỮ LIỆU TỪ 3 FORM ĐĂNG KÝ
            ============================================================== */
-        let cauSieuCurrentPage = 1;
-        let cauAnCurrentPage = 1;
-        let quyYCurrentPage = 1;
-        const phatTuPerPage = 10;
-
-        function switchSubTabPhatTu(subName) {
-            document.querySelectorAll('[id^="subpane-phattuc-"]').forEach(p => p.classList.add('hidden'));
-            document.querySelectorAll('[id^="subtab-phattuc-"]').forEach(b => b.classList.remove('active'));
-            
-            const targetPane = document.getElementById(`subpane-phattuc-${subName}`);
-            const targetBtn = document.getElementById(`subtab-phattuc-${subName}`);
-            
-            if (targetPane && targetBtn) {
-                targetPane.classList.remove('hidden');
-                targetBtn.classList.add('active');
-            }
-
-            if (subName === 'causieu') renderCauSieuAdminList();
-            if (subName === 'cauan') renderCauAnAdminList();
-            if (subName === 'quyy') renderQuyYAdminList();
-        }
-
-        // Helper trích xuất thông tin Tín Chủ (Hỗ trợ cả object lồng nhau `sender` từ form mới và trường phẳng cũ)
+        
+// Helper trích xuất thông tin Tín Chủ (Hỗ trợ cả object lồng nhau `sender` từ form mới và trường phẳng cũ)
         function extractSenderInfo(reg) {
             const s = (reg && typeof reg.sender === 'object' && reg.sender !== null) ? reg.sender : reg;
             return {
@@ -5000,6 +4905,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             const candidatePaths = pathMap[type] || [];
             const allRecords = [];
             const seenKeys = new Set();
+            allRecords.errors=[]; allRecords.paths=[];
 
             for (const path of candidatePaths) {
                 try {
@@ -5007,8 +4913,9 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                     const val = snap.val();
                     if (val && typeof val === 'object') {
                         Object.keys(val).forEach(key => {
-                            if (!seenKeys.has(key)) {
-                                seenKeys.add(key);
+                            allRecords.paths.push(path+'/'+key);
+                            const unique=JSON.stringify([key,val[key]]); if (!seenKeys.has(unique)) {
+                                seenKeys.add(unique);
                                 allRecords.push({
                                     ...val[key],
                                     _firebaseKey: key,
@@ -5018,7 +4925,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                         });
                     }
                 } catch (e) {
-                    console.warn("Không đọc được path:", path, e);
+                    allRecords.errors.push(path);
                 }
             }
 
@@ -5042,452 +4949,170 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             return reg.date || reg.ngayGui || 'Mới đăng ký';
         }
 
-        /* --- RENDER 1: CẦU SIÊU --- */
-        async function renderCauSieuAdminList() {
-            const tbody = document.getElementById('cau-sieu-admin-list-body');
-            const totalSpan = document.getElementById('cau-sieu-total-count');
-            const pagInfo = document.getElementById('cau-sieu-pagination-info');
-            const pagControls = document.getElementById('cau-sieu-pagination-controls');
-            if (!tbody) return;
+        const regTypes={causieu:['Cầu siêu','dove','Hương linh','Cau_Sieu','7042C1'],cauan:['Cầu an','hands-praying','Thành viên','Cau_An','1962C6'],quyy:['Quy y','dharmachakra','Phát nguyện','Quy_Y','007967']};
+const regId=id=>document.getElementById(id);
+const regEsc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const foldReg=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').replace(/\s+/g,' ').trim();
+let regType='causieu',regPage=1,regCache={},regSeq=0,regPending=null,regBusy=false;
+function switchSubTabPhatTu(k){
+ if(!Object.hasOwn(regTypes,k)||regBusy)return;
+ regType=k;regPage=1;regId('reg-search').value='';drawReg();
+}
+async function reloadReg(){
+ const seq=++regSeq;
+ regCache={};drawReg();
+ const data=await Promise.all(Object.keys(regTypes).map(async k=>[k,await fetchRegistrationRecords(k)]));
+ if(seq===regSeq){regCache=Object.fromEntries(data);drawReg()}
+}
+function regData(r,k){
+ const s=extractSenderInfo(r),v=k==='quyy',d=k==='causieu';
+ const raw=r.nguGioi||r.phatNguyen||r.gioiLuat||r.precepts;
+ const vow=(Array.isArray(raw)?raw.join(', '):raw)||([true,'true'].includes(r.camKet)||r.pledge===true?'Phát nguyện trọn vẹn Ngũ giới':'');
+ const people=(v?[]:d?extractDeceasedList(r):extractMembersList(r)).filter(Boolean).map(m=>[
+ m.name||m.hoTen||(typeof m==='string'?m:''),m.phapdanh||m.phapDanh||'',m.gender||m.gioiTinh||'',
+ (d?m.death||m.ngayMat||m.namMat||m.deathYear||m.yearOfDeath||m.nam_mat||m.deathDate||m.tuoiTho:m.birth||m.namSinh||m.ngaySinh||m.birthYear||m.dob||m.nam_sinh||(m.tuoi?m.tuoi+' tuổi':''))||'',
+ m.calendarType||m.loaiLich||m.calendar||m.lich||m.calendar_type||'',d?m.relation||m.quanHe||'':m.saoHan||'']);
+ return {s,people,date:formatRegistrationDate(r),birth:r.ngaySinh||r.dob||r.birth||r.ngaySinhRaw||'',gender:r.gioiTinh||r.gender||'',vow};
+}
+function regFiltered(){
+ const q=foldReg(regId('reg-search').value);
+ return (regCache[regType]||[]).filter(r=>!q||foldReg(Object.values(regData(r,regType)).flatMap(x=>typeof x==='object'?Object.values(x):x).flat(Infinity).join(' ')).includes(q));
+}
+function drawReg(){
+ const k=regType,info=regTypes[k],rows=regCache[k],v=k==='quyy',filtered=regFiltered(),n=filtered.length;
+ const q=regId('reg-search').value.trim(),pages=Math.max(1,Math.ceil(n/10));
+ regPage=Math.max(1,Math.min(regPage,pages));
+ const first=10*(regPage-1);
+ regId('reg-tabs').innerHTML=Object.entries(regTypes).map(([t,[title,icon,,,color]])=>
+ `<button aria-pressed="${k===t}" style="--ink:#${color}" onclick="switchSubTabPhatTu('${t}')"><i class="fa-solid fa-${icon}"></i>${title}<span>${regCache[t]?.length??'…'}</span></button>`).join('');
+ regId('reg-clear').title=q?'Bỏ tìm kiếm để xóa toàn bộ':'Xóa tất cả phiếu '+info[0];
+ regId('reg-clear').hidden=currentAdminRole!=='super';
+ regId('reg-clear').disabled=!!q||!rows?.length||regBusy;
+ regId('reg-export').disabled=!n;
+ regId('reg-export').title=q?'Xuất tất cả kết quả đang lọc':'Xuất danh sách '+info[0];
+ regId('reg-refresh').disabled=!rows||regBusy;
+ regId('reg-summary').textContent=!rows?'Đang tải danh sách…':info[0]+'  ·  '+(n?(first+1)+'–'+Math.min(first+10,n)+' / ':'')+n+' phiếu'+(q?' khớp tìm kiếm · Excel chỉ xuất kết quả lọc':'')+(rows.errors.length?' · Một số nguồn không đọc được. Chỉ hiển thị dữ liệu đã tải.':'');
+ const list=regId('reg-list');list.style.setProperty('--ink','#'+info[4]);
+ list.replaceChildren();
+ if(!n&&rows)list.textContent=q?'Không tìm thấy phiếu phù hợp.':rows.errors.length?'Không có phiếu đọc được. Hãy thử làm mới.':'Chưa có đăng ký '+info[0]+'.';
+ filtered.slice(first,first+10).forEach((r,i)=>{
+ const {s,people,date,birth,gender,vow}=regData(r,k);
+ const el=document.createElement('article');
+ const details=people.map(([name,pd,g,when,cal,more],j)=>
+ `<div class="reg-person"><b>${j+1}. ${regEsc(name||'Chưa rõ tên')}</b><span>${regEsc([pd&&'Pháp danh '+pd,g,when&&((k==='causieu'?'Mất ':'Sinh ')+when),cal,more&&(k==='cauan'?'Sao '+more:more)].filter(Boolean).join(' · '))}</span></div>`).join('');
+ el.innerHTML=`<div class="reg-owner"><small>#${String(first+i+1).padStart(2,'0')} &nbsp; · &nbsp; ${regEsc(date)}</small>
+ <strong>${regEsc(s.name||'Chưa có tên')}</strong>${s.phapdanh?'<b>Pháp danh '+regEsc(s.phapdanh)+'</b>':''}
+ ${v?regEsc([birth,gender].filter(Boolean).join(' · ')):''}</div>
+ <div class="reg-contact"><small>Liên hệ</small>${s.phone?'<a href="tel:'+String(s.phone).replace(/[^+0-9]/g,'')+'">'+regEsc(s.phone)+'</a>':'Chưa có số điện thoại'}<span>${regEsc(s.address)}</span></div>
+ <div class="reg-detail"><small>${info[2]}${v?'':' ('+people.length+')'}</small>${v?regEsc(vow||'Chưa chọn giới'):details||'Chưa có thông tin'}${s.note?'<p><b>Ghi chú</b> · '+regEsc(s.note)+'</p>':''}</div>`;
+ if(['super','editor'].includes(currentAdminRole)){
+ const btn=document.createElement('button');btn.innerHTML='<i class="fa-regular fa-trash-can"></i> Xóa';btn.disabled=regBusy;
+ btn.onclick=async()=>{
+ if(!['super','editor'].includes(currentAdminRole)||regBusy||!await promptConfirm('Xóa phiếu '+info[0]+' của '+(s.name||'người đăng ký')+'? Thao tác này không thể hoàn tác.'))return;
+ if(!['super','editor'].includes(currentAdminRole)||regBusy)return;
+ await removeReg([r._firebasePath]);
+ };el.append(btn)}
+ list.append(el);
+ });
+ const nav=regId('reg-nav');nav.replaceChildren();
+ if(pages>1)for(const [label,target] of [['‹ Trước',regPage-1],[regPage+' / '+pages,0],['Sau ›',regPage+1]]){
+ const b=document.createElement(label.includes('/')?'span':'button');b.textContent=label;
+ if(b.tagName==='BUTTON'){b.disabled=target<1||target>pages;b.onclick=()=>{regPage=target;drawReg();regId('reg-tabs').scrollIntoView({block:'center'})}}
+ nav.append(b)}
+}
+function askClear(){
+ const rows=regCache[regType];if(currentAdminRole!=='super'||regBusy||!rows?.length||regId('reg-search').value.trim())return;
+ regPending={k:regType,rows};
+ regId('reg-title').textContent='Xóa toàn bộ '+regTypes[regType][0]+'?';
+ regId('reg-desc').textContent='Sẽ xóa '+rows.length+' phiếu trên tất cả các trang của danh sách này. '+(rows.errors.length?'Chỉ xóa các nguồn đã đọc được. ':'')+'Không thể hoàn tác. Hãy xuất Excel trước nếu cần giữ dữ liệu.';
+ regId('reg-key').value='';regId('reg-yes').disabled=true;regId('reg-danger').showModal();regId('reg-key').focus();
+}
+async function commitClear(){
+ if(!regPending||currentAdminRole!=='super'||regBusy||regId('reg-key').value.trim()!=='XÓA'||!regId('reg-danger').open)return;
+ const {k,rows}=regPending;regPending=null;regId('reg-danger').close();
+ if(k!==regType||rows!==regCache[k]||regId('reg-search').value.trim())return;
+ regBusy=true;drawReg();
+ const check=await fetchRegistrationRecords(k);
+ if(currentAdminRole!=='super'||k!==regType||JSON.stringify(check.paths)!==JSON.stringify(rows.paths)||JSON.stringify(check)!==JSON.stringify(rows)||String(check.errors)!==String(rows.errors)){
+ regBusy=false;showToast('Danh sách đã thay đổi. Hãy kiểm tra lại trước khi xóa.',true);return reloadReg()}
+ await removeReg(rows.paths);
+}
+async function removeReg(paths){
+ regBusy=true;drawReg();
+ try{
+ await database.ref().update(Object.fromEntries(paths.map(path=>[path,null])));
+ showToast('Đã xóa phiếu đăng ký.');await updateOverviewPhatTuStats();
+ }catch(err){showToast('Không thể xác nhận xóa. Vui lòng kiểm tra lại danh sách và quyền truy cập.',true)}
+ finally{regBusy=false;await reloadReg()}
+}
+function regPersonFields(person){
+ const [name,pd,gender,raw,calendar,relation]=person;
+ const value=String(raw??'').trim(), cal=String(calendar??'').trim();
+ const year=value.match(/(?:^|[^0-9])([12][0-9]{3})(?![0-9])/u)?.[1]||'Chưa rõ';
+ const key=foldReg(cal).replace(/[ ._-]/g,'');
+ const kind=['amlich','am','al','lunar'].includes(key)?'Âm lịch':
+            ['duonglich','duong','dl','solar','gregorian'].includes(key)?'Dương lịch':cal||'Chưa rõ';
+ return [name||'Chưa rõ tên',year,kind,pd,gender,value===year?'':value,relation];
+}
+function exportReg(){
+ const rows=regFiltered(),k=regType,[title,,label,file]=regTypes[k],v=k==='quyy';
+ if(!rows.length)return;
+ if(!window.XLSX)return showToast('Chưa tải được thư viện Excel. Kiểm tra kết nối và tải lại trang.',true);
+ try{
+ const peace=k==='cauan',grouped=!v;
+ const [ink,heading,columns,subtitle,rule,stripe]={
+   causieu:['482B73','DDD1F7','EBE4FA','F7F4FE','C7BAEE','F1F6FC'],
+   cauan:['19467C','CDE5FF','E2F0FF','F5FAFF','A6C8EC','F1F7FE'],
+   quyy:['105B4A','C4EEDF','DDF6ED','F2FCF8','9ACFBE','F0FAF6']
+ }[k];
+ let personCount=0;
+ const spans=[], bands=[], wb=XLSX.utils.book_new(),summary=[],now=new Date(),vn={timeZone:'Asia/Ho_Chi_Minh'};
+ rows.forEach((r,i)=>{
+ const {s,people,date,birth,gender,vow}=regData(r,k);
+ const base=[i+1,date,s.name,s.phapdanh,String(s.phone),s.address];
+ if(grouped){
+   const start=summary.length+3;
+   const persons=people.length?people:[['Chưa có thông tin','','','','','']];
+   persons.forEach((person,j)=>{
+     summary.push([...(j?Array(7).fill(''):[...base,people.length]),...regPersonFields(person),j?'':s.note]);
+     bands.push(i);
+   });
+   if(people.length>1) for(const c of [0,1,2,3,4,5,6,14]){
+      spans.push({s:{r:start,c},e:{r:start+people.length-1,c}});
+   }
+   personCount+=people.length;
+ } else summary.push([...base,birth,gender,vow,s.note]);
+ });
+ function sheet(name,heads,widths,data){
+ const merged=grouped;
+ const matrix=[['CHÙA VĨNH HƯNG   /   '+title.toUpperCase()+'   •   '+name.toUpperCase()],['Xuất ngày '+now.toLocaleDateString('vi-VN',vn)+'   •   '+(merged?rows.length+' phiếu   •   '+personCount+' '+label.toLowerCase():data.length+' phiếu')+(regId('reg-search').value.trim()?'   •   Kết quả đã lọc':'')],heads,...data];
+ const ws=XLSX.utils.aoa_to_sheet(matrix);
+ ws['!cols']=widths.map(wch=>({wch}));
+ ws['!merges']=[0,1].map(r=>({s:{r,c:0},e:{r,c:heads.length-1}}));
+ if(merged)ws['!merges'].push(...spans);
+ else ws['!autofilter']={ref:'A3:'+XLSX.utils.encode_col(heads.length-1)+(data.length+3)};
+ ws['!rows']=matrix.map((row,r)=>{
+ let lines=1;
+ row.forEach((value,c)=>{
+ const cell=ws[XLSX.utils.encode_cell({r,c})];if(!cell)return;
+ if(r>2)lines=Math.max(lines,String(value).split('\n').reduce((a,t)=>a+Math.ceil((t.length+1)/(widths[c]*.8)),0));
+ const dark=r===0||r===2;
+ cell.s={font:{name:'Calibri',sz:r===0?15:11,bold:dark||merged&&r>2&&[7,8,9].includes(c)||r>2&&c===2&&name==='Phiếu đăng ký',color:{rgb:dark?ink:'203654'}},
+ fill:{patternType:'solid',fgColor:{rgb:r===0?heading:r===1?subtitle:r===2?columns:(merged?bands[r-3]%2===0:r%2)?'FFFFFF':stripe}},
+ alignment:{vertical:'center',horizontal:r===1?'left':r===0||r===2||!c||(merged?[6,8,9,11]:[6,7]).includes(c)?'center':'left',wrapText:true},
+ border:r>=2?Object.fromEntries(['left','right','top','bottom'].map(side=>[side,{style:'thin',color:{rgb:r===2?rule:'95A6BD'}}])):{bottom:{style:'thin',color:{rgb:'DBE5F0'}}}};
+ });
+ return {hpt:r===0?36:r===1?25:r===2?34:Math.min(408,Math.max(30,lines*17+12))}
+ });
+ XLSX.utils.book_append_sheet(wb,ws,name);
+ }
+ if(grouped)sheet('Phiếu đăng ký',['STT','Ngày gửi','Tín chủ','Pháp danh tín chủ','Điện thoại','Địa chỉ','Số người',label,peace?'Năm sinh':'Năm mất','Loại lịch','Pháp danh '+label.toLowerCase(),'Giới tính',peace?'Ngày sinh / tuổi đã nhập':'Ngày mất / tuổi thọ đã nhập',peace?'Sao hạn':'Quan hệ','Ghi chú'],[7,20,23,18,16,23,9,26,12,16,21,11,22,16,30],summary);
+ else sheet('Phiếu đăng ký',['STT','Ngày gửi','Họ và tên','Pháp danh','Điện thoại','Địa chỉ','Ngày sinh','Giới tính','Phát nguyện','Ghi chú'],[9,23,26,22,18,36,17,14,38,34],summary);
+ XLSX.writeFile(wb,'Danh_Sach_'+file+'_'+now.toLocaleDateString('sv-SE',vn)+'.xlsx');
+ }catch(e){showToast('Không thể tạo tệp Excel. Vui lòng thử lại.',true)}
+}
 
-            const records = await fetchRegistrationRecords('causieu');
-            if (totalSpan) totalSpan.textContent = records.length;
-
-            const searchTerm = (document.getElementById('cau-sieu-search')?.value || '').toLowerCase().trim();
-            const filtered = records.filter(reg => {
-                if (!searchTerm) return true;
-                const sender = extractSenderInfo(reg);
-                const hlList = extractDeceasedList(reg);
-                const hlText = hlList.map(h => `${h.name || h.hoTen || ''} ${h.phapdanh || h.phapDanh || ''} ${h.death || h.ngayMat || ''}`).join(' ');
-                const combined = `${sender.name} ${sender.phapdanh} ${sender.phone} ${sender.address} ${sender.note} ${hlText}`.toLowerCase();
-                return combined.includes(searchTerm);
-            });
-
-            const total = filtered.length;
-            if (total === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-400 italic">Chưa có dữ liệu đăng ký cầu siêu.</td></tr>`;
-                if (pagInfo) pagInfo.textContent = "Hiển thị 0 - 0 trên 0 bản ghi";
-                if (pagControls) pagControls.innerHTML = '';
-                return;
-            }
-
-            const totalPages = Math.ceil(total / phatTuPerPage);
-            if (cauSieuCurrentPage > totalPages) cauSieuCurrentPage = totalPages;
-            const start = (cauSieuCurrentPage - 1) * phatTuPerPage;
-            const end = Math.min(start + phatTuPerPage, total);
-            const slice = filtered.slice(start, end);
-
-            if (pagInfo) pagInfo.textContent = `Hiển thị ${start + 1} - ${end} trên ${total} bản ghi`;
-
-            let html = '';
-            slice.forEach((reg, idx) => {
-                const stt = start + idx + 1;
-                const dateStr = formatRegistrationDate(reg);
-                const sender = extractSenderInfo(reg);
-                const tinChu = sender.name || 'Chưa nhập';
-                const tinChuPD = sender.phapdanh ? `<span class="text-xs text-amber-700 font-semibold block">PD: ${sender.phapdanh}</span>` : '';
-                const loiNguyen = sender.note;
-                const sdt = sender.phone || 'Không có';
-                const diaChi = sender.address || 'Không có';
-
-                const hlList = extractDeceasedList(reg);
-                let hlHtml = '';
-                if (hlList.length > 0) {
-                    hlHtml = `<div class="space-y-1.5">`;
-                    hlList.forEach((h, i) => {
-                        const hName = h.name || h.hoTen || 'Chưa rõ tên';
-                        const hPD = h.phapdanh || h.phapDanh ? ` • PD: <span class="text-amber-800 font-semibold">${h.phapdanh || h.phapDanh}</span>` : '';
-                        const hGender = h.gender || h.gioiTinh ? ` (${h.gender || h.gioiTinh})` : '';
-                        const hDeathRaw = h.death || h.ngayMat || h.namMat || '';
-                        const hCalType = h.calendarType || h.loaiLich || '';
-                        const hDeath = hDeathRaw ? ` • Mất: ${hDeathRaw}${hCalType ? ' (' + hCalType + ')' : ''}` : '';
-                        const hRel = h.relation || h.quanHe ? ` • ${h.relation || h.quanHe}` : '';
-                        hlHtml += `
-                            <div class="text-xs bg-amber-50/70 border border-amber-200/80 rounded-xl px-3 py-1.5 text-slate-700">
-                                <span class="font-bold text-slate-900">${i + 1}. ${hName}</span>${hGender}${hPD}${hDeath}${hRel}
-                            </div>
-                        `;
-                    });
-                    hlHtml += `</div>`;
-                } else {
-                    hlHtml = `<span class="text-xs text-slate-400 italic">Không có danh sách hương linh</span>`;
-                }
-
-                html += `
-                    <tr class="hover:bg-amber-50/30 transition border-b border-slate-100 align-top">
-                        <td class="py-3.5 px-4 text-center font-mono text-slate-400 text-xs">${stt}</td>
-                        <td class="py-3.5 px-4 text-xs text-slate-500 font-medium whitespace-nowrap">${dateStr}</td>
-                        <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-900">${tinChu}</div>
-                            ${tinChuPD}
-                            ${loiNguyen ? `<div class="text-xs text-slate-600 mt-1 italic bg-slate-50 p-2 rounded-lg border border-slate-200/60">"${loiNguyen}"</div>` : ''}
-                        </td>
-                        <td class="py-3.5 px-4 text-xs space-y-1">
-                            <div class="font-bold text-rose-700"><i class="fa-solid fa-phone mr-1"></i> ${sdt}</div>
-                            <div class="text-slate-600"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> ${diaChi}</div>
-                        </td>
-                        <td class="py-3.5 px-4">${hlHtml}</td>
-                        <td class="py-3.5 px-4 text-center">
-                            <button onclick="deleteRegistrationRecord('${reg._firebasePath}', 'causieu')" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition shadow-xs" title="Xóa đăng ký">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            tbody.innerHTML = html;
-
-            renderPhatTuPagination(pagControls, cauSieuCurrentPage, totalPages, (p) => {
-                cauSieuCurrentPage = p;
-                renderCauSieuAdminList();
-            });
-        }
-
-        /* --- RENDER 2: CẦU AN --- */
-        async function renderCauAnAdminList() {
-            const tbody = document.getElementById('cau-an-admin-list-body');
-            const totalSpan = document.getElementById('cau-an-total-count');
-            const pagInfo = document.getElementById('cau-an-pagination-info');
-            const pagControls = document.getElementById('cau-an-pagination-controls');
-            if (!tbody) return;
-
-            const records = await fetchRegistrationRecords('cauan');
-            if (totalSpan) totalSpan.textContent = records.length;
-
-            const searchTerm = (document.getElementById('cau-an-search')?.value || '').toLowerCase().trim();
-            const filtered = records.filter(reg => {
-                if (!searchTerm) return true;
-                const sender = extractSenderInfo(reg);
-                const tvList = extractMembersList(reg);
-                const tvText = tvList.map(m => `${m.name || m.hoTen || ''} ${m.phapdanh || m.phapDanh || ''} ${m.birth || m.namSinh || ''}`).join(' ');
-                const combined = `${sender.name} ${sender.phapdanh} ${sender.phone} ${sender.address} ${sender.note} ${tvText}`.toLowerCase();
-                return combined.includes(searchTerm);
-            });
-
-            const total = filtered.length;
-            if (total === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-400 italic">Chưa có dữ liệu đăng ký cầu an.</td></tr>`;
-                if (pagInfo) pagInfo.textContent = "Hiển thị 0 - 0 trên 0 bản ghi";
-                if (pagControls) pagControls.innerHTML = '';
-                return;
-            }
-
-            const totalPages = Math.ceil(total / phatTuPerPage);
-            if (cauAnCurrentPage > totalPages) cauAnCurrentPage = totalPages;
-            const start = (cauAnCurrentPage - 1) * phatTuPerPage;
-            const end = Math.min(start + phatTuPerPage, total);
-            const slice = filtered.slice(start, end);
-
-            if (pagInfo) pagInfo.textContent = `Hiển thị ${start + 1} - ${end} trên ${total} bản ghi`;
-
-            let html = '';
-            slice.forEach((reg, idx) => {
-                const stt = start + idx + 1;
-                const dateStr = formatRegistrationDate(reg);
-                const sender = extractSenderInfo(reg);
-                const tinChu = sender.name || 'Chưa nhập';
-                const tinChuPD = sender.phapdanh ? `<span class="text-xs text-sky-700 font-semibold block">PD: ${sender.phapdanh}</span>` : '';
-                const loiNguyen = sender.note;
-                const sdt = sender.phone || 'Không có';
-                const diaChi = sender.address || 'Không có';
-
-                const tvList = extractMembersList(reg);
-                let tvHtml = '';
-                if (tvList.length > 0) {
-                    tvHtml = `<div class="space-y-1.5">`;
-                    tvList.forEach((m, i) => {
-                        const mName = m.name || m.hoTen || 'Chưa rõ tên';
-                        const mPD = m.phapdanh || m.phapDanh ? ` • PD: <span class="text-sky-800 font-semibold">${m.phapdanh || m.phapDanh}</span>` : '';
-                        const mGender = m.gender || m.gioiTinh ? ` (${m.gender || m.gioiTinh})` : '';
-                        const mBirthRaw = m.birth || m.namSinh || m.ngaySinh || m.tuoi || '';
-                        const mCalType = m.calendarType || m.loaiLich || '';
-                        const mBirth = mBirthRaw ? ` • Năm sinh: ${mBirthRaw}${mCalType ? ' (' + mCalType + ')' : ''}` : '';
-                        const mSao = m.saoHan ? ` • Sao: ${m.saoHan}` : '';
-                        tvHtml += `
-                            <div class="text-xs bg-sky-50/70 border border-sky-200/80 rounded-xl px-3 py-1.5 text-slate-700">
-                                <span class="font-bold text-slate-900">${i + 1}. ${mName}</span>${mGender}${mPD}${mBirth}${mSao}
-                            </div>
-                        `;
-                    });
-                    tvHtml += `</div>`;
-                } else {
-                    tvHtml = `<span class="text-xs text-slate-400 italic">Không có danh sách thành viên</span>`;
-                }
-
-                html += `
-                    <tr class="hover:bg-sky-50/30 transition border-b border-slate-100 align-top">
-                        <td class="py-3.5 px-4 text-center font-mono text-slate-400 text-xs">${stt}</td>
-                        <td class="py-3.5 px-4 text-xs text-slate-500 font-medium whitespace-nowrap">${dateStr}</td>
-                        <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-900">${tinChu}</div>
-                            ${tinChuPD}
-                            ${loiNguyen ? `<div class="text-xs text-slate-600 mt-1 italic bg-slate-50 p-2 rounded-lg border border-slate-200/60">"${loiNguyen}"</div>` : ''}
-                        </td>
-                        <td class="py-3.5 px-4 text-xs space-y-1">
-                            <div class="font-bold text-sky-700"><i class="fa-solid fa-phone mr-1"></i> ${sdt}</div>
-                            <div class="text-slate-600"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> ${diaChi}</div>
-                        </td>
-                        <td class="py-3.5 px-4">${tvHtml}</td>
-                        <td class="py-3.5 px-4 text-center">
-                            <button onclick="deleteRegistrationRecord('${reg._firebasePath}', 'cauan')" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition shadow-xs" title="Xóa đăng ký">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            tbody.innerHTML = html;
-
-            renderPhatTuPagination(pagControls, cauAnCurrentPage, totalPages, (p) => {
-                cauAnCurrentPage = p;
-                renderCauAnAdminList();
-            });
-        }
-
-        /* --- RENDER 3: QUY Y --- */
-        async function renderQuyYAdminList() {
-            const tbody = document.getElementById('quy-y-admin-list-body');
-            const totalSpan = document.getElementById('quy-y-total-count');
-            const pagInfo = document.getElementById('quy-y-pagination-info');
-            const pagControls = document.getElementById('quy-y-pagination-controls');
-            if (!tbody) return;
-
-            const records = await fetchRegistrationRecords('quyy');
-            if (totalSpan) totalSpan.textContent = records.length;
-
-            const searchTerm = (document.getElementById('quy-y-search')?.value || '').toLowerCase().trim();
-            const filtered = records.filter(reg => {
-                if (!searchTerm) return true;
-                const combined = `${reg.hoTen || reg.fullName || reg.name || ''} ${reg.sdt || reg.phone || ''} ${reg.diaChi || reg.address || ''} ${reg.ngaySinh || reg.dob || ''}`.toLowerCase();
-                return combined.includes(searchTerm);
-            });
-
-            const total = filtered.length;
-            if (total === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400 italic">Chưa có dữ liệu đăng ký quy y.</td></tr>`;
-                if (pagInfo) pagInfo.textContent = "Hiển thị 0 - 0 trên 0 bản ghi";
-                if (pagControls) pagControls.innerHTML = '';
-                return;
-            }
-
-            const totalPages = Math.ceil(total / phatTuPerPage);
-            if (quyYCurrentPage > totalPages) quyYCurrentPage = totalPages;
-            const start = (quyYCurrentPage - 1) * phatTuPerPage;
-            const end = Math.min(start + phatTuPerPage, total);
-            const slice = filtered.slice(start, end);
-
-            if (pagInfo) pagInfo.textContent = `Hiển thị ${start + 1} - ${end} trên ${total} bản ghi`;
-
-            let html = '';
-            slice.forEach((reg, idx) => {
-                const stt = start + idx + 1;
-                const dateStr = formatRegistrationDate(reg);
-                const hoTen = reg.hoTen || reg.fullName || reg.name || 'Chưa nhập';
-                const ngaySinh = reg.ngaySinh || reg.dob || reg.birth || 'Chưa rõ';
-                const gioiTinh = reg.gioiTinh || reg.gender || 'Chưa rõ';
-                const sdt = reg.sdt || reg.phone || 'Không có';
-                const diaChi = reg.diaChi || reg.address || 'Không có';
-
-                let nguGioiHtml = '';
-                const rawGioi = reg.nguGioi || reg.phatNguyen || reg.gioiLuat || reg.precepts;
-                if (Array.isArray(rawGioi) && rawGioi.length > 0) {
-                    nguGioiHtml = `<div class="flex flex-wrap gap-1">` + rawGioi.map(g => `<span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-md text-[11px] font-semibold">${g}</span>`).join('') + `</div>`;
-                } else if (typeof rawGioi === 'string' && rawGioi.trim()) {
-                    nguGioiHtml = `<span class="text-xs text-emerald-800 font-medium">${rawGioi}</span>`;
-                } else if (reg.camKet === true || reg.camKet === 'true' || reg.pledge === true) {
-                    nguGioiHtml = `<span class="px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-bold inline-flex items-center gap-1"><i class="fa-solid fa-check-circle text-emerald-600"></i> Phát nguyện trọn vẹn Ngũ Giới</span>`;
-                } else {
-                    nguGioiHtml = `<span class="text-xs text-slate-400 italic">Chưa chọn giới</span>`;
-                }
-
-                html += `
-                    <tr class="hover:bg-emerald-50/30 transition border-b border-slate-100 align-top">
-                        <td class="py-3.5 px-4 text-center font-mono text-slate-400 text-xs">${stt}</td>
-                        <td class="py-3.5 px-4 text-xs text-slate-500 font-medium whitespace-nowrap">
-                            ${dateStr}
-                        </td>
-                        <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-900">${hoTen}</div>
-                            ${reg.phapDanh || reg.phapdanh ? `<div class="text-xs text-emerald-700 font-semibold">PD: ${reg.phapDanh || reg.phapdanh}</div>` : ''}
-                        </td>
-                        <td class="py-3.5 px-4 text-xs space-y-1">
-                            <div class="font-semibold text-slate-800"><i class="fa-regular fa-calendar mr-1 text-slate-400"></i> ${ngaySinh}</div>
-                            <div class="text-slate-600"><i class="fa-solid fa-venus-mars mr-1 text-slate-400"></i> ${gioiTinh}</div>
-                        </td>
-                        <td class="py-3.5 px-4 text-xs space-y-1">
-                            <div class="font-bold text-emerald-700"><i class="fa-solid fa-phone mr-1"></i> ${sdt}</div>
-                            <div class="text-slate-600"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> ${diaChi}</div>
-                        </td>
-                        <td class="py-3.5 px-4">${nguGioiHtml}</td>
-                        <td class="py-3.5 px-4 text-center">
-                            <button onclick="deleteRegistrationRecord('${reg._firebasePath}', 'quyy')" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition shadow-xs" title="Xóa đăng ký">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-            tbody.innerHTML = html;
-
-            renderPhatTuPagination(pagControls, quyYCurrentPage, totalPages, (p) => {
-                quyYCurrentPage = p;
-                renderQuyYAdminList();
-            });
-        }
-
-        function renderPhatTuPagination(container, currentPage, totalPages, onPageChange) {
-            if (!container) return;
-            if (totalPages <= 1) {
-                container.innerHTML = '';
-                return;
-            }
-            container.innerHTML = '';
-            const prevBtn = document.createElement('button');
-            prevBtn.textContent = 'Trước';
-            prevBtn.disabled = currentPage === 1;
-            prevBtn.className = currentPage === 1
-                ? 'px-3 py-1.5 bg-slate-100 text-slate-300 rounded-lg font-bold cursor-not-allowed'
-                : 'px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg font-bold transition';
-            prevBtn.onclick = () => onPageChange(currentPage - 1);
-            container.appendChild(prevBtn);
-
-            for (let p = 1; p <= totalPages; p++) {
-                if (p === 1 || p === totalPages || (p >= currentPage - 1 && p <= currentPage + 1)) {
-                    const btn = document.createElement('button');
-                    btn.textContent = p;
-                    btn.className = p === currentPage
-                        ? 'px-3 py-1.5 bg-rose-600 text-white rounded-lg font-bold shadow-xs'
-                        : 'px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg font-bold transition';
-                    btn.onclick = () => onPageChange(p);
-                    container.appendChild(btn);
-                } else if (p === currentPage - 2 || p === currentPage + 2) {
-                    const dots = document.createElement('span');
-                    dots.textContent = '...';
-                    dots.className = 'px-1.5 text-slate-400';
-                    container.appendChild(dots);
-                }
-            }
-
-            const nextBtn = document.createElement('button');
-            nextBtn.textContent = 'Tiếp';
-            nextBtn.disabled = currentPage === totalPages;
-            nextBtn.className = currentPage === totalPages
-                ? 'px-3 py-1.5 bg-slate-100 text-slate-300 rounded-lg font-bold cursor-not-allowed'
-                : 'px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg font-bold transition';
-            nextBtn.onclick = () => onPageChange(currentPage + 1);
-            container.appendChild(nextBtn);
-        }
-
-        async function deleteRegistrationRecord(firebasePath, type) {
-            if (currentAdminRole === 'viewer') {
-                showToast("Tài khoản theo dõi không có quyền xóa dữ liệu!", true);
-                return;
-            }
-            if (await promptConfirm("Bạn có chắc chắn muốn xóa bản ghi đăng ký này?")) {
-                try {
-                    await database.ref(firebasePath).remove();
-                    showToast("Đã xóa bản ghi đăng ký thành công!");
-                    if (type === 'causieu') renderCauSieuAdminList();
-                    if (type === 'cauan') renderCauAnAdminList();
-                    if (type === 'quyy') renderQuyYAdminList();
-                    updateOverviewPhatTuStats();
-                } catch (err) {
-                    showToast("Lỗi khi xóa: " + err.message, true);
-                }
-            }
-        }
-
-        /* --- XUẤT FILE EXCEL --- */
-        async function exportCauSieuToExcel() {
-            const records = await fetchRegistrationRecords('causieu');
-            if (records.length === 0) {
-                showToast("Không có dữ liệu cầu siêu để xuất Excel!", true);
-                return;
-            }
-            const rows = [];
-            records.forEach((reg, idx) => {
-                const sender = extractSenderInfo(reg);
-                const hlList = extractDeceasedList(reg);
-                const hlText = hlList.map((h, i) => `${i + 1}. ${h.name || h.hoTen || ''} (PD: ${h.phapdanh || h.phapDanh || 'Không'}, Mất: ${h.death || h.ngayMat || ''}${h.calendarType ? ' ' + h.calendarType : ''})`).join('; ');
-                rows.push({
-                    'STT': idx + 1,
-                    'Ngày Gửi': formatRegistrationDate(reg),
-                    'Tín Chủ': sender.name,
-                    'Pháp Danh Tín Chủ': sender.phapdanh,
-                    'Số Điện Thoại': sender.phone,
-                    'Địa Chỉ': sender.address,
-                    'Lời Nguyện': sender.note,
-                    'Danh Sách Hương Linh': hlText
-                });
-            });
-            downloadExcelSheet(rows, 'Danh_Sach_Cau_Sieu', `Danh_Sach_Cau_Sieu_${new Date().toISOString().slice(0, 10)}.xlsx`);
-        }
-
-        async function exportCauAnToExcel() {
-            const records = await fetchRegistrationRecords('cauan');
-            if (records.length === 0) {
-                showToast("Không có dữ liệu cầu an để xuất Excel!", true);
-                return;
-            }
-            const rows = [];
-            records.forEach((reg, idx) => {
-                const sender = extractSenderInfo(reg);
-                const tvList = extractMembersList(reg);
-                const tvText = tvList.map((m, i) => `${i + 1}. ${m.name || m.hoTen || ''} (PD: ${m.phapdanh || m.phapDanh || 'Không'}, NS: ${m.birth || m.namSinh || ''}${m.calendarType ? ' ' + m.calendarType : ''})`).join('; ');
-                rows.push({
-                    'STT': idx + 1,
-                    'Ngày Gửi': formatRegistrationDate(reg),
-                    'Tín Chủ': sender.name,
-                    'Pháp Danh Tín Chủ': sender.phapdanh,
-                    'Số Điện Thoại': sender.phone,
-                    'Địa Chỉ': sender.address,
-                    'Lời Nguyện': sender.note,
-                    'Danh Sách Thành Viên': tvText
-                });
-            });
-            downloadExcelSheet(rows, 'Danh_Sach_Cau_An', `Danh_Sach_Cau_An_${new Date().toISOString().slice(0, 10)}.xlsx`);
-        }
-
-        async function exportQuyYToExcel() {
-            const records = await fetchRegistrationRecords('quyy');
-            if (records.length === 0) {
-                showToast("Không có dữ liệu quy y để xuất Excel!", true);
-                return;
-            }
-            const rows = [];
-            records.forEach((reg, idx) => {
-                const rawGioi = reg.nguGioi || reg.phatNguyen || reg.gioiLuat || reg.precepts;
-                const gioiText = Array.isArray(rawGioi)
-                    ? rawGioi.join(', ')
-                    : (rawGioi || ((reg.camKet === true || reg.camKet === 'true') ? 'Phát nguyện trọn vẹn Ngũ Giới' : ''));
-                rows.push({
-                    'STT': idx + 1,
-                    'Ngày Gửi': formatRegistrationDate(reg),
-                    'Họ Và Tên': reg.hoTen || reg.fullName || reg.name || '',
-                    'Pháp Danh': reg.phapDanh || reg.phapdanh || '',
-                    'Ngày Sinh': reg.ngaySinh || reg.dob || reg.birth || '',
-                    'Giới Tính': reg.gioiTinh || reg.gender || '',
-                    'Số Điện Thoại': reg.sdt || reg.phone || '',
-                    'Địa Chỉ': reg.diaChi || reg.address || '',
-                    'Phát Nguyện Ngũ Giới': gioiText
-                });
-            });
-            downloadExcelSheet(rows, 'Danh_Sach_Quy_Y', `Danh_Sach_Quy_Y_${new Date().toISOString().slice(0, 10)}.xlsx`);
-        }
-
-        function downloadExcelSheet(rows, sheetName, fileName) {
-            if (typeof XLSX === 'undefined') {
-                showToast("Thư viện xuất Excel chưa sẵn sàng!", true);
-                return;
-            }
-            const ws = XLSX.utils.json_to_sheet(rows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, sheetName);
-            XLSX.writeFile(wb, fileName);
-            showToast(`Đã xuất file ${fileName} thành công!`);
-        }
-
-        /* --- MENU LOGIC --- */
+/* --- MENU LOGIC --- */
         async function loadMenu() {
             try {
                 const snapshot = await database.ref('menu').once('value');

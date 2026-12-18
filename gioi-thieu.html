@@ -734,7 +734,7 @@ dialog.popup.biography{
 .bio-title .zoom>.icon{display:none}
 .bio-title h2{font-size:clamp(23px,2.2vw,31px);margin-top:3px}
 .biography .article-content{font:400 18px/1.8 var(--sans)}
-.biography .article-content [style*="text-align: justify"]{text-align:left!important}
+
 .biography .article-content :is(p,div,figure){margin:0}
 .biography .article-content :is(p,div,figure)+:is(p,div,figure){margin-top:.85em}
 .biography .profile blockquote{
@@ -778,7 +778,38 @@ dialog.popup.biography{
 @media(max-width:420px){.news-intro .small-lamp{transform:translate(68px,-56px)}}
 </style>
 <script defer src="/js/maintenance-config.js?v=6"></script>
-</head>
+<style>.stage,.history-head,.profile,.bio-title>div,.timeline,#archdesc{min-width:0;overflow-wrap:anywhere}
+.stage>h3,.bio-title h2{letter-spacing:-.025em;text-wrap:pretty;color:#511f22}
+.stage>h3{line-height:1.38;margin:14px 0 18px;font-size:clamp(24px,2vw,31px)}
+.article-content :is(h2,h3){text-wrap:pretty;line-height:1.4;letter-spacing:-.025em;color:#5c2027}
+.article-content h2{font-size:1.42em;border-top:1px solid #ecdfcf;padding-top:.85em;margin:1.3em 0 .54em}
+.article-content h3{font-size:1.2em;color:#773b31}
+.article-content h2:first-child{border:0;margin-top:.4em;padding:0}
+.article-content ul{list-style:disc}
+.article-content ol{list-style:decimal}
+.article-content .zoom{position:relative;cursor:zoom-in;box-shadow:0 6px 22px #4320160e;max-width:100%;margin:1.3em auto}
+.article-content .zoom:hover{transform:none}
+.article-content .zoom:hover img{transform:none}
+.article-content .zoom:has(+.photo-caption){margin-bottom:8px}
+.article-content .photo-caption{display:block;text-align:center;font-size:.87em;font-style:italic;color:var(--soft);line-height:1.55;margin:8px auto 1.4em;max-width:94%}
+.article-content .embed-facebook{display:block;margin:1em auto;max-width:100%}
+.article-content .facebook-link{margin:6px auto}
+.article-content blockquote,.biography .profile .article-content blockquote{border-left:4px solid #bd8743;border-radius:0 15px 15px 0;padding:1em 1.3em;margin:1.35em auto;background:linear-gradient(100deg,#fcf2df,#fffbf3);color:#5d2b26;font:italic 500 1.08em/1.7 var(--serif)}
+.article-content blockquote blockquote{border:none;padding:0;margin:0;background:none;font:inherit}
+.bio-bar{font-weight:800;background:linear-gradient(110deg,#fff7e6,#fffcf6)}
+.bio-title{background:linear-gradient(100deg,#fcf4e5,#fffefa);padding:20px;border-radius:15px;border:1px solid #f2e7d5}
+.bio-title .zoom{position:relative}
+.biography .article-content{line-height:1.82}
+#archdesc{max-width:830px;margin:10px auto 24px}
+#archdesc .article-content{text-align:left}
+@media(max-width:680px){
+ .article-content{--base:17px;line-height:1.75}
+ .bio-title{padding:14px}
+ .article-content blockquote,.biography .profile .article-content blockquote{padding:.8em 1em}
+ .stage{padding-left:19px}
+ .stage>h3{font-size:23px}
+}
+</style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="ic-lotus" viewBox="0 0 24 24"><path d="M12 17c-3.9-3.6-4-8.7 0-14 4 5.3 3.9 10.4 0 14Z"/><path d="M8.9 9.2Q6.6 7 3.4 6C3.2 13.4 6.7 17 12 18.3 17.3 17 20.8 13.4 20.6 6q-3.2 1-5.5 3.2"/><path d="M4 12Q2.4 11.6.9 12C2.2 18 7.3 20.7 12 19.5 16.7 20.7 21.8 18 23.1 12q-1.5-.4-3.1 0M5 21q2.5.8 4 .2M19 21q-2.5.8-4 .2"/></symbol>
@@ -883,7 +914,7 @@ dialog.popup.biography{
 </nav>
 <section id="lich-su" class="panel">Đang tải lịch sử…</section>
 <section id="kien-truc" class="panel" hidden>
-<span id="archbadge" class="eyebrow"></span><h2 id="archtitle">Cảnh chùa</h2><p class="muted" id="archdesc"></p>
+<span id="archbadge" class="eyebrow"></span><h2 id="archtitle">Cảnh chùa</h2><div id="archdesc"></div>
 <div class="cards" id="art"></div><nav id="pagination" aria-label="Phân trang"></nav></section>
 <section id="nhan-su" class="panel" hidden><span class="eyebrow">Chùa Vĩnh Hưng</span><h2>Chư Tăng Ni và Ban Trị sự</h2><div class="cards" id="monks">Đang tải danh sách…</div></section>
 </div>
@@ -1586,8 +1617,12 @@ dialog.popup.biography{
                     continue;
                 }
                 if (raw === 'a' && node.hasAttribute('data-img-preview')) {
-                    const img = photo(attr('data-img-preview') || attr('href'), node.querySelector('img')?.alt || attr('title'));
-                    if (img) { parent.append(img); continue; }
+                    const img = photo(attr('data-img-preview') || attr('href'), node.querySelector('img')?.alt || attr('data-caption') || attr('title'));
+                    if (img) {
+                        parent.append(img);
+                        if(attr('data-caption'))parent.append(make('span','photo-caption',attr('data-caption')));
+                        continue;
+                    }
                 }
                 const tag = aliases.get(raw) || raw;
                 if (!allowed.has(tag)) { children(node, parent); continue; }
@@ -1613,7 +1648,7 @@ dialog.popup.biography{
                     /^(?:[a-z0-9-]+\.)?facebook\.com$/.test(el.hostname) &&
                     node.textContent.trim() === attr('href').trim()) {
                     el.replaceChildren(icon('fb'), 'Xem trên Facebook', icon('arrow'));
-                    el.className = 'facebook-link';
+                    el.className = 'facebook-link';const frame=embed(el.href);if(frame)parent.append(frame);
                 }
                 if (tag === 'table') {
                     const wrap = make('div','table-wrap');
@@ -1658,7 +1693,12 @@ dialog.popup.biography{
         const walk=document.createTreeWalker(content,NodeFilter.SHOW_TEXT),nodes=[];
         while(walk.nextNode())nodes.push(walk.currentNode);
         for(const node of nodes){
-            if(node.parentElement.closest('a,button'))continue;
+            if(node.parentElement.closest('a,button,.photo-caption'))continue;
+            if(!node.data.trim() && node.previousElementSibling?.matches('.photo-caption,.zoom') &&
+                (!node.nextElementSibling || node.nextElementSibling.matches('p,div,h2,h3,blockquote,ul,ol,.zoom'))){
+                node.remove();
+                continue;
+            }
             const parts=node.data.split(/(https?:\/\/[^\s<>]+?\.(?:png|jpe?g|webp|gif|avif)(?:\?[^\s<>]*)?)(?=\s|$)/gi);
             if(parts.length>1)node.replaceWith(...parts.map((part,i)=>i%2?inlinePhoto(part,''):part));
         }
@@ -1726,7 +1766,7 @@ dialog.popup.biography{
         history.replaceChildren(intro,rail);
         id('archtitle').textContent=text(c.arch_title)||'Cảnh chùa';
         id('archbadge').textContent=text(c.arch_badge);
-        id('archdesc').textContent=text(c.arch_desc);
+        id('archdesc').replaceChildren(...(text(c.arch_desc)?[rich(c.arch_desc)]:[]));
         places=items(c.architecture_items).map((x,i)=>({url:cleanUrl(x.url||x.image||x,true),title:text(x.title)||'Cảnh chùa '+(i+1)})).filter(x=>x.url);
         gallery();
     },'lich-su');

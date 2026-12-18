@@ -538,7 +538,32 @@ article,aside { min-width:0 }
 </style>
 
 <script defer src="/js/maintenance-config.js?v=6"></script>
-</head>
+<style>
+.item-meta .label{border:1px solid transparent;border-radius:9px;padding:5px 12px;overflow-wrap:anywhere}
+#news-title{text-wrap:pretty;letter-spacing:-.027em;line-height:1.32}
+.article-header .byline{border-top:1px solid #eadfd2;padding-top:15px}
+#news-image-wrapper .photo{box-shadow:0 8px 24px #48210710}
+#news-toc{border:1px solid #eadbc4;border-radius:14px;padding:13px 20px;background:#fffaf0;margin-bottom:26px}
+#news-toc summary{color:var(--wine);font-weight:800;cursor:pointer}
+#news-toc a{display:block;color:#614333;margin:9px 0 3px;border-left:2px solid #d6a650;padding-left:14px;font-weight:700}
+#news-toc a.subheading{margin-left:17px;font-weight:550}
+#news-toc a:hover{color:var(--wine);text-decoration:underline}
+#news-content :is(h2,h3){text-wrap:pretty;scroll-margin-top:14px}
+#news-content h2{border-top:1px solid #ebdfd0;padding-top:.9em}
+#news-content h3{color:#763832}
+#news-content figure{margin:1.6em auto}
+#news-content figcaption{font-style:italic;font-size:.86em;line-height:1.55;margin:.8em auto;max-width:94%}
+#news-content blockquote{border-left:4px solid #bc873b;border-radius:0 16px 16px 0;background:linear-gradient(100deg,#fcf2df,#fffbf3);font-style:italic;line-height:1.7}
+#news-content blockquote blockquote{border:none;background:none;margin:0;padding:0;font:inherit}
+#news-content :is(ul,ol){list-style-position:outside}
+#news-content ul{list-style-type:disc}
+#news-content ol{list-style-type:decimal}
+#news-content .embed-facebook{display:block;max-width:100%;margin:1em auto}
+#news-content .facebook-link{margin:6px auto}
+#news-content .photo.inline{display:block;margin-inline:auto}
+#news-content .photo.inline:has(+.photo-caption){margin-bottom:8px}
+#news-content .photo-caption{display:block;text-align:center;color:var(--soft);font:italic .88em/1.55 var(--sans);margin:8px auto 1.45em;max-width:94%}
+</style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="ic-lotus" viewBox="0 0 24 24"><path d="M12 17c-3.9-3.6-4-8.7 0-14 4 5.3 3.9 10.4 0 14Z"/><path d="M8.9 9.2Q6.6 7 3.4 6C3.2 13.4 6.7 17 12 18.3 17.3 17 20.8 13.4 20.6 6q-3.2 1-5.5 3.2"/><path d="M4 12Q2.4 11.6.9 12C2.2 18 7.3 20.7 12 19.5 16.7 20.7 21.8 18 23.1 12q-1.5-.4-3.1 0M5 21q2.5.8 4 .2M19 21q-2.5.8-4 .2"/></symbol>
@@ -653,11 +678,9 @@ article,aside { min-width:0 }
                 <input id="manual" aria-label="Liên kết bài viết để sao chép" readonly hidden>
             </header>
             <div id="news-image-wrapper" hidden></div>
+            <details id="news-toc" hidden><summary>Mục lục bài viết</summary><nav aria-label="Mục lục"></nav></details>
             <div id="news-content" class="article-content"></div>
-            <section id="gallery" hidden aria-labelledby="album-title">
-                <div class="album-heading"><h2 id="album-title">Hình ảnh trong bài</h2><span id="total-images"></span></div>
-                <div id="pictures"></div>
-            </section>
+
             <div class="article-end">
                 <a class="link" href="tin-tuc.html" id="bottom-back"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-back"/></svg> Tất cả bài viết</a>
                 <a class="link" href="#top">Lên đầu trang <svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-up"/></svg></a>
@@ -1203,6 +1226,48 @@ article,aside { min-width:0 }
     }
     let tags=new Map(), topics=new Map(), stories=[], slugCounts=new Map(), activeKeys=new Set();
     const knownTags=new Map([['thong-bao','Thông báo'],['tin-tuc','Tin tức'],['tuoi-tre','Tuổi trẻ'],['quy-y','Quy y'],['khoa-tu','Khóa tu'],['bat-quan-trai','Bát Quan Trai'],['phat-dan','Phật đản']]);
+    const PRESET_TAG_COLORS = [
+            { bg: '#fef3c7', text: '#92400e', border: '#fcd34d' },
+            { bg: '#e0f2fe', text: '#0369a1', border: '#bae6fd' },
+            { bg: '#dcfce7', text: '#166534', border: '#86efac' },
+            { bg: '#ffe4e6', text: '#be123c', border: '#fecdd3' },
+            { bg: '#f3e8ff', text: '#6b21a8', border: '#d8b4fe' },
+            { bg: '#ffedd5', text: '#9a3412', border: '#fdba74' },
+            { bg: '#ccfbf1', text: '#115e59', border: '#5eead4' },
+            { bg: '#fce7f3', text: '#831843', border: '#fbcfe8' }
+        ];
+
+        function tagColors({name:tagName,hue}) {
+            
+            if(Number.isInteger(hue))return {bg:'hsl('+hue+' 90% 95%)',text:'hsl('+hue+' 79% 26%)',border:'hsl('+hue+' 74% 76%)'};
+            if (!tagName) return PRESET_TAG_COLORS[0];
+            const lower = tagName.toLowerCase().trim();
+            
+            if (lower.includes('quy y')) {
+                return PRESET_TAG_COLORS[1];
+            } else if (lower.includes('tuổi trẻ') || lower.includes('tuoi tre')) {
+                return PRESET_TAG_COLORS[2];
+            } else if (lower.includes('bát quan trai') || lower.includes('bat quan trai')) {
+                return PRESET_TAG_COLORS[3];
+            } else if (lower.includes('tin tức') || lower.includes('tin tuc') || lower.includes('chung') || lower === 'tin-tuc') {
+                return PRESET_TAG_COLORS[0];
+            }
+
+            let hash = 0;
+            for (let i = 0; i < lower.length; i++) {
+                hash = lower.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            const index = Math.abs(hash) % (PRESET_TAG_COLORS.length - 1) + 1;
+            return PRESET_TAG_COLORS[index];
+        }
+
+        function colorTag(node,topic){
+        const colors=tagColors(topic);
+        node.style.backgroundColor=colors.bg;
+        node.style.color=colors.text;
+        node.style.borderColor=colors.border;
+        return node;
+    }
     function setTags(data){
         tags=new Map();topics=new Map();
         for(const [key,t] of Object.entries(data||{})){
@@ -1210,17 +1275,19 @@ article,aside { min-width:0 }
             const slug=normTag(t.slug||key);
             const name=text(t.name)||text(t)||knownTags.get(slug)||slug.replace(/-/g,' ');
             if(!slug)continue;
-            const entry={slug,name};
+            const entry={slug,name,hue:t.hue};
             tags.set(normTag(key),entry);tags.set(slug,entry);
             if(!['tin-tuc','all'].includes(slug)) topics.set(slug,entry);
         }
     }
     function topic(item){
+        if(item.tag && item.tag!=='tin-tuc' && tags.has(item.tag))return tags.get(item.tag);
         if(!item.notice) return {slug:'tin-tuc',name:'Tin tức'};
         const key=item.tag && item.tag!=='tin-tuc'?item.tag:'thong-bao';
         const name=knownTags.get(key)||key.charAt(0).toLocaleUpperCase('vi-VN')+key.slice(1).replace(/-/g,' ');
         return tags.get(key)||{slug:key,name};
     }
+
     function parseNews(data){
         stories=[];slugCounts=new Map();activeKeys=new Set();
         for(const [key,row] of Object.entries(data||{})){
@@ -1254,10 +1321,12 @@ article,aside { min-width:0 }
     }
     function meta(item){
         const row=make('div','item-meta');
-        row.append(make('span','label'+(item.notice?' notice':''),topic(item).name));
+        const t=topic(item);
+        row.append(colorTag(make('span','label'+(item.notice?' notice':''),t.name),t));
         if(item.date)row.append(dateLine(item));
         return row;
     }
+
     function thumbnail(item,priority=false){
         const frame=make('div','thumbnail');
         frame.append(icon('lotus'));
@@ -1472,8 +1541,12 @@ article,aside { min-width:0 }
                     continue;
                 }
                 if (raw === 'a' && node.hasAttribute('data-img-preview')) {
-                    const img = photo(attr('data-img-preview') || attr('href'), node.querySelector('img')?.alt || attr('title'));
-                    if (img) { parent.append(img); continue; }
+                    const img = photo(attr('data-img-preview') || attr('href'), node.querySelector('img')?.alt || attr('data-caption') || attr('title'));
+                    if (img) {
+                        parent.append(img);
+                        if(attr('data-caption'))parent.append(make('span','photo-caption',attr('data-caption')));
+                        continue;
+                    }
                 }
                 const tag = aliases.get(raw) || raw;
                 if (!allowed.has(tag)) { children(node, parent); continue; }
@@ -1500,6 +1573,8 @@ article,aside { min-width:0 }
                     node.textContent.trim() === attr('href').trim()) {
                     el.replaceChildren(icon('fb'), 'Xem trên Facebook', icon('arrow'));
                     el.className = 'facebook-link';
+                    const frame=embed(el.href);
+                    if(frame)parent.append(frame);
                 }
                 if (tag === 'table') {
                     const wrap = make('div','table-wrap');
@@ -1612,7 +1687,7 @@ article,aside { min-width:0 }
         img.onerror=()=>{
             wrap.remove();
             if(type==='cover' && !id('news-image-wrapper').children.length)id('news-image-wrapper').hidden=true;
-            if(type==='tile')updateCount();
+
         };
         img.src=url;
         wrap.onclick=()=>openImage(img);
@@ -1621,10 +1696,7 @@ article,aside { min-width:0 }
         };
         return wrap;
     }
-    function updateCount(){
-        const n=id('pictures').childElementCount;
-        id('total-images').textContent=n+' ảnh';id('gallery').hidden=n===0;
-    }
+
     function fillArticle(item){
         id('news-title').textContent=item.title;
         const cover=id('news-image-wrapper');
@@ -1633,10 +1705,14 @@ article,aside { min-width:0 }
         if(main)cover.append(main);
         cover.hidden=!main;
         renderBody(id('news-content'),item.content);
-        const pictures=id('pictures');
-        pictures.replaceChildren(...item.gallery.map((url,i)=>inlinePhoto(url,'Ảnh '+(i+1),'tile')).filter(Boolean));
-        updateCount();
-        if(!id('gallery').hidden)reveal(id('gallery'));
+        const body=id('news-content'),toc=id('news-toc');
+        const headings=[...body.querySelectorAll('h2,h3')].filter(el=>el.textContent.trim());
+        toc.hidden=headings.length<2;toc.open=false;
+        toc.querySelector('nav').replaceChildren(...headings.map((el,i)=>{
+            const a=make('a','',el.textContent.trim());el.id='muc-'+(i+1);a.href='#'+el.id;
+            if(el.localName==='h3')a.className='subheading';
+            return a;
+        }));
     }
     function resizeZoom(target){
         const reset=target===1;
@@ -1734,7 +1810,7 @@ article,aside { min-width:0 }
             clearTimeout(timer);shown=[];postSignature='';
             if(viewer.open)viewer.close();
             reader.hidden=id('reading').hidden=true;
-            for(const key of ['news-title','news-content','article-meta-info','news-image-wrapper','pictures','related-news-container','copy-note'])id(key).replaceChildren();
+            for(const key of ['news-title','news-content','article-meta-info','news-image-wrapper','related-news-container','copy-note'])id(key).replaceChildren();
             id('manual').value='';id('manual').hidden=true;
             announce('Không tìm thấy bài viết','Bài viết có thể đã được ẩn hoặc đường dẫn đã thay đổi.','Xem danh sách tin',()=>location.assign('tin-tuc.html'));
             return;
