@@ -527,7 +527,7 @@ select,form input,textarea{font:inherit;color:var(--ink);background:white;border
 .disc{position:absolute;z-index:1;background:#fffffff2;box-shadow:0 6px 30px #11030030;transition:.3s}
 .disc svg{fill:currentColor;margin-left:3px}
 .film-copy{padding:22px 24px 14px;gap:10px;align-items:flex-start;flex:1}
-.film strong,.person strong,.qa strong{font:600 21px/1.42 var(--serif);color:var(--deep);letter-spacing:-.02em}
+.film strong,.person strong,.qa-title strong{font:600 21px/1.42 var(--serif);color:var(--deep);letter-spacing:-.02em}
 .film .text-link{margin-top:auto}
 .film .muted{font-size:14px}
 .film .muted svg{width:16px}
@@ -555,11 +555,11 @@ select,form input,textarea{font:inherit;color:var(--ink);background:white;border
 .qa summary::-webkit-details-marker{display:none}
 .qa summary>.icon{color:var(--wine);transition:.24s}
 .qa[open] summary>.icon{transform:rotate(45deg)}
-.qa small{color:#97531f;font-weight:800;margin-bottom:5px}
+.qa-title small{color:#97531f;font-weight:800;margin-bottom:5px}
 .qa[open]{border-color:#d4b28f}
 .answer{margin-inline:24px;border-top:1px solid var(--line);padding:16px 0 10px}
 .answer .muted{font-size:14px}
-.answer p{margin:12px 0;white-space:pre-line;line-height:1.85;font-size:18px}
+.answer .qa-plain{margin:12px 0;white-space:pre-line;line-height:1.85;font-size:18px}
 .meditation{padding:28px;background:linear-gradient(130deg,#572026,#86353a);color:#ffe0a3;position:relative;overflow:hidden;border-radius:16px;isolation:isolate}
 .meditation>.icon{position:absolute;bottom:-70px;right:-78px;width:290px;height:290px;stroke-width:.5;opacity:.15;z-index:-1}
 .meditation p{font:500 23px/1.58 var(--serif);color:#fff7e9;margin:14px 0}
@@ -644,7 +644,7 @@ form p{margin:12px 0;font-size:15px}
 .lead .btn{min-height:42px;padding:10px 17px;margin-top:6px}
 .cards{margin-top:20px}
 .qa summary,.contact-list{padding:17px}
-.qa strong{font-size:18px}
+.qa-title strong{font-size:18px}
 .answer{margin-inline:17px}
 .tabs{min-height:62px;gap:18px;justify-content:space-between}
 .tabs button{gap:5px}
@@ -712,7 +712,68 @@ form p{margin:12px 0;font-size:15px}
 @media(max-width:420px){.news-intro .small-lamp{transform:translate(68px,-56px)}}
 </style>
 <script defer src="/js/maintenance-config.js?v=6"></script>
-</head>
+<style>.article-content { --base:19px; color:#392e2b; font-size:calc(var(--base) + var(--font-step,0px)); font-weight:450; line-height:1.84; overflow-wrap:anywhere }
+.article-content p,.article-content ul,.article-content ol,.article-content>div { margin:0 0 1em }
+.article-content h2,.article-content h3 { line-height:1.4; margin:1.35em 0 .54em; letter-spacing:-.02em; color:var(--deep) }
+.article-content h2 { font-size:1.55em }
+.article-content h3 { font-size:1.3em }
+.article-content ul,.article-content ol { padding-left:1.35em }
+.article-content li+li { margin-top:.38em }
+.article-content li::marker { color:var(--wine) }
+.article-content a { text-decoration:underline; text-underline-offset:4px; color:#8c3532; font-weight:700 }
+.article-content .facebook-link { display:inline-flex; align-items:center; gap:9px; padding:10px 16px; color:#215592; background:#edf4fc; border-radius:9px; font-size:.9em; text-decoration:none }
+.facebook-link .icon { width:18px; height:18px; flex:none }
+.article-content .facebook-link:hover { background:#deebfc }
+.article-content hr { border:0; border-top:1px solid var(--line); margin:1.8em auto }
+.article-content strong,.article-content b { font-weight:800 }
+.article-content figure { margin:1.3em 0 }
+.article-content figcaption { font-size:.88em; color:var(--soft); text-align:center; margin-top:.6em }
+.article-content figure .photo { margin:0 auto }
+.article-content blockquote { margin:1.5em 0; border-left:4px solid #c29352; padding:1em 1.35em; background:#fcf5e9; color:var(--deep); font:500 1.1em/1.72 var(--serif); border-radius:0 13px 13px 0 }
+.article-content blockquote>*:last-child { margin-bottom:0 }
+.article-content pre { white-space:pre-wrap; margin:1em 0 }
+.article-content .table-wrap { max-width:100%; overflow:auto; margin:1.4em 0; border:1px solid var(--line); border-radius:10px }
+.article-content table { border-collapse:collapse; width:100%; font-size:.93em }
+.article-content table td,.article-content table th { padding:.5em .85em; border:1px solid var(--line); min-width:110px; vertical-align:top }
+.article-content table th { background:var(--cream); color:var(--deep) }
+.article-embed { width:100%; max-width:100%; margin:1.4em auto; border:0; border-radius:12px; background:var(--cream) }
+.embed-youtube,.embed-facebook-video { aspect-ratio:16/9; height:auto }
+.embed-facebook { max-width:min(100%,500px) }
+.article-content :is(h2,h3){text-wrap:pretty;line-height:1.4;letter-spacing:-.025em;color:#5c2027}
+.article-content h2{font-size:1.42em;border-top:1px solid #ecdfcf;padding-top:.85em;margin:1.3em 0 .54em}
+.article-content h3{font-size:1.2em;color:#773b31}
+.article-content h2:first-child{border:0;margin-top:.4em;padding:0}
+.article-content ul{list-style:disc}
+.article-content ol{list-style:decimal}
+.article-content .zoom{position:relative;cursor:zoom-in;box-shadow:0 6px 22px #4320160e;max-width:100%;margin:1.3em auto}
+.article-content .zoom:hover{transform:none}
+.article-content .zoom:hover img{transform:none}
+.article-content .zoom:has(+.photo-caption){margin-bottom:8px}
+.article-content .photo-caption{display:block;text-align:center;font-size:.87em;font-style:italic;color:var(--soft);line-height:1.55;margin:8px auto 1.4em;max-width:94%}
+.article-content .embed-facebook{display:block;margin:1em auto;max-width:100%}
+.article-content .facebook-link{margin:6px auto}
+.article-content blockquote,.biography .profile .article-content blockquote{border-left:4px solid #bd8743;border-radius:0 15px 15px 0;padding:1em 1.3em;margin:1.35em auto;background:linear-gradient(100deg,#fcf2df,#fffbf3);color:#5d2b26;font:italic 500 1.08em/1.7 var(--serif)}
+.article-content blockquote blockquote{border:none;padding:0;margin:0;background:none;font:inherit}
+.qa-title,.answer,#questions,.qa{min-width:0;overflow-wrap:anywhere}
+.qa summary>.icon{flex:none}
+.qa[open] summary{background:#fdf8ef;border-radius:16px 16px 0 0}
+.qa[open] .answer{border:none;padding:18px 0}
+.answer .article-content{--base:18px;line-height:1.82;max-width:70ch;margin:1em 0}
+.answer .article-content .qa-plain{font:inherit;white-space:pre-line}
+.answer .article-content blockquote{font-size:1.06em;margin:1.1em 0}
+.answer .article-content strong{font:inherit;font-weight:800}
+.answer .article-content>:last-child{margin-bottom:0}
+.answer>.text-link{border-top:1px solid var(--line);width:100%;padding-top:14px;justify-content:flex-start}
+.answer .zoom{display:block;width:100%}
+.answer .picture img{height:auto;width:100%}
+@media(max-width:660px){
+ .answer .article-content{--base:17px;line-height:1.76}
+ .answer .article-content h2{font-size:1.32em}
+ .answer .article-content blockquote{padding:.8em .95em}
+ .answer .article-content [style*="text-align: justify"]{text-align:left!important}
+ .qa summary{gap:9px}
+}
+</style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="ic-lotus" viewBox="0 0 24 24"><path d="M12 17c-3.9-3.6-4-8.7 0-14 4 5.3 3.9 10.4 0 14Z"/><path d="M8.9 9.2Q6.6 7 3.4 6C3.2 13.4 6.7 17 12 18.3 17.3 17 20.8 13.4 20.6 6q-3.2 1-5.5 3.2"/><path d="M4 12Q2.4 11.6.9 12C2.2 18 7.3 20.7 12 19.5 16.7 20.7 21.8 18 23.1 12q-1.5-.4-3.1 0M5 21q2.5.8 4 .2M19 21q-2.5.8-4 .2"/></symbol>
@@ -1398,6 +1459,221 @@ form p{margin:12px 0;font-size:15px}
         return list.slice((page-1)*size,page*size);
     }
     function match(value){return fold(id('find').value).split(' ').every(term=>fold(value).includes(term))}
+    function renderBody(host, html) {
+        // Phân tích nội dung trong template bất hoạt. Chỉ dựng lại các thẻ và thuộc tính được phép.
+        const tpl = document.createElement('template');
+        tpl.innerHTML = typeof html === 'string' ? html : '';
+        const out = document.createDocumentFragment();
+        const allowed = new Set(('p div br hr h2 h3 blockquote b strong i em u s del ins mark small sup sub ' +
+            'span a abbr cite q code pre kbd ol ul li dl dt dd figure figcaption table caption thead tbody tfoot tr td th').split(' '));
+        const omit = new Set(('script style title link meta base template noscript object embed applet form input select textarea ' +
+            'button audio video source track canvas frame frameset xmp plaintext').split(' '));
+        const aliases = new Map([
+            ['h1','h2'], ['h4','h3'], ['h5','h3'], ['h6','h3'], ['strike','s'], ['font','span'],
+            ['center','div'], ['section','div'], ['article','div'], ['address','div']
+        ]);
+
+        function photo(src, alt) {
+            const url = cleanUrl(src || '', true);
+            return url ? inlinePhoto(url, (alt || '').trim()) : null;
+        }
+        function setLink(a, raw, blank) {
+            const url = cleanUrl(raw || '');
+            if (!url) return false;
+            a.href = url;
+            if (blank || (/^https?:$/.test(a.protocol) && a.origin !== location.origin)) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+            }
+            return true;
+        }
+        function secureURL(raw) {
+            try {
+                const url = new URL(raw.startsWith('//') ? 'https:' + raw : raw);
+                if (url.protocol === 'https:' && !url.username && !url.password && !url.port) return url;
+            } catch {}
+            return null;
+        }
+        // Chỉ giữ ID video/địa chỉ bài viết. Không sao chép mã nhúng hay srcdoc từ trình soạn thảo.
+        function embed(raw) {
+            const url = secureURL((raw || '').trim());
+            if (!url) return null;
+            const { hostname, pathname, searchParams } = url;
+            const facebook = /^(?:(?:www|m|web)\.)?facebook\.com$/;
+            let src, title, cls, height = 0;
+            if (/^(?:(?:www|m|music)\.)?youtube(?:-nocookie)?\.com$/.test(hostname) || hostname === 'youtu.be') {
+                const id = hostname === 'youtu.be' ? pathname.split('/')[1]
+                    : /^\/watch\/?$/.test(pathname) ? searchParams.get('v')
+                    : pathname.match(/^\/(?:embed|shorts|live|v)\/([^/]+)/)?.[1];
+                if (!/^[\w-]{11}$/.test(id || '')) return null;
+                src = new URL('https://www.youtube-nocookie.com/embed/' + id);
+                const start = searchParams.get('start') || searchParams.get('t') || '';
+                if (/^\d{1,6}s?$/.test(start)) src.searchParams.set('start', String(parseInt(start,10)));
+                title = 'Video YouTube trong bài viết';
+                cls = 'embed-youtube';
+            } else if (facebook.test(hostname)) {
+                const plugin = pathname.match(/^\/plugins\/(post|video)\.php$/);
+                const target = plugin ? secureURL(searchParams.get('href')) : url;
+                if (!target || !facebook.test(target.hostname) || target.pathname === '/' ||
+                    /^\/(?:plugins|dialog|login|l\.php|sharer|sharer\.php)(?:\/|$)/i.test(target.pathname)) return null;
+                const video = plugin ? plugin[1] === 'video' : /\/(?:videos?|reel|watch)(?:\/|$)/i.test(target.pathname);
+                src = new URL('https://www.facebook.com/plugins/' + (video ? 'video' : 'post') + '.php');
+                src.searchParams.set('href', target.href);
+                src.searchParams.set('width', '500');
+                src.searchParams.set('show_text', video ? 'false' : 'true');
+                title = video ? 'Video Facebook trong bài viết' : 'Bài viết Facebook';
+                cls = 'embed-facebook' + (video ? ' embed-facebook-video' : '');
+                if (!video) height = 540;
+            } else return null;
+            const frame = make('iframe', 'article-embed ' + cls);
+            frame.title = title;
+            frame.loading = 'lazy';
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+            frame.allowFullscreen = true;
+            frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups');
+            if (height) frame.height = String(height);
+            frame.src = src.href;
+            return frame;
+        }
+
+        function format(source, el) {
+            const st = source.style;
+            const alignment = source.localName === 'center' ? 'center' :
+                (st.textAlign || source.getAttribute('align') || '').toLowerCase();
+            if (/^(left|center|right|justify|start|end)$/.test(alignment)) el.style.textAlign = alignment;
+            if (/^(bold|bolder|[6-9]00)$/.test(st.fontWeight)) el.style.fontWeight = 'bold';
+            if (st.fontStyle === 'italic') el.style.fontStyle = 'italic';
+            if (/^(?:underline|line-through)(?: (?:underline|line-through))?$/.test(st.textDecorationLine)) {
+                el.style.textDecorationLine = st.textDecorationLine;
+            }
+            // Giữ màu chữ đủ đậm trên nền sáng. Bỏ màu nền, kiểu định vị và kích thước cố định.
+            const color = st.color || (source.localName === 'font' ? source.getAttribute('color') : '');
+            if (color) {
+                const probe = document.createElement('span');
+                probe.style.color = color;
+                const rgb = probe.style.color.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+                if (rgb) {
+                    const [r,g,b] = rgb.slice(1).map(channel => {
+                        const s = Number(channel)/255;
+                        return s <= .04045 ? s/12.92 : ((s+.055)/1.055)**2.4;
+                    });
+                    if (r*.2126 + g*.7152 + b*.0722 < .17) el.style.color = rgb[0];
+                }
+            }
+        }
+
+        function children(source, parent) {
+            for (const node of source.childNodes) {
+                if (node.nodeType === 3) { parent.append(document.createTextNode(node.data)); continue; }
+                if (node.nodeType !== 1 || node.namespaceURI !== 'http://www.w3.org/1999/xhtml') continue;
+                const raw = node.localName;
+                if (omit.has(raw)) continue;
+                const attr = name => node.getAttribute(name) || '';
+                if (raw === 'img') {
+                    const img = photo(attr('src') || attr('data-src') || attr('data-original'), attr('alt'));
+                    if (img) parent.append(img);
+                    continue;
+                }
+                if (raw === 'iframe' || (attr('data-href') && /\bfb-(post|video)\b/.test(attr('class')))) {
+                    const frame = embed(raw === 'iframe' ? attr('src') : attr('data-href'));
+                    if (frame) {
+                        if (frame.height && /^\d{3,4}$/.test(attr('height'))) {
+                            frame.height = String(Math.max(220,Math.min(980, Number(attr('height')))));
+                        }
+                        parent.append(frame);
+                    } else if (raw !== 'iframe') children(node, parent);
+                    continue;
+                }
+                if (raw === 'a' && node.hasAttribute('data-img-preview')) {
+                    const img = photo(attr('data-img-preview') || attr('href'), node.querySelector('img')?.alt || attr('data-caption') || attr('title'));
+                    if (img) {
+                        parent.append(img);
+                        if(attr('data-caption'))parent.append(make('span','photo-caption',attr('data-caption')));
+                        continue;
+                    }
+                }
+                const tag = aliases.get(raw) || raw;
+                if (!allowed.has(tag)) { children(node, parent); continue; }
+                const el = make(tag);
+                if (tag === 'a') {
+                    // Ảnh phóng to có phím điều khiển riêng nên cần đặt ngoài liên kết.
+                    if (node.querySelector('img,iframe') || !setLink(el, attr('href'), attr('target') === '_blank')) {
+                        children(node, parent);
+                        continue;
+                    }
+                }
+                if ((tag === 'a' || tag === 'abbr') && attr('title')) el.title = attr('title');
+                if (tag === 'ol' && /^-?\d{1,6}$/.test(attr('start'))) el.start = Number(attr('start'));
+                if (tag === 'th' || tag === 'td') {
+                    for (const name of ['rowspan','colspan']) {
+                        if (/^[1-9]\d?$/.test(attr(name))) el.setAttribute(name,attr(name));
+                    }
+                    if (tag === 'th' && /^(?:row|col|rowgroup|colgroup)$/.test(attr('scope'))) el.scope = attr('scope');
+                }
+                format(node,el);
+                children(node,el);
+                if (tag === 'a' && /^https?:$/.test(el.protocol) &&
+                    /^(?:[a-z0-9-]+\.)?facebook\.com$/.test(el.hostname) &&
+                    node.textContent.trim() === attr('href').trim()) {
+                    el.replaceChildren(icon('fb'), 'Xem trên Facebook', icon('arrow'));
+                    el.className = 'facebook-link';const frame=embed(el.href);if(frame)parent.append(frame);
+                }
+                if (tag === 'table') {
+                    const wrap = make('div','table-wrap');
+                    wrap.tabIndex = 0;
+                    wrap.setAttribute('role','region');
+                    wrap.setAttribute('aria-label',el.caption?.textContent.trim() || 'Bảng thông tin');
+                    wrap.append(el);
+                    parent.append(wrap);
+                } else parent.append(el);
+            }
+        }
+
+        if (tpl.content.childElementCount) children(tpl.content, out);
+        else {
+            // Một số bài cũ chỉ chứa văn bản, không có các thẻ định dạng của trình soạn thảo.
+            for (const line of tpl.content.textContent.trim().split(/\r?\n/)) {
+                const text = line.trim();
+                if (!text) continue;
+                const marker = text.match(/^(#{1,3}|>)\s+/);
+                const tag = !marker ? 'p' : marker[1] === '>' ? 'blockquote' : marker[1] === '###' ? 'h3' : 'h2';
+                out.append(make(tag,'',marker ? text.slice(marker[0].length) : text));
+            }
+        }
+        if (!out.textContent.trim() && !out.querySelector('img, .photo, iframe, table')) {
+            out.replaceChildren(make('p','','Đang cập nhật nội dung…'));
+        }
+        host.replaceChildren(out);
+    }
+    const picBox=modal('Ảnh phóng to'),large=make('img'),caption=make('p');
+    picBox.classList.add('theater');picBox.append(large,caption);
+    function inlinePhoto(url,alt){
+        const btn=make('button','zoom');
+        btn.setAttribute('aria-label','Xem ảnh '+(alt||'phóng to'));
+        btn.append(photo(url,alt||''),icon('zoom'));
+        btn.onclick=()=>{large.src=url;large.alt=alt||'';caption.textContent=alt||'';picBox.showModal()};
+        return btn;
+    }
+    function answerView(raw){
+        const body=make('div','article-content');
+        const html=String(raw).match(/^<div data-vh-answer="1">([\s\S]*)<\/div>$/);
+        if(html){
+            renderBody(body,html[1]);
+            for(const image of body.querySelectorAll('.photo-caption,.zoom')){
+                const space=image.nextSibling;
+                if(space?.nodeType===3 && !space.data.trim() &&
+                    (!image.nextElementSibling || image.nextElementSibling.matches('p,div,h2,h3,blockquote,ul,ol,.zoom')))space.remove();
+            }
+        }
+        else body.append(make('p','qa-plain',raw));
+        return body;
+    }
+    function searchable(raw){
+        if(!String(raw).startsWith('<div data-vh-answer="1">'))return raw;
+        const t=document.createElement('template');t.innerHTML=raw;
+        return t.content.textContent;
+    }
     const dailyQuotes = [
         { quote: "Tâm bình thế giới bình. Khi buông bỏ được phiền não, an lạc tự khắc hiện tiền.", author: "Lời Phật Dạy" },
         { quote: "Quá khứ không còn, tương lai chưa tới, hiện tại là khoảnh khắc duy nhất để chúng ta sống tỉnh thức.", author: "Kinh Trung Bộ" },
@@ -1443,7 +1719,7 @@ form p{margin:12px 0;font-size:15px}
         finally{waiting.delete(q.key);draw()}
     }
     function draw(){
-        const list=questions.filter(q=>(!id('category').value||id('category').value===q.category)&&match([q.name,q.question,q.answer].join(' ')));
+        const list=questions.filter(q=>(!id('category').value||id('category').value===q.category)&&match([q.name,q.question,q.searchText].join(' ')));
         const root=id('questions');root.replaceChildren();
         const slice=paginate(list,+id('size').value,draw,'tools');
         if(!list.length)root.append(make('p','empty',questions.length?'Không tìm thấy câu phù hợp. Hãy đổi từ khóa hoặc chủ đề.':'Chưa có câu hỏi được giải đáp.'));
@@ -1453,7 +1729,7 @@ form p{margin:12px 0;font-size:15px}
             heading.append(label,icon('plus'));
             const b=make('button','text-link',(liked.has(q.key)?'Đã đánh giá':'Hữu ích')+' · '+(Number(q.likes)||0));
             b.prepend(icon('lotus'));b.disabled=waiting.has(q.key)||liked.has(q.key);b.onclick=()=>like(q,b);
-            content.append(make('span','muted','Người hỏi · '+(q.name||'Ẩn danh')),make('p','',q.answer),b);
+            content.append(make('span','muted','Người hỏi · '+(q.name||'Ẩn danh')),answerView(q.answer),b);
             row.append(heading,content);row.open=expanded.has(q.key);
             row.ontoggle=()=>{if(row.isConnected)row.open?expanded.add(q.key):expanded.delete(q.key)};
             root.append(row);if(!row.open&&!id('find').value)reveal(row);
@@ -1462,7 +1738,7 @@ form p{margin:12px 0;font-size:15px}
     id('find').oninput=id('category').onchange=id('size').onchange=()=>{page=1;draw()};
     watch('questions',data=>{
         questions=Object.entries(data).filter(([,q])=>q&&!hidden(q)&&(q.approved===true||q.approved==='true')&&text(q.question)&&text(q.answer))
-            .map(([key,q])=>({...q,key})).sort((a,b)=>stamp(b.created_at)-stamp(a.created_at));
+            .map(([key,q])=>({...q,key,searchText:searchable(q.answer)})).sort((a,b)=>stamp(b.created_at)-stamp(a.created_at));
         const counts=new Map();
         for(const q of questions)if(q.category)counts.set(q.category,(counts.get(q.category)||0)+1);
         const stats=id('stats');stats.replaceChildren();
