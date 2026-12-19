@@ -36,75 +36,97 @@ function populateTagSelects() {
             }
         }
 
-function openTagManagerModal() {
-            renderTagManagerList();
-            document.getElementById('modal-tag-manager').classList.remove('hidden');
-        }
+// V32 • Dùng dialog để giữ tiêu điểm trong hộp, nhấn Esc để trở về.
+const ttId=id=>document.getElementById(id);
+function ttNote(text,error=false){
+  const note=ttId('tt-note');
+  note.textContent=text;
+  note.classList.toggle('tt-error',error);
+}
+function openTagManagerModal(){
+  if (!editable('news')) return;
+  ttId('tt-filter').value='';
+  ttNote('Hệ thống tự chọn màu cho thẻ mới.');
+  renderTagManagerList();
+  ttId('modal-tag-manager').showModal();
+}
+function closeTagManagerModal(){ttId('modal-tag-manager').close()}
 
-function closeTagManagerModal() {
-            document.getElementById('modal-tag-manager').classList.add('hidden');
-        }
+async function handleAddNewTag(e){
+  e.preventDefault();
+  const input=ttId('new-tag-name'), name=input.value.trim(), slug=generateSlug(name);
+  const submit=ttId('add-tag-form').querySelector('button');
+  if(submit.disabled || !editable('news'))return;
+  if(!slug||['tin-tuc','thong-bao','constructor','prototype','__proto__'].includes(slug))
+    return ttNote('Vui lòng chọn tên thẻ khác.',true);
+  if(Object.entries(tagsData).some(([id,t])=>id===slug||t.slug===slug||dsText(t.name)===dsText(name)))
+    return ttNote('Tên hoặc mã thẻ này đã tồn tại.',true);
+  submit.disabled=true;
+  try{
+    await database.ref('tags/'+slug).set({name,slug,hue:nextTagHue()});
+    input.value='';
+    ttId('tt-filter').value='';
+    await loadTags();
+    ttNote('Đã thêm thẻ “'+name+'”.');
+    ttId('tag-list-container').scrollTop=0;
+  }catch(err){ttNote('Không thêm được thẻ. Vui lòng thử lại.',true)}
+  finally{submit.disabled=false}
+}
 
-async function handleAddNewTag(e) {
-            e.preventDefault();
-            const nameInput = document.getElementById('new-tag-name');
-            const name = nameInput.value.trim();
-            if (!name) return;
-            const slug = generateSlug(name);
-            for (const k in tagsData) {
-                if (tagsData[k].slug === slug || tagsData[k].name.toLowerCase() === name.toLowerCase()) {
-                    showToast("Thẻ tag này đã tồn tại trong hệ thống!", true);
-                    return;
-                }
-            }
-            try {
-                if(!slug||['tin-tuc','thong-bao','constructor','prototype','__proto__'].includes(slug))return showToast('Tên thẻ không hợp lệ hoặc đã được dành riêng.',true);
-                await database.ref(`tags/${slug}`).set({ name, slug, hue:nextTagHue() });
-                nameInput.value = '';
-                showToast("Đã thêm thẻ và gán màu mới.");
-                await loadTags(); renderTagStatistics();renderNewsTable();renderOverviewRecentNews();
-            } catch (err) {
-                showToast("Lỗi khi thêm tag: " + err.message, true);
-            }
-        }
+// Đếm cả bài đang ẩn để người quản trị cân nhắc trước khi xóa.
+function renderTagManagerList(){
+  const list=ttId('tag-list-container'), query=dsText(ttId('tt-filter').value);
+  const counts=new Map();
+  for(const article of Object.values(newsData))
+    if(article.tag) counts.set(article.tag,(counts.get(article.tag)||0)+1);
+  list.replaceChildren();
+  const all=Object.entries(tagsData);
+  const found=all.filter(([id,t])=>dsText([t.name,t.slug||id].join(' ')).includes(query));
+  ttId('tt-count').textContent=(query?found.length+' / ':'')+all.length+' thẻ';
+  if(!found.length)list.textContent=query?'Không tìm thấy thẻ phù hợp.':'Chưa có thẻ nào.';
+  for(const [id,t] of found){
+    const row=document.createElement('li'), slug=t.slug||id, name=t.name||slug;
+    const count=(counts.get(slug)||0)+(slug===id?0:counts.get(id)||0);
+    const color=getTagStyleObject(name);
+    row.innerHTML='<div><strong></strong><small></small></div><span></span><button type="button" class="tt-delete">Xóa</button>';
+    const pill=row.querySelector('strong');
+    pill.textContent=name;
+    Object.assign(pill.style,{backgroundColor:color.bg,color:color.text,borderColor:color.border});
+    row.querySelector('small').textContent=slug;
+    row.querySelector('span').textContent=count+' bài';
+    const del=row.querySelector('button');
+    del.setAttribute('aria-label','Xóa thẻ '+name);
+    del.onclick=()=>{
+      const box=document.createElement('div');
+      box.className='tt-confirm';
+      box.innerHTML='<p></p><button type="button">Hủy</button><button type="button" class="tt-delete">Xác nhận xóa</button>';
+      box.firstChild.textContent='Xóa thẻ “'+name+'”? '+(count?'Có '+count+' bài dùng thẻ này. Bài viết vẫn được giữ lại.':'');
+      const [cancel,yes]=box.querySelectorAll('button');
+      cancel.onclick=()=>{box.remove();del.hidden=false;del.focus()};
+      yes.onclick=async()=>{
+        if(!editable('news'))return;
+        yes.disabled=cancel.disabled=true;
+        try{
+          await database.ref('tags/'+id).remove();
+          await loadTags();
+          ttNote('Đã xóa thẻ “'+name+'”.');
+          ttId('tt-filter').focus();
+        }catch(err){ttNote('Không thể xóa thẻ. Vui lòng thử lại.',true);yes.disabled=cancel.disabled=false}
+      };
+      del.hidden=true;
+      row.append(box);
+      cancel.focus();
+    };
+    list.append(row);
+  }
+}
 
-function renderTagManagerList() {
-            const container = document.getElementById('tag-list-container');
-            if (!container) return;
-            container.innerHTML = '';
-            const keys = Object.keys(tagsData);
-            if (keys.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Chưa có thẻ tag nào.</p>`;
-                return;
-            }
-            let html = '';
-            keys.forEach(key => {
-                const tag = tagsData[key];
-                const styleObj = getTagStyleObject(tag.name);
-                html += `
-                    <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-white rounded-xl border border-slate-200 shadow-xs">
-                        <div class="flex flex-wrap items-center gap-2 sm:space-x-3">
-                            <span class="px-3 py-1 rounded-lg text-xs font-bold border" style="background-color: ${styleObj.bg}; color: ${styleObj.text}; border-color: ${styleObj.border}">
-                                ${regEsc(tag.name)}
-                            </span>
-                            <span class="text-[11px] text-slate-400 font-mono">slug: ${regEsc(tag.slug || key)}</span>
-                        </div>
-                        <button onclick="deleteTag('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition shadow-xs"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
-        }
-
-async function deleteTag(key) {
-            const confirmDel = await promptConfirm("Bạn có chắc chắn muốn xóa thẻ tag này?");
-            if (confirmDel) {
-                try {
-                    await database.ref(`tags/${key}`).remove();
-                    showToast("Đã xóa thẻ tag!");
-                    await loadTags();
-                } catch (err) {
-                    showToast("Lỗi khi xóa thẻ tag: " + err.message, true);
-                }
-            }
-        }
+// Khi ô tìm kiếm đang có chữ, trình duyệt có thể chỉ xóa chữ khi nhấn Esc.
+// Xử lý tại hộp để một lần nhấn luôn đóng và trả tiêu điểm về nút mở.
+ttId('modal-tag-manager').addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    event.preventDefault();
+    event.stopPropagation();
+    closeTagManagerModal();
+  }
+});

@@ -12,10 +12,21 @@
   <script defer src="/js/maintenance-config.js?v=6"></script>
 </head>
 <body>
+  <!-- Phong cảnh vẽ bằng SVG, không tải tệp hình. -->
+  <svg class="nui" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="suong" x2="0" y2="1">
+        <stop stop-color="#d4a361" stop-opacity=".42"/><stop offset="1" stop-color="#ebcf9f" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#suong)" d="M0 62Q60 102 99 91T222 53Q240 52 285 83T410 124Q504 127 588 198T850 235Q1002 207 1074 138T1190 104Q1220 120 1296 59T1440 15V320H0Z"/>
+    <path fill="url(#suong)" d="M0 5C95 22 145 114 245 121S398 194 480 182S637 255 775 258S969 194 1082 187S1307 79 1440 105V320H0Z"/>
+    <path fill="#c89456" opacity=".2" d="M0 132C78 148 120 215 251 205S511 296 719 294S996 247 1145 231S1365 131 1440 113V320H0Z"/>
+    <path fill="#a86238" opacity=".17" d="M0 177Q77 193 119 229T301 270T546 320H0ZM1440 189Q1292 259 1186 262T892 320H1440Z"/>
+  </svg>
   <main>
-    <!-- Ảnh hoa đăng và logo có sẵn trong thư mục images của website. -->
-    <div class="hoa-dang"></div>
-    <img src="images/logo.png" width="78" height="78" alt="">
+    <!-- Dấu chùa màu đồng, nền trong suốt -->
+    <img class="dau-chua" src="images/logo-dong.png" width="144" height="144" alt="Chùa Vĩnh Hưng, phường Tân Triều, TP. Đồng Nai">
     <p class="ten-chua">Chùa Vĩnh Hưng</p>
     <div class="noi-dung">
       <h1>Trang web đang bảo trì</h1>
