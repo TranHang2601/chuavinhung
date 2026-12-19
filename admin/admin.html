@@ -16,7 +16,9 @@
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
 
     <script src="../js/maintenance-config.js"></script>
@@ -551,7 +553,14 @@ body :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select
 body :is(input,select,textarea,[contenteditable=true]):focus-visible{outline-color:#3871f0!important}
 body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-visible{outline-color:#3570e6}
 #admin-lock-screen{border:1px solid #dde7f6;box-shadow:0 16px 62px #254d8e18}
-#admin-pin-input{background:#f8fbff}
+#vh-login{display:grid;gap:12px;text-align:left;margin-top:20px}
+#vh-login input,#admin-acc-uid{width:100%;font-size:16px;border:1px solid #cfdaec;border-radius:12px;padding:12px 14px;background:#f8fbff;color:#142c48}
+#vh-login button{font-weight:750;padding:12px}
+#vh-login #reset-pass{background:none;color:#2458bf;font-size:14px;padding:4px}
+#login-msg{font-size:14px;color:#8c3827;text-align:center}
+#modal-admin-account>div{max-height:94dvh;overflow:auto}
+body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-sec-phattuc){display:none!important}
+#admin-lock-screen.hidden{display:none!important}
 .av-lock-art{background:var(--painting) right bottom/cover no-repeat,linear-gradient(110deg,#f6fbff,#e2f3ff)}
 #vh-page .av-metrics>div[role]>div:first-child i{color:white!important}
 #vh-page .av-panels>div>div:first-child h3 i,#vh-page .av-panels>div>div:first-child button{color:#235dda!important}
@@ -905,13 +914,15 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
 <div id="admin-lock-screen" class="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-12 custom-shadow border border-amber-200/80 text-center w-[calc(100%-2rem)] max-w-lg mx-auto space-y-6 my-8 sm:my-12">
     <div class="av-lock-art" aria-hidden="true"></div>
     <div><h2>Đăng nhập quản trị</h2>
-    <label for="admin-pin-input">Nhập mã PIN để tiếp tục</label></div>
-    <div class="space-y-4 pt-3 border-t border-slate-100">
-        <input type="password" id="admin-pin-input" placeholder="Mã PIN" maxlength="8" onkeypress="if(event.key === 'Enter') unlockAdmin()" class="w-full px-5 py-3.5 sm:py-4 text-center text-base tracking-widest font-bold border border-slate-300 rounded-2xl focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none bg-slate-50/50 shadow-inner">
-        <button onclick="unlockAdmin()" class="w-full py-3.5 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white font-bold rounded-2xl shadow-lg shadow-rose-600/25 transition text-sm uppercase tracking-wider">
-            Đăng nhập
-        </button>
-    </div>
+</div><form id="vh-login" onsubmit="unlockAdmin(event)">
+<label for="login-mail">Email quản trị</label>
+<input id="login-mail" type="email" placeholder="Nhập email" autocomplete="username" required>
+<label for="login-pass">Mật khẩu</label>
+<input id="login-pass" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+<p id="login-msg" role="status" aria-live="polite"></p>
+<button id="login-submit" type="submit" disabled>Đăng nhập</button>
+<button id="reset-pass" type="button" onclick="resetVHPassword()">Quên mật khẩu?</button>
+</form>
 </div>
 
 <!-- Layout chính chuẩn Dashboard: Sidebar dính sát cạnh trái (full height dưới header), nội dung chính bên phải -->
@@ -1077,7 +1088,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 </div>
             <div class="av-panels">
                     <!-- THỐNG KÊ DANH SÁCH PHẬT TỬ ĐĂNG KÝ (BIỂU ĐỒ TRÒN + BẢNG THỐNG KÊ) -->
-                    <div class="bg-white p-5 sm:p-7 rounded-3xl custom-shadow border border-slate-200/80 flex flex-col justify-between space-y-5">
+                    <div id="v19-stats" class="bg-white p-5 sm:p-7 rounded-3xl custom-shadow border border-slate-200/80 flex flex-col justify-between space-y-5">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3 gap-2">
                             <h3 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center">
                                 <i class="fa-solid fa-chart-pie mr-2 text-rose-600"></i> Đăng ký Phật sự
@@ -1631,7 +1642,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                                     <tr class="bg-rose-50/70 text-rose-800 text-xs uppercase font-bold border-b border-rose-100">
                                         <th class="py-3.5 px-4">Tên Tài Khoản</th>
                                         <th class="py-3.5 px-4">Vai Trò</th>
-                                        <th class="py-3.5 px-4">Mã PIN Đăng Nhập</th>
+                                        <th class="py-3.5 px-4">UID Firebase</th>
                                         <th class="py-3.5 px-4 text-center">Thao Tác</th>
                                     </tr>
                                 </thead>
@@ -2043,7 +2054,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
 <div id="modal-admin-account" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-8 lg:p-10 shadow-2xl border border-slate-200 space-y-5 sm:space-y-6 max-h-[92vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3.5 sm:pb-4 border-b border-slate-100 gap-2">
-            <h3 class="text-base sm:text-xl font-bold font-serif text-slate-900 uppercase">Thêm Tài Khoản Quản Trị Mới</h3>
+<h3 class="text-lg font-bold">Phân quyền quản trị</h3>
             <button onclick="closeAddAdminModal()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-600 flex items-center justify-center transition flex-shrink-0"><i class="fa-solid fa-xmark text-lg"></i></button>
         </div>
         <form id="admin-account-form" onsubmit="saveAdminAccount(event)" class="space-y-4 sm:space-y-5 text-xs sm:text-sm">
@@ -2060,12 +2071,14 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
                 </select>
             </div>
             <div>
-                <label class="block font-bold text-slate-700 uppercase mb-2">Mã PIN Đăng Nhập (4-8 ký tự) <span class="text-rose-600">*</span></label>
-                <input type="text" id="admin-acc-pin" required placeholder="Ví dụ: 9999" maxlength="8" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-sm sm:text-base font-bold tracking-widest outline-none bg-slate-50 font-mono shadow-inner">
+<label for="admin-acc-uid" class="block font-bold mb-2">UID từ Firebase Authentication → Users</label>
+<input id="admin-acc-uid" required placeholder="Dán UID đã đối chiếu với email">
+<p class="mt-2">Tạo tài khoản email trong Firebase trước khi cấp quyền. Super Admin luôn có quyền đối với phiếu.</p>
+<label class="flex items-center gap-2 mt-4"><input id="allow-records" type="checkbox"> Cho phép xem và xuất phiếu đăng ký. Biên tập viên có thể xóa phiếu.</label>
             </div>
 <div class="vh-save-row">
                 <button type="button" onclick="closeAddAdminModal()" class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-2xl font-bold uppercase text-xs">Hủy</button>
-                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Cấp Tài Khoản</button>
+                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Lưu phân quyền</button>
             </div>
         </form>
     </div>
@@ -2110,7 +2123,8 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
 <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 space-y-2 pointer-events-none flex flex-col items-end"></div>
 
     <script>
-        const firebaseConfig = {
+const firebaseConfig = {
+ apiKey:window.VH_WEB_KEY||'DAN_API_KEY_WEB_VAO_DAY',projectId:'chuavinhhung-web',authDomain:'chuavinhhung-web.firebaseapp.com',
             databaseURL: "https://chuavinhhung-web-default-rtdb.asia-southeast1.firebasedatabase.app"
         };
 
@@ -2128,7 +2142,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
         let tagsData = {};
         let adminAccountsData = {};
         let confirmResolver = null;
-        let currentAdminRole = 'super';
+let currentAdminRole='';
         let insertMedia = null;
         let activeTooltip = null;
         let overviewPieChartInstance = null;
@@ -2236,6 +2250,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
 
         // --- CẬP NHẬT THỐNG KÊ VÀ BIỂU ĐỒ TRÒN PHẬT TỬ Ở TỔNG QUAN ---
         async function updateOverviewPhatTuStats() {
+ if(!canRecords)return;
             try {
                 const [cauSieuList, cauAnList, quyYList] = await Promise.all([
                     fetchRegistrationRecords('causieu'),
@@ -2370,21 +2385,93 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
             });
         }
 
-        // Cùng một luồng hiển thị cho lần nhập PIN và khi khôi phục phiên.
+const v19id=id=>document.getElementById(id);
+let profileRef=null,account=null,leaving=false,authReady=false,canRecords=false;
+const authMsg=m=>v19id('login-msg').textContent=m;
+function authProblem(err){
+ const errors={'auth/invalid-api-key':'Kiểm tra Web API Key trong admin/firebase-config.js.',
+ 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':'Web API Key chưa đúng.',
+ 'auth/network-request-failed':'Chưa kết nối được Firebase, hãy kiểm tra mạng.',
+ 'auth/operation-not-allowed':'Bật Email/Password trong Firebase Authentication.',
+ 'auth/too-many-requests':'Quá nhiều yêu cầu. Vui lòng thử lại sau.'};
+ authMsg(errors[err?.code]||'Không đăng nhập được. Kiểm tra email, mật khẩu và cấu hình Firebase.');
+}
+async function beginAuth(){
+ for(const key of ['vinhhung_admin_logged','vinhhung_admin_role','vinhhung_admin_name','vh_live_id'])sessionStorage.removeItem(key);
+ if(!window.VH_WEB_KEY||window.VH_WEB_KEY.startsWith('DAN_'))return authMsg('Chưa cài Web API Key. Xem hướng dẫn V19.');
+ try{
+   const auth=firebase.auth();auth.languageCode='vi';
+   await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+   authReady=true;
+   auth.onAuthStateChanged(user=>{
+     if(leaving)return;
+     if(!user){
+        if(account){logoutAdmin();return}
+        v19id('login-submit').disabled=false;
+        return;
+     }
+     v19id('login-submit').disabled=true;
+     authMsg('Đang kiểm tra quyền quản trị…');
+     profileRef=database.ref('vh19_staff/'+user.uid);
+     profileRef.on('value',snap=>{
+        if(leaving||auth.currentUser?.uid!==user.uid)return;
+        const a=snap.val();
+        if(!a||!['super','editor','viewer'].includes(a.role)||typeof a.name!=='string'){
+           return denyAccess('Tài khoản chưa được cấp quyền. Liên hệ quản trị viên để kiểm tra UID.');
+        }
+        if(account){
+           if(account.role!==a.role||account.records!==a.records||account.name!==a.name)location.reload();
+           return;
+        }
+        account={...a,uid:user.uid};canRecords=a.role==='super'||a.records===true;
+        document.body.classList.toggle('no-records',!canRecords);
+        v19id('login-pass').value='';
+        authMsg('');
+        showAdminWorkspace(a.role);
+     },()=>denyAccess('Không đọc được quyền. Hãy kiểm tra Rules và UID trong vh19_staff.'));
+   },authProblem);
+ }catch(err){authProblem(err)}
+}
+async function denyAccess(message){
+ if(account)return logoutAdmin();
+ profileRef?.off();profileRef=null;clearImageKitSession();
+ authMsg(message);await firebase.auth().signOut();v19id('login-submit').disabled=false;
+}
+async function unlockAdmin(e){
+ e.preventDefault();if(!authReady)return;
+ v19id('login-submit').disabled=true;authMsg('Đang đăng nhập…');
+ try{
+  clearImageKitSession();
+  await firebase.auth().signInWithEmailAndPassword(v19id('login-mail').value.trim(),v19id('login-pass').value);
+ }catch(err){authProblem(err);v19id('login-submit').disabled=false}
+}
+async function resetVHPassword(){
+ const mail=v19id('login-mail');if(!mail.reportValidity()||!authReady)return;
+ try{await firebase.auth().sendPasswordResetEmail(mail.value.trim())}
+ catch(e){if(e.code!=='auth/user-not-found')return authProblem(e)}
+ authMsg('Nếu email đã đăng ký, hãy kiểm tra hộp thư và thư rác để đặt lại mật khẩu.');
+}
+async function logoutAdmin(){
+ if(leaving)return;
+ leaving=true;profileRef?.off();liveAdmin.stop();clearImageKitSession();
+ document.body.style.visibility='hidden';
+ try{await firebase.auth().signOut()}finally{location.reload()}
+}
+
         const liveAdmin=(()=>{
  const box=document.getElementById('liveAdmin'),title=box.querySelector('strong'),list=box.querySelector('div');
  let current=null,active=false,connected=false,records=null,failed=false;
- const defaults={super:'Super Admin',editor:'Biên Tập Viên',viewer:'Theo Dõi'};
+
  function render(){
    if(!active||currentAdminRole!=='super')return;
    list.replaceChildren();
    title.textContent=failed?'Chưa đọc được trạng thái tài khoản':!connected?'Đang kết nối lại…':!records?'Đang đồng bộ…':'Đang online';
    if(!connected||!records||failed)return;
-   const users=new Set(Object.values(records).filter(k=>typeof k==='string'&&(/^(super|editor|viewer)$/.test(k)||/^u:[\w-]{1,100}$/.test(k))));
+const users=new Set(Object.keys(records).filter(uid=>adminAccountsData[uid]&&Object.values(records[uid]||{}).includes('u:'+uid)));
    title.textContent='Đang online · '+users.size+' tài khoản';
    for(const k of users){
       const pill=document.createElement('span');
-      pill.textContent=(defaults[k]||adminAccountsData?.[k.slice(2)]?.name||'Tài khoản khác')+(sessionStorage.getItem('vh_live_id')===k?' (Bạn)':'');
+pill.textContent=adminAccountsData[k].name+(account.uid===k?' (Bạn)':'');
       list.append(pill);
    }
  }
@@ -2395,20 +2482,15 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
     current=null;render();
     if(!connected||!active)return;
     try{
-       const entry=database.ref('admin_presence').push();
+const entry=database.ref('admin_presence/'+account.uid).push();
        current=entry;
        await entry.onDisconnect().remove();
-       if(current===entry&&active)await entry.set(sessionStorage.getItem('vh_live_id'));
+if(current===entry&&active)await entry.set('u:'+account.uid);
     }catch{error()}
  }
  function start(){
     if(active||!document.body.classList.contains('vh-signed-in'))return;
-    const name=sessionStorage.getItem('vinhhung_admin_name');
-    if(!sessionStorage.getItem('vh_live_id')){
-      const key=Object.keys(adminAccountsData||{}).find(k=>adminAccountsData[k].name===name&&adminAccountsData[k].role===currentAdminRole);
-      if(!key&&defaults[currentAdminRole]!==name)return;
-      sessionStorage.setItem('vh_live_id',key?'u:'+key:currentAdminRole);
-    }
+if(!account||firebase.auth().currentUser?.uid!==account.uid)return;
     active=true;failed=false;records=null;
     if(currentAdminRole==='super'){
       box.hidden=false;
@@ -2429,7 +2511,7 @@ body button:focus-visible,body a:focus-visible,.av-metrics [role=button]:focus-v
  return {start,stop,render};
 })();
 
-function showAdminWorkspace(role) {
+function showAdminWorkspace(role) {if(!account||account.role!==role)return;
             currentAdminRole = role;
             document.getElementById('admin-lock-screen').classList.add('hidden');
             document.getElementById('admin-content').classList.remove('hidden');
@@ -2437,23 +2519,16 @@ function showAdminWorkspace(role) {
             document.body.classList.add('vh-signed-in');
             applyRolePermissions();
             switchTab('overview');
-            loadAllData();if(sessionStorage.getItem('vh_live_id'))liveAdmin.start();
+loadAllData();liveAdmin.start();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             setupAdminNavigation();
-            const savedRole = sessionStorage.getItem('vinhhung_admin_role');
-            if (sessionStorage.getItem('vinhhung_admin_logged') === 'true' && savedRole) {
-                showAdminWorkspace(savedRole);
-            }
+beginAuth();
 
             document.getElementById('setting-imagekit-auth-url').value = getImageKitAuthUrl();
 
-            loadFooterConfigData();
-            loadAboutConfigData();
-            loadMaintenanceState();
-            loadRegistrationFormsState();
-            updateOverviewPhatTuStats();
+
 
             setupTopCVCropperEvents();
         });
@@ -2815,7 +2890,7 @@ function showAdminWorkspace(role) {
                         ],
                         architecture_items: []
                     };
-                    await database.ref('about_config').set(config);
+                    if(currentAdminRole!=='viewer')await database.ref('about_config').set(config);
                 }
 
                 document.getElementById('about-hero-title').value = config.hero_title || '';
@@ -2891,8 +2966,8 @@ function showAdminWorkspace(role) {
             });
 
             div.innerHTML = `
-                <input type="hidden" class="arch-item-url" value="${imgUrl}">
-                <img src="${imgUrl || 'https://placehold.co/150x150/f1f5f9/64748b?text=Image'}" alt="Thắng cảnh" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/150x150/f1f5f9/64748b?text=Image'">
+                <input type="hidden" class="arch-item-url" value="${regEsc(imgUrl)}">
+                <img src="${regEsc(imgUrl || 'https://placehold.co/150x150/f1f5f9/64748b?text=Image')}" alt="Thắng cảnh" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/150x150/f1f5f9/64748b?text=Image'">
                 <button type="button" onclick="this.closest('.arch-item-card').remove()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-[10px] shadow-md transition opacity-90 hover:opacity-100 z-10" title="Xóa ảnh"><i class="fa-solid fa-xmark"></i></button>
             `;
             container.appendChild(div);
@@ -2970,7 +3045,7 @@ function showAdminWorkspace(role) {
                 });
                 config.stages = stages;
 
-                await database.ref('about_config').set(config);
+                if(currentAdminRole!=='viewer')await database.ref('about_config').set(config);
                 showToast("Đã lưu danh sách các giai đoạn lịch sử thành công!");
             } catch (err) {
                 showToast("Lỗi khi lưu: " + err.message, true);
@@ -2995,7 +3070,7 @@ function showAdminWorkspace(role) {
                 });
                 config.architecture_items = archItems;
 
-                await database.ref('about_config').set(config);
+                if(currentAdminRole!=='viewer')await database.ref('about_config').set(config);
                 showToast("Đã lưu bộ sưu tập Kiến trúc & Không gian thành công!");
             } catch (err) {
                 showToast("Lỗi: " + err.message, true);
@@ -3006,7 +3081,7 @@ function showAdminWorkspace(role) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `px-4 py-3 rounded-2xl text-xs font-bold shadow-xl text-white flex items-center space-x-2.5 pointer-events-none transition max-w-full ${isError ? 'bg-rose-600' : 'bg-emerald-600'}`;
-            toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'} text-base flex-shrink-0"></i><span class="break-words">${msg}</span>`;
+            toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'} text-base flex-shrink-0"></i><span class="break-words">${regEsc(msg)}</span>`;
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3500);
         }
@@ -3024,8 +3099,8 @@ function showAdminWorkspace(role) {
                         <i class="fa-solid fa-circle-check"></i>
                     </div>
                     <div>
-                        <h4 class="text-lg sm:text-xl font-bold font-serif text-slate-900">${title}</h4>
-                        <p class="text-xs sm:text-sm text-slate-600 font-medium mt-2 leading-relaxed">${message}</p>
+                        <h4 class="text-lg sm:text-xl font-bold font-serif text-slate-900">${regEsc(title)}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium mt-2 leading-relaxed">${regEsc(message)}</p>
                     </div>
                     <div class="pt-2">
                         <button type="button" onclick="document.getElementById('center-alert-modal').remove()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-2xl shadow-md shadow-emerald-600/20 transition uppercase tracking-wider cursor-pointer">
@@ -3047,7 +3122,7 @@ function showAdminWorkspace(role) {
                         'tuoi-tre': { name: 'Khóa tu Tuổi trẻ', slug: 'tuoi-tre' },
                         'quy-y': { name: 'Quy y Tam Bảo', slug: 'quy-y' },
                     };
-                    await database.ref('tags').set(defaultTags);
+                    if(currentAdminRole!=='viewer')await database.ref('tags').set(defaultTags);
                     tagsData = defaultTags;
                 }
                 populateTagSelects();
@@ -3123,7 +3198,7 @@ function showAdminWorkspace(role) {
                             </span>
                             <span class="text-[11px] text-slate-400 font-mono">slug: ${regEsc(tag.slug || key)}</span>
                         </div>
-                        <button onclick="deleteTag('${key}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition shadow-xs"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
+                        <button onclick="deleteTag('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition shadow-xs"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
                     </div>
                 `;
             });
@@ -3158,7 +3233,7 @@ function showAdminWorkspace(role) {
                         facebook: "https://www.facebook.com/chuavinhhungTT?locale=vi_VN",
                         map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.305608677682!2d105.8601!3d20.9801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDU4JzQ4LjQiTiAxMDXCsDUxJzM2LjQiEw!5e0!3m2!1svi!2svn!4v1620000000000!5m2!1svi!2svn"
                     };
-                    await database.ref('footer_config').set(config);
+                    if(currentAdminRole==='super')await database.ref('footer_config').set(config);
                 }
                 document.getElementById('footer-address').value = config.address || '';
                 document.getElementById('footer-hours').value = config.hours || '';
@@ -3847,44 +3922,6 @@ function openInlineImageModal() {
             insertMedia('<p><a href="'+regEsc(src)+'">'+regEsc(src)+'</a></p><p><br></p>');
         }
 
-        async function unlockAdmin() {
-            const pin = document.getElementById('admin-pin-input').value.trim();
-            await loadAdminAccounts();
-            
-            let authenticatedRole = '';
-            let matchedAccountName = '',liveKey='';
-
-            const defaultSuper = localStorage.getItem('pin_super') || '8888';
-            const defaultEditor = localStorage.getItem('pin_editor') || '6666';
-            const defaultViewer = localStorage.getItem('pin_viewer') || '1111';
-
-            if (pin === defaultSuper) { authenticatedRole = 'super'; matchedAccountName = 'Super Admin'; }
-            else if (pin === defaultEditor) { authenticatedRole = 'editor'; matchedAccountName = 'Biên Tập Viên'; }
-            else if (pin === defaultViewer) { authenticatedRole = 'viewer'; matchedAccountName = 'Theo Dõi'; }
-            else {
-                for (const key in adminAccountsData) {
-                    const acc = adminAccountsData[key];
-                    if (acc.pin === pin) {
-                        authenticatedRole = acc.role;
-                        matchedAccountName = acc.name;liveKey='u:'+key;
-                        break;
-                    }
-                }
-            }
-
-            if (authenticatedRole) {
-                clearImageKitSession();
-                currentAdminRole = authenticatedRole;
-                sessionStorage.setItem('vinhhung_admin_logged', 'true');
-                sessionStorage.setItem('vinhhung_admin_role', authenticatedRole);
-                sessionStorage.setItem('vinhhung_admin_name', matchedAccountName);
-
-                sessionStorage.setItem('vh_live_id',liveKey||authenticatedRole);showAdminWorkspace(authenticatedRole);
-                showToast(`Đăng nhập thành công (${matchedAccountName})`);
-            } else {
-                showToast("Mã PIN không đúng!", true);
-            }
-        }
 
         function applyRolePermissions() {
             const unrestricted = currentAdminRole === 'super';
@@ -3893,7 +3930,7 @@ function openInlineImageModal() {
                 editor: ['Biên tập viên', 'BIÊN TẬP', 'bg-blue-100 text-blue-700'],
                 viewer: ['Theo dõi', 'THEO DÕI', 'bg-emerald-100 text-emerald-800']
             }[currentAdminRole] || ['Theo dõi', 'THEO DÕI', 'bg-slate-100 text-slate-700'];
-            const name = sessionStorage.getItem('vinhhung_admin_name') || role[0];
+            const name = account.name || role[0];
             document.getElementById('admin-display-name').textContent = name;
             document.getElementById('vh-drawer-name').textContent = name;
             document.getElementById('mobile-drawer-role-badge').textContent = role[0];
@@ -3908,14 +3945,7 @@ function openInlineImageModal() {
             }
         }
 
-        function logoutAdmin() {
-            liveAdmin.stop();sessionStorage.removeItem('vh_live_id');
-            clearImageKitSession();
-            sessionStorage.removeItem('vinhhung_admin_logged');
-            sessionStorage.removeItem('vinhhung_admin_role');
-            sessionStorage.removeItem('vinhhung_admin_name');
-            location.reload();
-        }
+
 
         const SYSTEM_TABS = ['menu', 'footer', 'permissions', 'settings'];
         const desktopNav = window.matchMedia('(min-width: 1024px)');
@@ -3925,7 +3955,8 @@ function openInlineImageModal() {
         function switchTab(tabName) {
             const section = document.getElementById('tab-sec-' + tabName);
             const selected = document.getElementById('tab-btn-' + tabName);
-            if (!section || !selected || (SYSTEM_TABS.includes(tabName) && currentAdminRole !== 'super')) return;
+if(tabName==='phattuc'&&!canRecords)return;            if (!section || !selected || (SYSTEM_TABS.includes(tabName) && currentAdminRole !== 'super')) return;
+
 
             document.querySelectorAll('section[id^="tab-sec-"]').forEach(el => el.classList.toggle('hidden', el !== section));
             document.querySelectorAll('#admin-sidebar .tab-btn').forEach(btn => {
@@ -4048,7 +4079,7 @@ function openInlineImageModal() {
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 bg-slate-50/80 rounded-2xl border border-slate-200/70 hover:bg-slate-100 transition shadow-xs">
                         <div class="flex items-center space-x-3 sm:space-x-4 overflow-hidden min-w-0">
                             <div class="w-16 h-14 sm:w-24 sm:h-20 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-200 flex-shrink-0 shadow-sm">
-                                <img src="${item.image || 'https://placehold.co/150x120/f1f5f9/64748b?text=News'}" alt="Thumb" class="w-full h-full object-cover">
+                                <img src="${regEsc(item.image || 'https://placehold.co/150x120/f1f5f9/64748b?text=News')}" alt="Thumb" class="w-full h-full object-cover">
                             </div>
                             <div class="overflow-hidden space-y-1 sm:space-y-1.5 min-w-0">
                                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -4059,11 +4090,11 @@ function openInlineImageModal() {
                                         <i class="fa-regular fa-calendar text-xs"></i> ${dateStr}
                                     </span>
                                 </div>
-                                <h5 class="text-sm sm:text-base font-bold text-slate-900 truncate">${item.title || ''}</h5>
-                                <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Đăng bởi: ${authorName}</p>
+                                <h5 class="text-sm sm:text-base font-bold text-slate-900 truncate">${regEsc(item.title || '')}</h5>
+                                <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Đăng bởi: ${regEsc(authorName)}</p>
                             </div>
                         </div>
-                        <button onclick="editNews('${key}')" class="w-full sm:w-auto px-4 py-2 bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 rounded-xl text-xs font-bold transition shadow-xs flex-shrink-0 sm:ml-3">Sửa bài</button>
+                        <button onclick="editNews('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="w-full sm:w-auto px-4 py-2 bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 rounded-xl text-xs font-bold transition shadow-xs flex-shrink-0 sm:ml-3">Sửa bài</button>
                     </div>
                 `;
             });
@@ -4118,19 +4149,19 @@ function openInlineImageModal() {
                 const tagStyle = getTagStyleObject(tagName);
 
                 const statusBadge = isHidden 
-                    ? `<span onclick="toggleHideNews('${key}')" class="cursor-pointer px-3 py-1.5 bg-rose-100 text-rose-700 hover:bg-rose-200 rounded-xl font-bold text-xs shadow-sm inline-block transition"><i class="fa-solid fa-eye-slash mr-1"></i>Đang Ẩn</span>` 
-                    : `<span onclick="toggleHideNews('${key}')" class="cursor-pointer px-3 py-1.5 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 rounded-xl font-bold text-xs shadow-sm inline-block transition"><i class="fa-solid fa-eye mr-1"></i>Hiển Thị</span>`;
+                    ? `<span onclick="toggleHideNews('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="cursor-pointer px-3 py-1.5 bg-rose-100 text-rose-700 hover:bg-rose-200 rounded-xl font-bold text-xs shadow-sm inline-block transition"><i class="fa-solid fa-eye-slash mr-1"></i>Đang Ẩn</span>` 
+                    : `<span onclick="toggleHideNews('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="cursor-pointer px-3 py-1.5 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 rounded-xl font-bold text-xs shadow-sm inline-block transition"><i class="fa-solid fa-eye mr-1"></i>Hiển Thị</span>`;
 
                 html += `
                     <tr class="hover:bg-slate-50/80 transition border-b border-slate-100">
                         <td class="py-3.5 px-4 text-center font-mono text-slate-400 text-xs">${actualIndex}</td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="w-16 h-12 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mx-auto shadow-sm">
-                                <img src="${item.image || 'https://placehold.co/150x100/f1f5f9/64748b?text=News'}" alt="Ảnh" class="w-full h-full object-cover">
+                                <img src="${regEsc(item.image || 'https://placehold.co/150x100/f1f5f9/64748b?text=News')}" alt="Ảnh" class="w-full h-full object-cover">
                             </div>
                         </td>
                         <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-900">${item.title || ''}</div>
+                            <div class="font-bold text-slate-900">${regEsc(item.title || '')}</div>
                             <div class="mt-1.5 flex items-center gap-2">
                                 <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border inline-flex items-center gap-1 shadow-xs uppercase" style="background-color: ${tagStyle.bg}; color: ${tagStyle.text}; border-color: ${tagStyle.border}">
                                     <i class="fa-solid fa-tag text-[9px]"></i> ${regEsc(tagName)}
@@ -4138,12 +4169,12 @@ function openInlineImageModal() {
                             </div>
                         </td>
                         <td class="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap font-medium">${dateStr}</td>
-                        <td class="py-3.5 px-4 text-xs font-semibold text-rose-950/80 whitespace-nowrap">${authorName}</td>
+                        <td class="py-3.5 px-4 text-xs font-semibold text-rose-950/80 whitespace-nowrap">${regEsc(authorName)}</td>
                         <td class="py-3.5 px-4 text-center">${statusBadge}</td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="flex items-center justify-center gap-1.5">
-                                <button onclick="editNews('${key}')" class="px-3.5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-pen mr-1"></i> Sửa</button>
-                                <button onclick="deleteNews('${key}')" class="px-3.5 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
+                                <button onclick="editNews('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3.5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-pen mr-1"></i> Sửa</button>
+                                <button onclick="deleteNews('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3.5 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
                             </div>
                         </td>
                     </tr>
@@ -4257,7 +4288,7 @@ function openInlineImageModal() {
             }
 
 
-            const author = sessionStorage.getItem('vinhhung_admin_name') || 'Super Admin';
+            const author = account.name || 'Super Admin';
             const payload = {
                 title, slug, category, tag, image, content, author,
                 created_at: timestamp,
@@ -4353,25 +4384,25 @@ function openInlineImageModal() {
                 const dateStr = item.created_at ? new Date(item.created_at).toLocaleDateString('vi-VN') : 'Mới';
                 const isHidden = item.hidden === true;
                 const statusBadge = isHidden 
-                    ? `<span onclick="toggleHideVideo('${key}')" class="cursor-pointer px-3 py-1.5 bg-rose-100 text-rose-700 hover:bg-rose-200 rounded-xl font-bold text-xs shadow-sm inline-block transition"><i class="fa-solid fa-eye-slash mr-1"></i>Đang Ẩn</span>` 
-                    : `<span onclick="toggleHideVideo('${key}')" class="cursor-pointer px-3 py-1.5 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 rounded-xl font-bold text-xs shadow-sm inline-block transition"><i class="fa-solid fa-eye mr-1"></i>Hiển Thị</span>`;
+                    ? `<span onclick="toggleHideVideo('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="cursor-pointer px-3 py-1.5 bg-rose-100 text-rose-700 hover:bg-rose-200 rounded-xl font-bold text-xs shadow-sm inline-block transition"><i class="fa-solid fa-eye-slash mr-1"></i>Đang Ẩn</span>` 
+                    : `<span onclick="toggleHideVideo('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="cursor-pointer px-3 py-1.5 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 rounded-xl font-bold text-xs shadow-sm inline-block transition"><i class="fa-solid fa-eye mr-1"></i>Hiển Thị</span>`;
 
                 html += `
                     <tr class="hover:bg-slate-50/80 transition border-b border-slate-100">
                         <td class="py-3.5 px-4 text-center font-mono text-slate-400 text-xs">${actualIndex}</td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="w-16 h-12 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mx-auto shadow-sm">
-                                <img src="${item.thumbnail || 'https://placehold.co/150x100/f1f5f9/64748b?text=Video'}" alt="Thumb" class="w-full h-full object-cover">
+                                <img src="${regEsc(item.thumbnail || 'https://placehold.co/150x100/f1f5f9/64748b?text=Video')}" alt="Thumb" class="w-full h-full object-cover">
                             </div>
                         </td>
-                        <td class="py-3.5 px-4 font-bold text-slate-900">${item.title || ''}</td>
-                        <td class="py-3.5 px-4"><a href="${item.url}" target="_blank" class="text-xs text-blue-600 underline font-mono truncate max-w-[140px] block">${item.url}</a></td>
+                        <td class="py-3.5 px-4 font-bold text-slate-900">${regEsc(item.title || '')}</td>
+                        <td class="py-3.5 px-4"><a href="${regEsc(writer.safe(item.url))}" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 underline font-mono truncate max-w-[140px] block">${regEsc(item.url)}</a></td>
                         <td class="py-3.5 px-4 text-xs text-slate-600 font-medium">${dateStr}</td>
                         <td class="py-3.5 px-4 text-center">${statusBadge}</td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="flex items-center justify-center gap-1.5">
-                                <button onclick="editVideo('${key}')" class="px-3.5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-pen mr-1"></i> Sửa</button>
-                                <button onclick="deleteVideo('${key}')" class="px-3.5 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
+                                <button onclick="editVideo('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3.5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-pen mr-1"></i> Sửa</button>
+                                <button onclick="deleteVideo('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3.5 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
                             </div>
                         </td>
                     </tr>
@@ -4609,8 +4640,8 @@ function openInlineImageModal() {
                         <td class="py-4 px-4 text-center">${statusBadge}</td>
                         <td class="py-4 px-4 text-center">
                             <div class="inline-flex items-center justify-center gap-2">
-                                <button onclick="openAnswerModal('${key}')" class="px-3.5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl text-xs font-bold transition shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-pen-to-square"></i> Sửa & Trả lời</button>
-                                <button onclick="deleteQA('${key}')" class="px-3.5 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-trash"></i> Xóa</button>
+                                <button onclick="openAnswerModal('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3.5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl text-xs font-bold transition shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-pen-to-square"></i> Sửa & Trả lời</button>
+                                <button onclick="deleteQA('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3.5 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-trash"></i> Xóa</button>
                             </div>
                         </td>
                     </tr>
@@ -4730,18 +4761,18 @@ function openInlineImageModal() {
                     </div>`;
 
                 html += `
-                    <tr class="hover:bg-slate-50/80 transition border-b border-slate-100 draggable-row" draggable="true" data-key="${key}">
+                    <tr class="hover:bg-slate-50/80 transition border-b border-slate-100 draggable-row" draggable="true" data-key="${regEsc(key)}">
                         <td class="py-3.5 px-4 text-center text-slate-400 cursor-grab"><i class="fa-solid fa-grip-vertical"></i></td>
                         <td class="py-3.5 px-4 text-center">${avatarHtml}</td>
                         <td class="py-3.5 px-4">
-                            <div class="font-bold text-slate-900">${item.name || ''}</div>
-                            ${item.halap ? `<div class="text-xs text-amber-700 font-medium">Tôn hiệu: ${item.halap}</div>` : ''}
+                            <div class="font-bold text-slate-900">${regEsc(item.name || '')}</div>
+                            ${item.halap ? `<div class="text-xs text-amber-700 font-medium">Tôn hiệu: ${regEsc(item.halap)}</div>` : ''}
                         </td>
-                        <td class="py-3.5 px-4 text-xs font-bold text-rose-700">${item.role || ''}</td>
+                        <td class="py-3.5 px-4 text-xs font-bold text-rose-700">${regEsc(item.role || '')}</td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="flex items-center justify-center gap-1.5">
-                                <button onclick="editMonk('${key}')" class="px-3.5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-pen mr-1"></i> Sửa</button>
-                                <button onclick="deleteMonk('${key}')" class="px-3.5 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
+                                <button onclick="editMonk('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3.5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-pen mr-1"></i> Sửa</button>
+                                <button onclick="deleteMonk('${encodeURIComponent(key).replace(/'/g,'%27')}')" class="px-3.5 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl text-xs font-bold transition shadow-sm"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
                             </div>
                         </td>
                     </tr>
@@ -5056,6 +5087,7 @@ function switchSubTabPhatTu(k){
  regType=k;regPage=1;regId('reg-search').value='';drawReg();
 }
 async function reloadReg(){
+ if(!canRecords)return;
  const seq=++regSeq;
  regCache={};drawReg();
  const data=await Promise.all(Object.keys(regTypes).map(async k=>[k,await fetchRegistrationRecords(k)]));
@@ -5440,88 +5472,55 @@ function exportReg(){
         }
 
         /* --- ADMIN ACCOUNTS & PERMISSIONS --- */
-        async function loadAdminAccounts() {
-            try {
-                const snapshot = await database.ref('admin_accounts').once('value');
-                adminAccountsData = snapshot.val() || {};liveAdmin.render();liveAdmin.start();
-                renderAdminAccountsTable();
-            } catch (err) { console.error("Lỗi tải danh sách tài khoản:", err); }
-        }
+let staffListening=false;
+function loadAdminAccounts(){
+ if(currentAdminRole!=='super'||staffListening)return;
+ staffListening=true;
+ database.ref('vh19_staff').on('value',s=>{
+  adminAccountsData=s.val()||{};liveAdmin.render();renderAdminAccountsTable()
+ },()=>showToast('Không đọc được phân quyền.',true));
+}
+function renderAdminAccountsTable(){
+ const tbody=v19id('admin-accounts-table-body');tbody.replaceChildren();
+ const names={super:'Super Admin',editor:'Biên tập viên',viewer:'Theo dõi'};
+ for(const [uid,a] of Object.entries(adminAccountsData)){
+   const tr=tbody.insertRow();
+   for(const txt of [a.name,names[a.role]+(a.role==='super'||a.records?' · Phiếu đăng ký':''),uid]){
+     const cell=tr.insertCell();cell.className='p-3';cell.textContent=txt;
+   }
+   const td=tr.insertCell();td.className='p-3';
+   if(uid===account.uid){td.textContent='Bạn';continue}
+   for(const [label,fn] of [['Sửa',()=>openAddAdminModal(uid)],['Thu hồi',()=>deleteAdminAccount(uid)]]){
+     const b=document.createElement('button');b.className='p-2 text-sm font-bold '+(label==='Sửa'?'text-blue-700':'text-rose-700');
+     b.textContent=label;b.onclick=fn;td.append(b);
+   }
+ }
+}
+function openAddAdminModal(uid=''){
+ const a=adminAccountsData[uid];
+ v19id('admin-acc-name').value=a?.name||'';
+ v19id('admin-acc-role').value=a?.role||'viewer';
+ v19id('admin-acc-uid').value=uid;v19id('admin-acc-uid').readOnly=!!uid;
+ v19id('allow-records').checked=a?.records===true;
+ v19id('modal-admin-account').classList.remove('hidden');
+}
+function closeAddAdminModal(){v19id('modal-admin-account').classList.add('hidden')}
+async function saveAdminAccount(e){
+ e.preventDefault();
+ const uid=v19id('admin-acc-uid').value.trim(),name=v19id('admin-acc-name').value.trim(),role=v19id('admin-acc-role').value;
+ if(!name||name.length>100||!/^[A-Za-z0-9_-]{1,128}$/.test(uid)||uid===account.uid)return showToast('Kiểm tra tên và UID của thành viên khác.',true);
+ if(!v19id('admin-acc-uid').readOnly&&adminAccountsData[uid])return showToast('UID đã có. Hãy chọn Sửa.',true);
+ const records=role==='super'||v19id('allow-records').checked;
+ if(!confirm('Cấp quyền '+role+' cho '+name+'?\nUID '+uid+(records?'\nBao gồm dữ liệu cá nhân trên phiếu đăng ký.':'')))return;
+ try{await database.ref('vh19_staff/'+uid).set({role,name,records});closeAddAdminModal();showToast('Đã lưu quyền truy cập.')}
+ catch{showToast('Chưa lưu được. Kiểm tra quyền Super Admin và UID.',true)}
+}
+async function deleteAdminAccount(uid){
+ if(uid===account.uid||!confirm('Thu hồi quyền quản trị của '+adminAccountsData[uid].name+'?'))return;
+ try{await database.ref().update({['vh19_staff/'+uid]:null,['admin_presence/'+uid]:null});showToast('Đã thu hồi quyền quản trị.')}
+ catch{showToast('Chưa thu hồi được quyền.',true)}
+}
 
-        function renderAdminAccountsTable() {
-            const tbody = document.getElementById('admin-accounts-table-body');
-            if (!tbody) return;
-            tbody.innerHTML = '';
-
-            const roleLabels = {
-                super: '<span class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded-lg text-xs font-bold">Super Admin</span>',
-                editor: '<span class="px-2.5 py-1 bg-blue-100 text-blue-700 rounded-lg text-xs font-bold">Biên Tập Viên</span>',
-                viewer: '<span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold">Theo Dõi</span>'
-            };
-
-            let html = `
-                <tr class="bg-slate-50/60">
-                    <td class="py-3.5 px-4 font-bold text-slate-900">Tài Khoản Mặc Định (Trụ Trì)</td>
-                    <td class="py-3.5 px-4">${roleLabels.super}</td>
-                    <td class="py-3.5 px-4 font-mono text-xs">**** (Mặc định)</td>
-                    <td class="py-3.5 px-4 text-center text-xs text-slate-400 italic">Hệ thống</td>
-                </tr>
-            `;
-
-            for (const key in adminAccountsData) {
-                const acc = adminAccountsData[key];
-                html += `
-                    <tr>
-                        <td class="py-3.5 px-4 font-bold text-slate-900">${acc.name || ''}</td>
-                        <td class="py-3.5 px-4">${roleLabels[acc.role] || acc.role}</td>
-                        <td class="py-3.5 px-4 font-mono text-xs font-bold text-slate-700">${acc.pin || ''}</td>
-                        <td class="py-3.5 px-4 text-center">
-                            <button onclick="deleteAdminAccount('${key}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-trash mr-1"></i> Xóa</button>
-                        </td>
-                    </tr>
-                `;
-            }
-            tbody.innerHTML = html;
-        }
-
-        function openAddAdminModal() {
-            document.getElementById('admin-acc-name').value = '';
-            document.getElementById('admin-acc-role').value = 'editor';
-            document.getElementById('admin-acc-pin').value = '';
-            document.getElementById('modal-admin-account').classList.remove('hidden');
-        }
-
-        function closeAddAdminModal() { document.getElementById('modal-admin-account').classList.add('hidden'); }
-
-        async function saveAdminAccount(e) {
-            e.preventDefault();
-            const name = document.getElementById('admin-acc-name').value.trim();
-            const role = document.getElementById('admin-acc-role').value;
-            const pin = document.getElementById('admin-acc-pin').value.trim();
-            if (!name || !pin) return;
-
-            try {
-                await database.ref('admin_accounts').push({ name, role, pin, created_at: Date.now() });
-                showToast("Đã cấp tài khoản quản trị mới!");
-                closeAddAdminModal();
-                loadAdminAccounts();
-            } catch (err) {
-                showToast("Lỗi: " + err.message, true);
-            }
-        }
-
-        async function deleteAdminAccount(key) {
-            const ok = await promptConfirm("Bạn có chắc chắn muốn xóa tài khoản quản trị này?");
-            if (ok) {
-                try {
-                    await database.ref(`admin_accounts/${key}`).remove();
-                    showToast("Đã xóa tài khoản!");
-                    loadAdminAccounts();
-                } catch (err) {
-                    showToast("Lỗi: " + err.message, true);
-                }
-            }
-        }
 
         async function testCloudConnection() {
             const statusEl = document.getElementById('connection-status');
