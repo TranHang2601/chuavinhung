@@ -8,7 +8,7 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#activate
 if(location.hash.startsWith('#activate=')){
  const candidate=location.hash.slice(10);
  history.replaceState(null,'',location.pathname+location.search);
- if(/^[a-f0-9]{64}$/.test(candidate))initialDevice=candidate;
+ if(/^[a-f0-9]{64}(?:\.[A-Za-z0-9_-]{3,480})?$/.test(candidate))initialDevice=candidate;
 }
 </script>
     <meta charset="UTF-8">
@@ -1638,7 +1638,7 @@ body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-s
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-100 pb-5 gap-3">
                         <div>
                             <h2 class="text-lg sm:text-xl font-serif font-bold text-slate-900 uppercase">Tài khoản &amp; phân quyền</h2>
-                            <p class="text-xs text-slate-500 font-medium mt-0.5">Thêm thành viên quản trị mới và phân quyền truy cập hệ thống</p>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">Thêm thành viên quản trị mới và phân quyền truy cập hệ thống</p><button id="own-start" class="mt-3" type="button" hidden>Đặt / đổi PIN của tôi</button>
                         </div>
                         <button onclick="openAddAdminModal()" class="w-full sm:w-auto justify-center px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl text-xs uppercase shadow-md shadow-rose-600/20 transition flex items-center gap-2 tracking-wider">
                             <i class="fa-solid fa-user-plus"></i> Thêm Tài Khoản Quản Trị
@@ -2109,6 +2109,40 @@ body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-s
         </form>
     </div>
 </div>
+<dialog id="own-dialog" aria-labelledby="own-title">
+<form id="own-form">
+<h2 id="own-title" class="font-bold text-xl">PIN của tôi</h2>
+<p id="own-name"></p>
+<p class="p-3 bg-amber-50 rounded-xl text-amber-900">Bạn sẽ giữ nguyên tài khoản, email và quyền. Khi xác nhận, mật khẩu Firebase cũ và PIN cũ sẽ hết hiệu lực. Mật khẩu hộp thư không thay đổi.</p>
+<div id="own-first">
+<label>Mật khẩu Firebase hiện tại<input type="password" autocomplete="current-password" id="own-current" required></label>
+<label>PIN mới gồm 6 chữ số<input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" id="own-pin" required></label>
+<label>Nhập lại PIN<input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" id="own-repeat" required></label>
+</div>
+<div id="own-second" hidden>
+<p>Lưu mật khẩu dự phòng vào trình quản lý mật khẩu. Bạn có thể dùng nó với email trên để đăng nhập khi mất thiết bị.</p>
+<label>Mật khẩu Firebase mới<input id="own-backup" readonly type="password"></label>
+<button type="button" data-copy="own-backup">Sao chép mật khẩu</button>
+<label>Liên kết kích hoạt cho máy khác<input readonly id="own-link"></label>
+<button type="button" data-copy="own-link">Sao chép liên kết</button>
+<p>Giữ kín liên kết này. Không gửi cho người khác. Trình duyệt hiện tại sẽ được kích hoạt ngay.</p>
+<label><input type="checkbox" id="own-saved"> Tôi đã lưu mật khẩu mới và liên kết ở nơi an toàn.</label>
+</div>
+<p role="alert" id="own-alert" class="text-rose-700"></p>
+<div class="flex justify-end gap-3"><button type="button" id="own-close">Hủy</button><button class="bg-blue-600 text-white" id="own-submit" type="submit">Tiếp tục</button></div>
+</form>
+</dialog>
+<style>
+#own-dialog{margin:auto;width:min(94vw,490px);border-radius:18px;padding:22px;color:#182e50;max-height:90dvh;overflow:auto;font:15px/1.55 system-ui}
+#own-dialog::backdrop{background:#102545aa}
+#own-dialog [hidden],#own-start[hidden]{display:none!important}
+#own-dialog label{display:block;font-weight:600;margin:12px 0 6px}
+#own-dialog p{margin:10px 0}
+#own-dialog input:not([type=checkbox]){display:block;width:100%;border:1px solid #bacce3;border-radius:10px;padding:10px;font-size:16px}
+#own-dialog button,#own-start{border-radius:10px;padding:10px 14px;font-weight:700}
+#own-dialog button:not(#own-submit),#own-start{background:#edf4ff;color:#174fb9}
+#own-dialog button:disabled{opacity:.6}
+</style>
 <dialog id="key-card" aria-labelledby="key-title"><h3 id="key-title" class="text-lg font-bold"></h3>
 <p>Sao chép và lưu liên kết này trước khi đóng. Gửi PIN qua kênh khác. Ai có liên kết cũng có thể thử PIN. Liên kết dùng lại được cho đến khi đổi mã hoặc thu hồi quyền.</p>
 <input readonly id="new-secret" aria-label="Liên kết kích hoạt" onclick="this.select()">
@@ -2470,7 +2504,7 @@ async function beginAuth(){
            if(JSON.stringify(account.access)!==JSON.stringify(a.access)||account.role!==a.role||account.records!==a.records||account.name!==a.name)location.reload();
            return;
         }
-        if(initialDevice&&loginMode==='pin'&&user.email==='vh21.'+initialDevice.slice(0,24)+'@staff.invalid'){
+        if(initialDevice&&loginMode==='pin'&&user.email===registeredMail(initialDevice)){
           try{localStorage.setItem(deviceKey,initialDevice)}
           catch{alert('Trình duyệt chặn lưu dữ liệu. Lần sau bạn cần mở lại liên kết.')}
         }
@@ -2572,6 +2606,7 @@ if(!account||firebase.auth().currentUser?.uid!==account.uid)return;
 
 function showAdminWorkspace(role) {if(!account||account.role!==role)return;
             currentAdminRole = role;
+            v19id('own-start').hidden=role!=='super'||account.kind==='code';
             document.getElementById('admin-lock-screen').classList.add('hidden');
             document.getElementById('admin-content').classList.remove('hidden');
             document.getElementById('welcome-msg').classList.remove('hidden');
@@ -5577,9 +5612,10 @@ function clearPin(){
  for(const id of ['set-pin','repeat-pin'])v19id(id).value='';
  v19id('pin-alert').textContent='';
 }
+function weakPin(value){return /^(\d)\1{5}$|^(\d{2})\2{2}$|^(\d{3})\3$/.test(value)||'0123456789012345'.includes(value)||'9876543210987654'.includes(value);}
 function validPin(){
  const value=v19id('set-pin').value;
- const weak=/^(\d)\1{5}$|^(\d{2})\2{2}$|^(\d{3})\3$/.test(value)||'0123456789012345'.includes(value)||'9876543210987654'.includes(value);
+ const weak=weakPin(value);
  const msg=!/^[0-9]{6}$/.test(value)?'Cần nhập đúng 6 chữ số.':weak?'Mã quá dễ đoán. Hãy chọn dãy số khác.':value!==v19id('repeat-pin').value?'Hai mã PIN chưa trùng nhau.':'';
  v19id('pin-alert').textContent=msg;
  return !msg
@@ -5591,15 +5627,80 @@ function device(){
  try{return localStorage.getItem(deviceKey)||''}catch{return ''}
 }
 async function pinCredentials(seed,pin){
- if(!/^[a-f0-9]{64}$/.test(seed)||!/^\d{6}$/.test(pin))throw Error('invalid');
+ if(!/^[a-f0-9]{64}(?:\.[A-Za-z0-9_-]{3,480})?$/.test(seed)||!/^\d{6}$/.test(pin))throw Error('invalid');
  const enc=new TextEncoder();
  const key=await crypto.subtle.importKey('raw',enc.encode(seed.slice(24)+':'+pin),'PBKDF2',false,['deriveBits']);
  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode('vh21:'+seed.slice(0,24))},key,256);
- return ['vh21.'+seed.slice(0,24)+'@staff.invalid','Vh!2'+btoa(String.fromCharCode(...new Uint8Array(bits)))];
+ return [registeredMail(seed),'Vh!2'+btoa(String.fromCharCode(...new Uint8Array(bits)))];
 }
 function newDevice(){
  return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
 }
+function registeredMail(seed){
+ if(!seed.includes('.'))return 'vh21.'+seed.slice(0,24)+'@staff.invalid';
+ return new TextDecoder().decode(Uint8Array.from(atob(seed.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+}
+const own=v19id('own-dialog'), ownForm=v19id('own-form');
+let prepared=null,pendingOwn=false;
+function clearOwn(){
+ prepared=null;ownForm.reset();
+ for(const k of ['current','pin','repeat','link','backup'])v19id('own-'+k).value='';
+ v19id('own-backup').type='password';
+ v19id('own-first').hidden=false;v19id('own-second').hidden=true;
+ for(const el of ownForm.querySelectorAll('#own-first input'))el.disabled=false;
+ v19id('own-submit').textContent='Tiếp tục';v19id('own-alert').textContent='';
+}
+own.oncancel=e=>{if(pendingOwn)e.preventDefault()};
+own.onclose=clearOwn;
+window.addEventListener('pagehide',()=>{own.close();clearOwn()});
+v19id('own-close').onclick=()=>{if(!pendingOwn)own.close()};
+v19id('own-start').onclick=()=>{
+ if(account?.role!=='super'||account.kind==='code'||pendingOwn)return;
+ clearOwn();v19id('own-name').textContent=account.name+' · '+firebase.auth().currentUser.email;own.showModal();
+};
+for(const b of ownForm.querySelectorAll('[data-copy]'))b.onclick=async()=>{
+ const field=v19id(b.dataset.copy);
+ try{await navigator.clipboard.writeText(field.value);v19id('own-alert').textContent='Đã sao chép '+(field.id==='own-link'?'liên kết.':'mật khẩu.')}
+ catch{field.type='text';field.select();v19id('own-alert').textContent='Hãy sao chép phần đang chọn.'}
+};
+ownForm.onsubmit=async e=>{
+ e.preventDefault();
+ const user=firebase.auth().currentUser, msg=v19id('own-alert');
+ if(pendingOwn||!user?.email||account?.uid!==user.uid||account.role!=='super'||account.kind==='code')return;
+ msg.textContent='';
+ if(!isSecureContext||!crypto.subtle){msg.textContent='Hãy mở trang quản trị bằng HTTPS.';return}
+ pendingOwn=true;
+ const save=v19id('own-submit');save.disabled=true;
+ try{
+  if(!prepared){
+   const pin=v19id('own-pin').value;
+   if(!/^[0-9]{6}$/.test(pin)||pin!==v19id('own-repeat').value){msg.textContent='Nhập hai lần cùng một PIN 6 số.';return}
+   if(weakPin(pin)){msg.textContent='PIN quá dễ đoán. Hãy chọn mã khác.';return}
+   localStorage.setItem(deviceKey+'-test','1');localStorage.removeItem(deviceKey+'-test');
+   const credential=firebase.auth.EmailAuthProvider.credential(user.email,v19id('own-current').value);
+   await user.reauthenticateWithCredential(credential);
+   const seed=newDevice()+'.'+btoa(String.fromCharCode(...new TextEncoder().encode(user.email))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+   const [,password]=await pinCredentials(seed,pin);
+   if(!own.open)return;
+   prepared={seed,password,uid:user.uid};
+   for(const el of ownForm.querySelectorAll('#own-first input')){el.value='';el.disabled=true}
+   v19id('own-backup').value=password;
+   v19id('own-link').value=location.origin+location.pathname+'#activate='+seed;
+   v19id('own-first').hidden=true;v19id('own-second').hidden=false;
+   save.textContent='Xác nhận bật PIN';own.scrollTop=0;return;
+  }
+  if(!v19id('own-saved').checked){msg.textContent='Hãy lưu mật khẩu và liên kết trước khi xác nhận.';return}
+  const {uid,password,seed}=prepared;
+  if(uid!==user.uid)return;
+  await user.updatePassword(password);
+  try{localStorage.setItem(deviceKey,seed);alert('Đã bật PIN trên trình duyệt này. Bạn vẫn dùng tài khoản hiện tại.')}
+  catch{alert('Đã đổi mật khẩu Firebase. Mở lại liên kết đã lưu trên trình duyệt cho phép lưu dữ liệu.')}
+  own.close();
+ }catch(err){
+  msg.textContent=prepared?'Chưa xác nhận được kết quả. Giữ mật khẩu dự phòng, kiểm tra mạng và đăng nhập lại nếu cần.':'Không thể xác minh. Kiểm tra mật khẩu Firebase hiện tại, kết nối và quyền lưu dữ liệu.';
+ }finally{pendingOwn=false;save.disabled=false}
+};
+
 let loginMode='pin';
 function showLogin(mode){
  loginMode=mode;
