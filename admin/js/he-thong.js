@@ -268,7 +268,7 @@ function authProblem(err){
  'auth/network-request-failed':'Chưa kết nối được Firebase, hãy kiểm tra mạng.',
  'auth/operation-not-allowed':'Bật Email/Password trong Firebase Authentication.',
  'auth/too-many-requests':'Quá nhiều yêu cầu. Vui lòng thử lại sau.'};
- authMsg(errors[err?.code]||'Không đăng nhập được. Kiểm tra mã PIN, liên kết hoặc mật khẩu dự phòng.');
+ authMsg(err?.vh35||errors[err?.code]||'Không đăng nhập được. Kiểm tra mã PIN hoặc mật khẩu dự phòng.');
 }
 // Đăng nhập quản trị. Không lưu PIN hoặc mật khẩu trong mã nguồn.
 async function beginAuth(){
@@ -277,13 +277,14 @@ async function beginAuth(){
  try{
    const auth=firebase.auth();auth.languageCode='vi';
    await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
-   if(initialDevice&&auth.currentUser)await auth.signOut();
+   if(window.VH_TRANSITION&&initialDevice&&auth.currentUser)await auth.signOut();
    authReady=true;
    auth.onAuthStateChanged(user=>{
      if(leaving)return;
      if(!user){
         if(account){logoutAdmin();return}
         v19id('login-submit').disabled=false;
+        if(loginMode==="pin" && v19id("login-pass").value.length===6)v19id("login-pass").dispatchEvent(new Event("input"));
         return;
      }
      v19id('login-submit').disabled=true;
@@ -298,10 +299,6 @@ async function beginAuth(){
         if(account){
            if(JSON.stringify(account.access)!==JSON.stringify(a.access)||account.role!==a.role||account.records!==a.records||account.name!==a.name)location.reload();
            return;
-        }
-        if(initialDevice&&loginMode==='pin'&&user.email===registeredMail(initialDevice)){
-          try{localStorage.setItem(deviceKey,initialDevice)}
-          catch{alert('Trình duyệt chặn lưu dữ liệu. Lần sau bạn cần mở lại liên kết.')}
         }
         initialDevice='';
         account={...a,uid:user.uid};canRecords=allowed('phattuc');
@@ -319,19 +316,23 @@ async function denyAccess(message){
  authMsg(message);await firebase.auth().signOut();v19id('login-submit').disabled=false;
 }
 async function unlockAdmin(e){
- e.preventDefault();if(!authReady)return;
+ e.preventDefault();if(!authReady||v19id('login-submit').disabled)return;
  v19id('login-submit').disabled=true;authMsg('Đang đăng nhập…');
+ v19id('legacy35').disabled=v19id('change-login').disabled=true;
+ v19id('login-pass').readOnly=true;
  try{
   clearImageKitSession();
   const pass=v19id('login-pass').value;
-  if(loginMode==='pin'&&!device()){
-   authMsg('Hãy mở liên kết riêng trên trình duyệt này trước khi nhập PIN.');
-   v19id('login-submit').disabled=false;return;
-  }
-  const creds=loginMode==='pin'?await pinCredentials(device(),pass):[v19id('login-mail').value.trim(),pass];
-  if(loginMode==='pin')v19id('login-pass').value='';
-  await firebase.auth().signInWithEmailAndPassword(...creds);
+  if(loginMode==='pin'){
+   v19id('login-pass').value='';
+   const {token}=await pinAPI('login',{pin:pass});
+   await firebase.auth().signInWithCustomToken(token);
+  }else if(loginMode==='legacy'){
+   v19id('login-pass').value='';
+   await firebase.auth().signInWithEmailAndPassword(...await pinCredentials(device(),pass));
+  }else await firebase.auth().signInWithEmailAndPassword(v19id('login-mail').value.trim(),pass);
  }catch(err){authProblem(err);v19id('login-submit').disabled=false}
+ finally{v19id('legacy35').disabled=v19id('change-login').disabled=false;v19id('login-pass').readOnly=false}
 }
 async function resetVHPassword(){
  const mail=v19id('login-mail');if(!mail.reportValidity()||!authReady)return;
@@ -401,7 +402,7 @@ if(!account||firebase.auth().currentUser?.uid!==account.uid)return;
 
 function showAdminWorkspace(role) {if(!account||account.role!==role)return;
             currentAdminRole = role;
-            v19id('own-start').hidden=role!=='super'||account.kind==='code';
+            v19id('own-start').hidden=role!=='super';
             document.getElementById('admin-lock-screen').classList.add('hidden');
             document.getElementById('admin-content').classList.remove('hidden');
             document.getElementById('welcome-msg').classList.remove('hidden');
@@ -413,7 +414,15 @@ loadAllData();liveAdmin.start();
 
         document.addEventListener('DOMContentLoaded', () => {
             setupAdminNavigation();
+if(!window.VH_TRANSITION)initialDevice='';
 startPin();beginAuth();
+// PIN V35 dùng trên mọi máy. Chỉ gửi một lần khi đủ 6 số.
+const pinInput=v19id('login-pass');
+function quickEnter(){
+ if(loginMode==='pin' && /^[0-9]{6}$/.test(pinInput.value) && !v19id('login-submit').disabled)
+   pinInput.form.requestSubmit();
+}
+pinInput.addEventListener('input',quickEnter);
 
             document.getElementById('setting-imagekit-auth-url').value = getImageKitAuthUrl();
 
@@ -427,9 +436,9 @@ startPin();beginAuth();
             if (toggleEl) toggleEl.checked = isOpen;
             if (statusEl) {
                 if (isOpen) {
-                    statusEl.innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-door-open mr-1"></i> Đang mở đăng ký</span>`;
+                    statusEl.innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-door-open mr-1"></i> Đang nhận</span>`;
                 } else {
-                    statusEl.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-door-closed mr-1"></i> Đang đóng form</span>`;
+                    statusEl.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-door-closed mr-1"></i> Tạm ngưng</span>`;
                 }
             }
         }
@@ -724,9 +733,9 @@ startPin();beginAuth();
                     if (toggleEl) toggleEl.checked = isMaintenance;
                     if (labelEl) {
                         if (isMaintenance) {
-                            labelEl.innerHTML = `<span class="text-rose-600 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Chế độ bảo trì đang BẬT (Trang chủ chuyển hướng sang bao-tri.html)</span>`;
+                            labelEl.innerHTML = `<span class="text-rose-600 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Đang bảo trì</span>`;
                         } else {
-                            labelEl.innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Hệ thống đang hoạt động bình thường</span>`;
+                            labelEl.innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Website đang hoạt động</span>`;
                         }
                     }
                 });
@@ -1539,68 +1548,28 @@ window.addEventListener('pagehide',clearPin);
 const deviceKey='vh-pin-device-v21';
 
 const own=v19id('own-dialog'), ownForm=v19id('own-form');
-let prepared=null,pendingOwn=false;
-
+let pendingOwn=false;
 own.oncancel=e=>{if(pendingOwn)e.preventDefault()};
 own.onclose=clearOwn;
 window.addEventListener('pagehide',()=>{own.close();clearOwn()});
 v19id('own-close').onclick=()=>{if(!pendingOwn)own.close()};
 v19id('own-start').onclick=()=>{
- if(account?.role!=='super'||account.kind==='code'||pendingOwn)return;
- clearOwn();v19id('own-name').textContent=account.name+' · '+firebase.auth().currentUser.email;own.showModal();
-};
-for(const b of ownForm.querySelectorAll('[data-copy]'))b.onclick=async()=>{
- const field=v19id(b.dataset.copy);
- try{await navigator.clipboard.writeText(field.value);v19id('own-alert').textContent='Đã sao chép '+(field.id==='own-link'?'liên kết.':'mật khẩu.')}
- catch{field.type='text';field.select();v19id('own-alert').textContent='Hãy sao chép phần đang chọn.'}
+ if(account?.role!=='super'||pendingOwn)return;
+ clearOwn();v19id('own-name').textContent=account.name;own.showModal();
 };
 ownForm.onsubmit=async e=>{
- e.preventDefault();
- const user=firebase.auth().currentUser, msg=v19id('own-alert');
- if(pendingOwn||!user?.email||account?.uid!==user.uid||account.role!=='super'||account.kind==='code')return;
- msg.textContent='';
- if(!isSecureContext||!crypto.subtle){msg.textContent='Hãy mở trang quản trị bằng HTTPS.';return}
- pendingOwn=true;
- const save=v19id('own-submit');save.disabled=true;
+ e.preventDefault();if(pendingOwn||account?.role!=='super')return;
+ const pin=v19id('own-pin').value,msg=v19id('own-alert');
+ if(!/^\d{6}$/.test(pin)||pin!==v19id('own-repeat').value){msg.textContent='Nhập lại cùng một mã 6 số.';return}
+ if(weakPin(pin)){msg.textContent='Mã quá dễ đoán.';return}
+ pendingOwn=v19id('own-submit').disabled=true;
  try{
-  if(!prepared){
-   const pin=v19id('own-pin').value;
-   if(!/^[0-9]{6}$/.test(pin)||pin!==v19id('own-repeat').value){msg.textContent='Nhập hai lần cùng một PIN 6 số.';return}
-   if(weakPin(pin)){msg.textContent='PIN quá dễ đoán. Hãy chọn mã khác.';return}
-   localStorage.setItem(deviceKey+'-test','1');localStorage.removeItem(deviceKey+'-test');
-   const credential=firebase.auth.EmailAuthProvider.credential(user.email,v19id('own-current').value);
-   await user.reauthenticateWithCredential(credential);
-   const seed=newDevice()+'.'+btoa(String.fromCharCode(...new TextEncoder().encode(user.email))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-   const [,password]=await pinCredentials(seed,pin);
-   if(!own.open)return;
-   prepared={seed,password,uid:user.uid};
-   for(const el of ownForm.querySelectorAll('#own-first input')){el.value='';el.disabled=true}
-   v19id('own-backup').value=password;
-   v19id('own-link').value=location.origin+location.pathname+'#activate='+seed;
-   v19id('own-first').hidden=true;v19id('own-second').hidden=false;
-   save.textContent='Xác nhận bật PIN';own.scrollTop=0;return;
-  }
-  if(!v19id('own-saved').checked){msg.textContent='Hãy lưu mật khẩu và liên kết trước khi xác nhận.';return}
-  const {uid,password,seed}=prepared;
-  if(uid!==user.uid)return;
-  await user.updatePassword(password);
-  try{localStorage.setItem(deviceKey,seed);alert('Đã bật PIN trên trình duyệt này. Bạn vẫn dùng tài khoản hiện tại.')}
-  catch{alert('Đã đổi mật khẩu Firebase. Mở lại liên kết đã lưu trên trình duyệt cho phép lưu dữ liệu.')}
-  own.close();
- }catch(err){
-  msg.textContent=prepared?'Chưa xác nhận được kết quả. Giữ mật khẩu dự phòng, kiểm tra mạng và đăng nhập lại nếu cần.':'Không thể xác minh. Kiểm tra mật khẩu Firebase hiện tại, kết nối và quyền lưu dữ liệu.';
- }finally{pendingOwn=false;save.disabled=false}
+  await pinAPI('set',{uid:account.uid,pin});
+  own.close();showToast('Đã lưu PIN dùng trên mọi thiết bị.');
+ }catch(err){msg.textContent=err.vh35||'Chưa lưu được. Hãy đăng nhập lại.'}
+ finally{pendingOwn=v19id('own-submit').disabled=false}
 };
-
 let loginMode='pin';
-
-const card=v19id('key-card'),secret=v19id('new-secret');
-card.onclose=()=>{secret.value=''};
-window.addEventListener('pagehide',()=>{secret.value='';card.close()});
-v19id('copy-secret').onclick=async function(){
- try{await navigator.clipboard.writeText(secret.value);this.textContent='Đã sao chép'}
- catch{secret.select();this.textContent='Chọn Sao chép hoặc Ctrl+C'}
-};
 let editing='',saving=false,resetting=false;
 
         /* --- CONFIRM MODAL & MOBILE DRAWER CONTROLS --- */

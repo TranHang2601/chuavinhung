@@ -22,6 +22,7 @@
 <script defer src="/js/maintenance-config.js?v=6"></script>
 <link rel="stylesheet" href="css/v29/index-mobile.css" id="vh-mobile-reading">
 <link rel="stylesheet" href="css/v29/doc-trang.css">
+<link rel="stylesheet" href="css/lich-trang-chu.css">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -230,6 +231,36 @@
         </div>
         <div id="tin-tuc-container" class="news-track" aria-busy="true" role="region" aria-label="Tin mới nhất"><p class="fetch-status" role="status">Đang tải tin tức…</p></div>
     </section>
+    <!-- Lịch dùng chung với quản trị, sửa các ngày lễ trong js/lich-viet.js -->
+    <section class="wrap" id="lich-phat-giao" aria-labelledby="lv-heading">
+        <div id="lich-viet">
+                  <div class="lv-info">
+                    <div class="lv-heading"><p class="kicker">Lịch Phật giáo</p><h2 id="lv-heading">Lịch âm dương</h2></div>
+                    <div class="lv-date" aria-live="polite">
+                      <p id="lv-solar"></p>
+                      <p id="lv-lunar"></p>
+                    </div>
+                    <div class="lv-key"><span>Dương lịch</span><span>Âm lịch</span><span>Mùng 1, rằm</span></div>
+                    <svg class="lv-mountains" viewBox="0 0 450 120" aria-hidden="true" preserveAspectRatio="none">
+                      <circle cx="330" cy="60" r="41" fill="#f6c87d" opacity=".6"/>
+                      <path fill="#e9b271" opacity=".35" d="M0 10 89 48 153 31 248 69 361 47 450 11V120H0Z"/>
+                      <path fill="#dd9760" opacity=".6" d="M0 60 95 34 236 82 299 64 364 76 450 43V120H0Z"/>
+                      <path fill="#873e37" d="M0 52Q158 117 276 84T450 61V120H0Z"/>
+                      <path fill="#542427" d="M0 72Q197 138 450 80V120H0Z"/>
+                    </svg>
+                  </div>
+                  <div class="lv-grid">
+                    <div class="lv-bar">
+                      <button id="lv-prev" aria-label="Tháng trước">‹</button>
+                      <strong id="lv-title" aria-live="polite"></strong>
+                      <button id="lv-next" aria-label="Tháng sau">›</button>
+                      <button id="lv-today">Hôm nay</button>
+                    </div>
+                    <div class="lv-week"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+                    <div id="lv-days"></div>
+                  </div>
+                </div>
+    </section>
     <section id="gioi-thieu" aria-labelledby="intro-title">
         <div class="wrap about block">
             <div class="about-photo">
@@ -399,5 +430,6 @@
 </dialog>
 <script src="js/v29/dieu-huong-index.js" id="vh-navigation"></script>
 <script src="js/v29/index.js"></script>
+<script src="js/lich-viet.js"></script>
 </body>
 </html>

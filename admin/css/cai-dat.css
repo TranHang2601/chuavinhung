@@ -1,0 +1,60 @@
+/* Cài đặt V34 • Nhóm chức năng và các công tắc có nhãn truy cập. */
+#tab-sec-settings{container:cai-dat / inline-size;color:#16294c}
+#vh-page #tab-sec-settings h2{margin-bottom:18px;font-size:clamp(21px,2.7cqw,28px);font-weight:750}
+.cd-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+.cd-card{background:white;border-radius:19px;border:1px solid #dfe7f1;box-shadow:0 5px 18px #17377206;padding:23px;min-width:0}
+.cd-row,.cd-card h3,.cd-url{display:flex;align-items:center;gap:12px}
+.cd-row{justify-content:space-between}
+#tab-sec-settings h3{font-size:18px;line-height:1.35;font-weight:750;margin:0;letter-spacing:-.02em;text-transform:none}
+.cd-card .vh-ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.cd-card h3 .vh-ico{box-sizing:border-box;padding:9px;border-radius:12px;height:39px;width:39px;background:#fff2d8;color:#bc6205}
+.cd-reg h3 .vh-ico{color:#06795f;background:#e0f9f0}
+.cd-service h3 .vh-ico{color:#7747d2;background:#f1ebff}
+.cd-db h3 .vh-ico{color:#265fd9;background:#eaf2ff}
+.cd-card p{font-size:14px;line-height:1.6;color:#556982;margin:12px 0}
+#maintenance-status-label{display:table;border-radius:9px;background:#e8faf1;padding:6px 10px;font-size:13px;margin:20px 0 10px}
+.cd-maint:has(:checked) #maintenance-status-label{background:#ffedf1}
+.cd-maint{display:flex;flex-direction:column;align-items:flex-start}
+.cd-maint>.cd-row{width:100%}
+#tab-sec-settings .cd-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:#edf4ff;color:#2354b1;min-height:44px;border-radius:11px;font-size:14px;font-weight:700;padding:8px 15px;white-space:normal}
+#tab-sec-settings .cd-btn:hover{filter:brightness(.96)}
+.cd-maint>.cd-btn{margin-top:auto}
+.cd-form{display:grid;grid-template-columns:1fr auto auto;border-top:1px solid #e9eef7;padding:6px 0;font-size:15px}
+.cd-form [role=status]{font-weight:650;font-size:13px}
+.cd-form [role=status] i,#maintenance-status-label i{display:none}
+#tab-sec-settings .cd-gat{display:grid;place-items:center;width:50px;height:44px;position:relative;flex:none;cursor:pointer}
+#tab-sec-settings .cd-gat input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.cd-gat span{width:48px;height:27px;background:#aebccf;border-radius:24px;pointer-events:none;transition:background .2s}
+.cd-gat span:before{content:"";display:block;width:21px;height:21px;margin:3px;background:white;border-radius:50%;box-shadow:0 1px 3px #12274028;transition:transform .2s}
+.cd-gat input:checked+span{background:#079577}
+.cd-maint input:checked+span{background:#d25622}
+.cd-gat input:checked+span:before{transform:translateX(21px)}
+.cd-gat input:focus-visible+span{outline:3px solid #2965df;outline-offset:3px}
+.cd-gat input:disabled+span{opacity:.55}
+.cd-service{margin-top:18px}
+.cd-service>label{display:block;font-size:14px;font-weight:650;margin:17px 0 7px}
+#setting-imagekit-auth-url{min-width:0;flex:1;border:1px solid #d6dfef;border-radius:10px;background:#f8faff;color:#314565;padding:11px 12px;font-size:15px}
+#tab-sec-settings .cd-save{color:white;background:#235dda}
+#tab-sec-settings .cd-clear,#own-method{font-size:14px;color:#b3274c;font-weight:650;min-height:40px}
+#own-method{color:#2457bc}
+.cd-db{border-top:1px solid #e3e8ef;padding-top:19px;margin-top:16px}
+#connection-status:empty{display:none}
+#cd-preview{width:min(96vw,780px);max-width:96vw;background:white;padding:12px;margin:auto;border-radius:16px;border:none}
+#cd-preview::backdrop{background:#13244588}
+#cd-preview iframe{width:100%;height:73vh;margin-top:8px;border:0;border-radius:12px;pointer-events:none}
+@container cai-dat (max-width:790px){
+ .cd-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .cd-service{margin-top:12px}
+ .cd-card{padding:16px}
+ #tab-sec-settings h3{font-size:16px}
+ .cd-card p{font-size:13px}
+ .cd-form{font-size:14px}
+}
+@container cai-dat (max-width:510px){
+ .cd-db,.cd-url{flex-direction:column;align-items:stretch}
+ .cd-form{grid-template-columns:1fr auto;gap:1px 6px;padding:10px 0}
+ .cd-form label{grid-column:2;grid-row:1/3}
+ .cd-card h3{gap:8px}
+ #tab-sec-settings .cd-maint>.cd-btn{width:100%}
+ #setting-imagekit-auth-url{font-size:16px}
+}

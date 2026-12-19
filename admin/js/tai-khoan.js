@@ -51,18 +51,28 @@ function registeredMail(seed){
  return new TextDecoder().decode(Uint8Array.from(atob(seed.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 }
 
-function clearOwn(){
- prepared=null;ownForm.reset();
- for(const k of ['current','pin','repeat','link','backup'])v19id('own-'+k).value='';
- v19id('own-backup').type='password';
- v19id('own-first').hidden=false;v19id('own-second').hidden=true;
- for(const el of ownForm.querySelectorAll('#own-first input'))el.disabled=false;
- v19id('own-submit').textContent='Tiếp tục';v19id('own-alert').textContent='';
+function clearOwn(){ownForm.reset();v19id('own-alert').textContent=''}
+
+// Địa chỉ được cố định trong tệp cấu hình. Không lấy URL từ tham số, biểu mẫu hoặc localStorage.
+async function pinAPI(action,data={}){
+ const url=String(window.VH_PIN_WORKER||'').trim().replace(/\/+$/,'');
+ const error=vh35=>Object.assign(new Error(vh35),{vh35});
+ if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(url))throw error('Chưa cài địa chỉ Worker trong admin/pin-config.js. Có thể dùng email dự phòng.');
+ const headers={'Content-Type':'application/json'};
+ if(action!=='login')headers.Authorization='Bearer '+await firebase.auth().currentUser.getIdToken();
+ const messages={LIMIT:'Tạm giới hạn đăng nhập. Thử lại sau hoặc dùng email dự phòng.',PIN:'PIN chưa đúng hoặc chưa được đặt. Hãy kiểm tra với Super Admin.',DUPLICATE:'Mã đã được dùng. Hãy chọn mã khác.',WEAK:'Mã quá dễ đoán.',DENIED:'Kiểm tra quyền Super Admin, phiên đăng nhập và tên miền.'};
+ let r,d;
+ try{
+  r=await fetch(url+'/'+action,{method:'POST',headers,body:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000)});
+  d=await r.json();
+ }catch{throw error('Không kết nối được Worker PIN. Kiểm tra mạng, địa chỉ và tên miền cho phép.')}
+ if(!r.ok||!(action==='login'?d.token:d.ok))throw Object.assign(error(messages[d.code]||'Kiểm tra cấu hình Worker PIN và D1.'),{reason:d.code});
+ return d;
 }
 
 function showLogin(mode){
  loginMode=mode;
- const mail=v19id('login-mail'),p=v19id('login-pass'),pin=mode==='pin';
+ const mail=v19id('login-mail'),p=v19id('login-pass'),pin=mode!=='mail';
  mail.disabled=mode!=='mail';
  for(const id of ['mail-box','reset-pass'])v19id(id).hidden=mail.disabled;
  v19id('change-login').textContent=mail.disabled?'Đăng nhập dự phòng bằng email':'Quay lại nhập PIN';
@@ -71,14 +81,17 @@ function showLogin(mode){
  p.inputMode=pin?'numeric':'text';p.maxLength=pin?6:4096;p.pattern=pin?'[0-9]{6}':'.+';
  p.autocomplete=pin?'off':'current-password';
  v19id('pin-intro').hidden=!pin;
+ v19id('pin-intro').textContent=mode==='legacy'?'Chỉ dùng để chuyển đổi. Nhập PIN V34 rồi bấm Đăng nhập.':'Nhập đủ 6 số để tự đăng nhập trên mọi thiết bị.';
+ v19id('legacy35').hidden=!window.VH_TRANSITION||!device()||!pin;
+ v19id('legacy35').textContent=mode==='legacy'?'Quay lại PIN V35':'Dùng PIN V34 để chuyển đổi';
  authMsg('');
 }
 
 function changeLogin(){showLogin(loginMode==='mail'?'pin':'mail')}
 
 function startPin(){
- showLogin('pin');
- v19id('pin-intro').textContent=initialDevice?'Nhập PIN để kích hoạt tài khoản trên trình duyệt này. Chỉ kích hoạt trên máy riêng.':device()?'Trình duyệt đã kích hoạt.':'Lần đầu sử dụng, hãy mở liên kết riêng do Super Admin gửi.';
+ showLogin(window.VH_TRANSITION&&initialDevice?'legacy':'pin');
+ v19id('legacy35').onclick=()=>showLogin(loginMode==='legacy'?'pin':'legacy');
 }
 
 function renderAdminAccountsTable(){
@@ -97,7 +110,7 @@ function renderAdminAccountsTable(){
    b.textContent=label;b.onclick=fn;td.append(b)
   }
   action('Sửa quyền',()=>openAddAdminModal(uid));
-  if(a.kind==='code')action('Đặt lại PIN',()=>openAddAdminModal(uid,true));
+  action('Đặt lại PIN',()=>openAddAdminModal(uid,true));
   action('Thu hồi',()=>deleteAdminAccount(uid));
  }
 }
@@ -116,7 +129,7 @@ function syncMode(){
    v19id(id).disabled=!issue;v19id(id).required=issue;
  }
  const u=v19id('admin-acc-uid');u.hidden=u.disabled=issue||!!editing;u.required=!u.disabled;
- v19id('issue-save').textContent=issue?(resetting?'Đổi PIN và tạo liên kết mới':'Lưu và tạo liên kết'):'Lưu phân quyền';
+ v19id('issue-save').textContent=issue?(resetting?'Lưu PIN mới':'Lưu và cấp PIN'):'Lưu phân quyền';
 }
 
 function openAddAdminModal(uid='',rotate=false){
@@ -138,29 +151,28 @@ function openAddAdminModal(uid='',rotate=false){
 
 function closeAddAdminModal(){if(!saving){clearPin();v19id('modal-admin-account').classList.add('hidden')}}
 
+// Tài khoản mới dùng UID ngẫu nhiên. Firebase Auth tạo người dùng khi đăng nhập lần đầu.
+// Nếu D1 chưa phản hồi, hồ sơ vẫn hiện để Super Admin thử đặt lại PIN hoặc thu hồi.
 async function issueCode(profile,old=''){
- const seed=newDevice();
- const credentials=await pinCredentials(seed,v19id('set-pin').value);
- const code=location.origin+location.pathname+'#activate='+seed;
- const temp=firebase.initializeApp(firebaseConfig,'vh-issue-'+Date.now());
- const auth=temp.auth();
- try{
-  await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
-  const {user}=await auth.createUserWithEmailAndPassword(...credentials);
-  const change={['vh19_staff/'+user.uid]:{...profile,kind:'code'}};
-  if(old){change['vh19_staff/'+old]=null;change['admin_presence/'+old]=null}
-  try{await database.ref().update(change)}
-  catch(err){await user.delete().catch(()=>{});throw err}
-  v19id('key-title').textContent='Liên kết riêng của '+profile.name;
-  secret.value=code;v19id('copy-secret').textContent='Sao chép';card.showModal();
- }finally{await auth.signOut().catch(()=>{});await temp.delete().catch(()=>{})}
+ const uid=old||'vh35_'+crypto.randomUUID();
+ const ref=database.ref('vh19_staff/'+uid);
+ if(!old)await ref.set({...profile,kind:'code'});
+ try{await pinAPI('set',{uid,pin:v19id('set-pin').value})}
+ catch(err){
+  if(!old){
+   if(['DUPLICATE','WEAK'].includes(err.reason))await ref.remove();
+   else{v19id('modal-admin-account').classList.add('hidden');throw {vh35:'Đã tạo hồ sơ. Chưa xác nhận PIN. Chọn Đặt lại PIN trên dòng vừa tạo.'}}
+  }
+  throw err
+ }
+ if(old)try{await ref.update(profile)}catch{throw {vh35:'PIN đã đổi. Hãy kiểm tra lại quyền trong bảng.'}}
 }
 
 async function manage20(fn){
  if(saving||currentAdminRole!=='super')return;
  saving=true;v19id('issue-save').disabled=true;
  try{await fn();v19id('modal-admin-account').classList.add('hidden');showToast('Đã cập nhật quyền quản trị.')}
- catch(err){showToast('Thao tác chưa hoàn tất. Kiểm tra quy tắc Firebase, Email/Password và kết nối. '+(err.code||''),true)}
+ catch(err){showToast(err.vh35||'Thao tác chưa hoàn tất. Kiểm tra quy tắc Firebase, Email/Password và kết nối. '+(err.code||''),true)}
  finally{clearPin();saving=false;v19id('issue-save').disabled=false}
 }
 
@@ -176,19 +188,24 @@ function saveAdminAccount(e){
  if(!Object.values(access).some(Boolean))return showToast('Hãy chọn ít nhất một danh mục.',true);
  const a={name,role,access,records:access.phattuc};
  if(editing&&adminAccountsData[uid]?.kind==='code')a.kind='code';
- if(!confirm((resetting?'Liên kết và quyền đăng nhập cũ sẽ bị thu hồi. '+name+' sẽ có UID mới.\n':'')+name+' • '+roles20[role]+'\n'+(role==='super'?'Toàn quyền quản trị, bao gồm phân quyền':sections.filter(t=>access[t]).map(t=>TAB_LABELS[t]).join(', '))+(a.records?'\nBao gồm thông tin cá nhân trên phiếu.':'')+'\nXác nhận lưu?'))return;
+ if(!confirm((resetting?'Đặt PIN V35 cho tài khoản hiện tại.\n':'')+name+' • '+roles20[role]+'\n'+(role==='super'?'Toàn quyền quản trị, bao gồm phân quyền':sections.filter(t=>access[t]).map(t=>TAB_LABELS[t]).join(', '))+(a.records?'\nBao gồm thông tin cá nhân trên phiếu.':'')+'\nXác nhận lưu?'))return;
  return manage20(()=>issue?issueCode(a,editing):database.ref('vh19_staff/'+uid).set(a))
 }
 
 function deleteAdminAccount(uid){
- if(uid!==account.uid&&confirm('Thu hồi quyền quản trị của '+adminAccountsData[uid].name+'?'))return manage20(()=>database.ref().update({['vh19_staff/'+uid]:null,['admin_presence/'+uid]:null}))
+ if(uid===account.uid||!confirm('Thu hồi quyền quản trị của '+adminAccountsData[uid].name+'?'))return;
+ return manage20(async()=>{
+  await pinAPI('remove',{uid});
+  await database.ref().update({['vh19_staff/'+uid]:null,['admin_presence/'+uid]:null})
+ })
 }
 
 async function testCloudConnection() {
             const statusEl = document.getElementById('connection-status');
             if (statusEl) statusEl.textContent = "Đang kiểm tra kết nối...";
             try {
-                await database.ref('.info/connected').once('value');
+                const result=await database.ref('.info/connected').once('value');
+                if(result.val()!==true)throw new Error('Chưa kết nối với Firebase.');
                 if (statusEl) {
                     statusEl.textContent = "Kết nối Firebase Realtime Database thành công!";
                     statusEl.className = "text-xs font-bold text-emerald-600";

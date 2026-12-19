@@ -20,6 +20,7 @@
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="pin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
@@ -33,6 +34,8 @@
 <link rel="stylesheet" href="css/nut-tin.css" id="vh-news-mobile-actions">
 <link rel="stylesheet" href="css/giao-dien.css">
 <link rel="stylesheet" href="css/danh-sach.css">
+<link rel="stylesheet" href="css/the-va-lich.css">
+<link rel="stylesheet" href="css/cai-dat.css">
 </head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -104,7 +107,7 @@
 <input id="login-pass" type="password" placeholder="Nhập mã PIN 6 số" autocomplete="off" inputmode="numeric" required>
 <p id="login-msg" role="status" aria-live="polite"></p>
 <button id="login-submit" type="submit" disabled>Đăng nhập</button>
-<button id="reset-pass" type="button" hidden onclick="resetVHPassword()">Quên mật khẩu?</button><button type="button" id="change-login" onclick="changeLogin()">Đăng nhập dự phòng bằng email</button>
+<button id="reset-pass" type="button" hidden onclick="resetVHPassword()">Quên mật khẩu?</button><button id="legacy35" type="button" hidden>Chuyển từ PIN V34</button><button type="button" id="change-login" onclick="changeLogin()">Đăng nhập dự phòng bằng email</button>
 </form>
 </div>
 
@@ -270,7 +273,28 @@
                         </button>
                     </div>
                 </div>
-            <div class="av-panels">
+            <!-- V32 • Lịch tính tại máy theo giờ Việt Nam, không truy vấn Firebase -->
+                <div id="lich-viet" role="region" aria-label="Lịch âm dương">
+                  <div class="lv-info">
+                    <h3>Lịch âm dương</h3>
+                    <div aria-live="polite">
+                      <p id="lv-solar"></p>
+                      <p id="lv-lunar"></p>
+                    </div>
+                    <div class="lv-key"><span>Dương lịch</span><span>Âm lịch</span><span>Mùng 1, rằm</span></div>
+                  </div>
+                  <div class="lv-grid">
+                    <div class="lv-bar">
+                      <button id="lv-prev" aria-label="Tháng trước">‹</button>
+                      <strong id="lv-title" aria-live="polite"></strong>
+                      <button id="lv-next" aria-label="Tháng sau">›</button>
+                      <button id="lv-today">Hôm nay</button>
+                    </div>
+                    <div class="lv-week"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+                    <div id="lv-days"></div>
+                  </div>
+                </div>
+                <div class="av-panels">
                     <!-- THỐNG KÊ DANH SÁCH PHẬT TỬ ĐĂNG KÝ (BIỂU ĐỒ TRÒN + BẢNG THỐNG KÊ) -->
                     <div id="v19-stats" class="bg-white p-5 sm:p-7 rounded-3xl custom-shadow border border-slate-200/80 flex flex-col justify-between space-y-5">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3 gap-2">
@@ -652,102 +676,44 @@
             </section>
 
             <!-- Quản trị • settings -->
-            <section id="tab-sec-settings" class="hidden space-y-6">
-                <div class="bg-white rounded-3xl p-4 sm:p-6 lg:p-8 custom-shadow border border-slate-200/80 space-y-6">
-                    <h2 class="text-lg sm:text-xl font-serif font-bold text-slate-900 uppercase border-b border-slate-100 pb-4">Cài đặt hệ thống</h2>
-                    
-                    <div class="bg-amber-50/50 p-4 sm:p-6 rounded-2xl border border-amber-200 space-y-4">
-                        <div class="flex items-start sm:items-center justify-between gap-4">
-                            <div>
-                                <h3 class="font-bold text-slate-900 text-sm uppercase flex items-center gap-2">
-                                    <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Bật Chế Độ Bảo Trì
-                                </h3>
-                                <p class="text-xs text-slate-500 mt-1">Khi bật, khách truy cập các trang công khai trên tên miền chính thức sẽ tự động chuyển hướng đến <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-amber-900">bao-tri.html</code>.</p>
-                            </div>
-                            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-                                <input type="checkbox" id="maintenance-toggle" onchange="toggleMaintenanceMode(this.checked)" class="sr-only peer">
-                                <div class="w-14 h-7 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-rose-600"></div>
-                            </label>
-                        </div>
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-amber-200/60">
-                            <p id="maintenance-status-label" class="text-xs font-bold text-slate-600">Trạng thái: Đang tải...</p>
-                            <a href="../bao-tri.html" target="_blank" class="w-full sm:w-auto justify-center px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-                                <i class="fa-solid fa-eye"></i> Xem trước trang bao-tri.html
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- 3 NÚT ĐÓNG / MỞ FORM ĐĂNG KÝ TRÊN TRANG CHỦ -->
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                        <div class="border-b border-slate-100 pb-3">
-                            <h3 class="font-bold text-slate-900 text-sm uppercase flex items-center gap-2">
-                                <i class="fa-solid fa-file-pen text-rose-600"></i> Đóng / Mở Form Đăng Ký Trên Trang Chủ
-                            </h3>
-                            <p class="text-xs text-slate-500 mt-1">Khi bật nút gạt, Phật tử mới có thể bấm đăng ký trên trang chủ. Khi tắt nút gạt, form sẽ đóng và thông báo tạm ngưng nhận đăng ký.</p>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-                            <!-- Form Cầu Siêu -->
-                            <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 flex items-center justify-between gap-3">
-                                <div>
-                                    <div class="font-bold text-amber-950 text-xs uppercase flex items-center gap-1.5">
-                                        <i class="fa-solid fa-dove text-amber-700"></i> Form Cầu Siêu
-                                    </div>
-                                    <div id="form-status-causieu" class="text-[11px] font-bold text-slate-500 mt-1">Đang tải...</div>
-                                </div>
-                                <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-                                    <input type="checkbox" id="toggle-form-causieu" onchange="toggleRegistrationForm('causieu', this.checked)" class="sr-only peer">
-                                    <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
-                                </label>
-                            </div>
-
-                            <!-- Form Cầu An -->
-                            <div class="p-4 rounded-2xl border border-sky-200 bg-sky-50/40 flex items-center justify-between gap-3">
-                                <div>
-                                    <div class="font-bold text-sky-950 text-xs uppercase flex items-center gap-1.5">
-                                        <i class="fa-solid fa-hands-praying text-sky-700"></i> Form Cầu An
-                                    </div>
-                                    <div id="form-status-cauan" class="text-[11px] font-bold text-slate-500 mt-1">Đang tải...</div>
-                                </div>
-                                <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-                                    <input type="checkbox" id="toggle-form-cauan" onchange="toggleRegistrationForm('cauan', this.checked)" class="sr-only peer">
-                                    <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
-                                </label>
-                            </div>
-
-                            <!-- Form Quy Y -->
-                            <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 flex items-center justify-between gap-3">
-                                <div>
-                                    <div class="font-bold text-emerald-950 text-xs uppercase flex items-center gap-1.5">
-                                        <i class="fa-solid fa-dharmachakra text-emerald-700"></i> Form Quy Y
-                                    </div>
-                                    <div id="form-status-quyy" class="text-[11px] font-bold text-slate-500 mt-1">Đang tải...</div>
-                                </div>
-                                <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-                                    <input type="checkbox" id="toggle-form-quyy" onchange="toggleRegistrationForm('quyy', this.checked)" class="sr-only peer">
-                                    <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4 sm:space-y-5 pt-2">
-                        <label for="setting-imagekit-auth-url" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">ImageKit · Đường dẫn xác thực tải ảnh</label>
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <input type="text" id="setting-imagekit-auth-url" placeholder="https://ten-worker.ten-tai-khoan.workers.dev" autocomplete="off" spellcheck="false" class="min-w-0 flex-1 px-4 py-3.5 border border-slate-300 rounded-2xl bg-slate-50 font-mono text-xs text-slate-700 outline-none focus:ring-2 focus:ring-rose-500 shadow-inner">
-                            <button type="button" onclick="saveImageKitSetting()" class="w-full sm:w-auto px-6 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl text-xs uppercase transition shadow-md shadow-rose-600/20 whitespace-nowrap tracking-wider">Lưu cấu hình</button>
-                        </div>
-                        <p class="text-xs text-slate-500">Dán URL HTTPS của Cloudflare Worker. Cấu hình được lưu trên trình duyệt này. Không nhập khóa riêng ImageKit.</p>
-                        <div>
-                            <button type="button" onclick="clearImageKitSession(); showToast('Đã quên quyền tải ảnh trong tab này.')" class="text-xs font-bold text-rose-700 underline">Quên quyền tải ảnh trong tab này</button>
-                        </div>
-                        <button onclick="testCloudConnection()" class="w-full sm:w-auto py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs uppercase transition shadow-md shadow-rose-600/20 tracking-wider">
-                            Kiểm Tra Kết Nối Realtime Database
-                        </button>
-                        <p id="connection-status" class="text-xs font-bold text-slate-500"></p>
-                    </div>
-                </div>
-            </section>
+            <section id="tab-sec-settings" class="hidden">
+  <!-- V34 • Giữ ID các trường để đồng bộ trạng thái với Firebase. -->
+  <h2>Cài đặt hệ thống</h2>
+  <div class="cd-grid">
+    <div class="cd-card cd-maint">
+      <div class="cd-row"><h3><svg class="vh-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#vh-i-settings"/></svg>Bảo trì website</h3><label class="cd-gat"><input type="checkbox" role="switch" aria-label="Bảo trì website" id="maintenance-toggle" onchange="toggleMaintenanceMode(this.checked)"><span></span></label></div>
+      <p id="maintenance-status-label" role="status">Đang tải…</p>
+      <p>Khi bật, khách truy cập tên miền chính thức sẽ thấy trang bảo trì. Bạn vẫn có thể vào quản trị và xem bằng Live Server.</p>
+      <button class="cd-btn" onclick="document.getElementById('cd-preview').showModal()"><svg class="vh-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#vh-i-eye"/></svg> Xem trước trang bảo trì</button>
+      <dialog id="cd-preview" aria-label="Xem trước trang bảo trì">
+        <div class="cd-row"><strong>Trang bảo trì</strong><button class="cd-btn" onclick="this.closest('dialog').close()">Đóng</button></div>
+        <iframe title="Bản xem trước" sandbox loading="lazy" src="../bao-tri.html"></iframe>
+      </dialog>
+    </div>
+    <div class="cd-card cd-reg">
+      <h3><svg class="vh-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#vh-i-phattuc"/></svg>Đăng ký Phật sự</h3>
+      <p>Bật từng mục để nhận đăng ký trên website.</p>
+      <div class="cd-row cd-form"><strong>Cầu an</strong><div role="status" id="form-status-cauan">Đang tải…</div><label class="cd-gat"><input type="checkbox" role="switch" aria-label="Nhận đăng ký Cầu an" id="toggle-form-cauan" onchange="toggleRegistrationForm('cauan', this.checked)"><span></span></label></div>
+      <div class="cd-row cd-form"><strong>Cầu siêu</strong><div role="status" id="form-status-causieu">Đang tải…</div><label class="cd-gat"><input type="checkbox" role="switch" aria-label="Nhận đăng ký Cầu siêu" id="toggle-form-causieu" onchange="toggleRegistrationForm('causieu', this.checked)"><span></span></label></div>
+      <div class="cd-row cd-form"><strong>Quy y Tam Bảo</strong><div role="status" id="form-status-quyy">Đang tải…</div><label class="cd-gat"><input type="checkbox" role="switch" aria-label="Nhận đăng ký Quy y Tam Bảo" id="toggle-form-quyy" onchange="toggleRegistrationForm('quyy', this.checked)"><span></span></label></div>
+    </div>
+  </div>
+  <!-- Nhóm thiết lập chỉ dành cho Super Admin. Giữ input trong đúng hai lớp bao. -->
+  <div class="cd-card cd-service">
+    <h3><svg class="vh-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#vh-i-videos"/></svg>Tải ảnh qua ImageKit</h3>
+    <label for="setting-imagekit-auth-url">Đường dẫn xác thực Cloudflare Worker</label>
+    <div class="cd-url">
+      <input type="text" id="setting-imagekit-auth-url" placeholder="https://ten-worker.ten-tai-khoan.workers.dev" autocomplete="off" spellcheck="false">
+      <button class="cd-btn cd-save" onclick="saveImageKitSetting()">Lưu cấu hình</button>
+    </div>
+    <p>Chỉ lưu trên trình duyệt này. Dùng địa chỉ HTTPS, không nhập khóa riêng ImageKit.</p>
+    <button class="cd-clear" onclick="clearImageKitSession(); showToast('Đã quên quyền tải ảnh trong tab này.')">Quên quyền tải ảnh trong tab này</button>
+    <div class="cd-row cd-db">
+      <div><h3><svg class="vh-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#vh-i-permissions"/></svg>Firebase Realtime Database</h3><p id="connection-status" role="status"></p></div>
+      <button class="cd-btn" onclick="testCloudConnection()">Kiểm tra kết nối</button>
+    </div>
+  </div>
+</section>
 
         </div>
 
@@ -757,36 +723,29 @@
     </div>
 </main>
 
-<div id="modal-tag-manager" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-6 hidden">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-8 lg:p-10 shadow-2xl border border-slate-200 space-y-5 sm:space-y-6 max-h-[92vh] overflow-y-auto">
-        <div class="flex items-center justify-between pb-3.5 sm:pb-4 border-b border-slate-100 gap-2">
-            <h3 class="text-base sm:text-xl font-bold font-serif text-slate-900 uppercase"><i class="fa-solid fa-tags mr-2 text-amber-500"></i> Quản Lý Thẻ Tag Tin Tức</h3>
-            <button onclick="closeTagManagerModal()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-600 flex items-center justify-center transition flex-shrink-0"><i class="fa-solid fa-xmark text-lg"></i></button>
-        </div>
-        
-        <div class="space-y-5 text-xs sm:text-sm">
-            <form id="add-tag-form" onsubmit="handleAddNewTag(event)" class="bg-amber-50/50 p-4 sm:p-5 rounded-2xl border border-amber-200 space-y-3">
-                <h4 class="font-bold text-slate-800 uppercase text-xs"><i class="fa-solid fa-plus mr-1 text-amber-600"></i> Thêm Thẻ Tag Mới</h4>
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="text" id="new-tag-name" required placeholder="Nhập tên thẻ tag (VD: Khóa tu mùa hè)..." class="flex-1 px-4 py-3 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500 bg-white font-medium text-xs">
-                    <button type="submit" class="px-5 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs uppercase shadow transition whitespace-nowrap">Thêm Tag</button>
-                </div>
-                <p class="text-[11px] text-slate-500 italic">Các thẻ tag được tự động cấp màu sắc</p>
-            </form>
-
-            <div class="space-y-3">
-                <h4 class="font-bold text-slate-700 uppercase text-xs">Danh Sách Thẻ Tag Hiện Có</h4>
-                <div id="tag-list-container" class="max-h-64 overflow-y-auto space-y-2 p-2 border border-slate-200 rounded-2xl bg-slate-50">
-                    <p class="text-xs text-slate-400 text-center py-4">Đang tải thẻ tag...</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flex justify-end pt-4 border-t border-slate-100">
-            <button type="button" onclick="closeTagManagerModal()" class="w-full sm:w-auto px-6 py-3 bg-slate-100 hover:bg-slate-200 rounded-2xl font-bold uppercase text-xs">Đóng</button>
-        </div>
+<!-- V32 • Hộp quản lý thẻ. Dữ liệu và thao tác nằm trong js/the-tin.js -->
+<dialog id="modal-tag-manager" aria-labelledby="tt-title">
+  <div class="tt-box">
+    <div class="tt-top">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#e8efff"/><path d="M11 12h11l10 10-10 10-11-11Z" fill="none" stroke="#265bdb" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="18" r="2" fill="#265bdb"/></svg>
+      <h3 id="tt-title">Thẻ tin tức</h3>
+      <button aria-label="Đóng quản lý thẻ" type="button" onclick="closeTagManagerModal()" autofocus>×</button>
     </div>
-</div>
+    <form id="add-tag-form" onsubmit="handleAddNewTag(event)">
+      <label for="new-tag-name">Tạo thẻ mới</label>
+      <div class="tt-line">
+        <input id="new-tag-name" required placeholder="Ví dụ: Khóa tu mùa hè" autocomplete="off">
+        <button type="submit">＋ Thêm thẻ</button>
+      </div>
+      <p id="tt-note" role="status">Hệ thống tự chọn màu cho thẻ mới.</p>
+    </form>
+    <div class="tt-line tt-search">
+      <strong id="tt-count"></strong>
+      <input type="search" id="tt-filter" aria-label="Tìm tên hoặc mã thẻ" placeholder="Tìm thẻ…" oninput="renderTagManagerList()">
+    </div>
+    <ul id="tag-list-container" aria-label="Danh sách thẻ"></ul>
+  </div>
+</dialog>
 
 <div id="modal-answer-qa" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center hidden">
 <form id="answer-form" role="dialog" aria-modal="true" aria-label="Trả lời câu hỏi" onsubmit="saveAnswerQA(event)">
@@ -1099,31 +1058,16 @@
 <form id="own-form">
 <h2 id="own-title" class="font-bold text-xl">PIN của tôi</h2>
 <p id="own-name"></p>
-<p class="p-3 bg-amber-50 rounded-xl text-amber-900">Bạn sẽ giữ nguyên tài khoản, email và quyền. Khi xác nhận, mật khẩu Firebase cũ và PIN cũ sẽ hết hiệu lực. Mật khẩu hộp thư không thay đổi.</p>
+<p class="p-3 bg-amber-50 rounded-xl text-amber-900">PIN dùng trên mọi thiết bị. Email dự phòng giữ nguyên. Chọn mã riêng, tránh ngày sinh và số điện thoại.</p>
 <div id="own-first">
-<label>Mật khẩu Firebase hiện tại<input type="password" autocomplete="current-password" id="own-current" required></label>
 <label>PIN mới gồm 6 chữ số<input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" id="own-pin" required></label>
 <label>Nhập lại PIN<input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" id="own-repeat" required></label>
 </div>
-<div id="own-second" hidden>
-<p>Lưu mật khẩu dự phòng vào trình quản lý mật khẩu. Bạn có thể dùng nó với email trên để đăng nhập khi mất thiết bị.</p>
-<label>Mật khẩu Firebase mới<input id="own-backup" readonly type="password"></label>
-<button type="button" data-copy="own-backup">Sao chép mật khẩu</button>
-<label>Liên kết kích hoạt cho máy khác<input readonly id="own-link"></label>
-<button type="button" data-copy="own-link">Sao chép liên kết</button>
-<p>Giữ kín liên kết này. Không gửi cho người khác. Trình duyệt hiện tại sẽ được kích hoạt ngay.</p>
-<label><input type="checkbox" id="own-saved"> Tôi đã lưu mật khẩu mới và liên kết ở nơi an toàn.</label>
-</div>
 <p role="alert" id="own-alert" class="text-rose-700"></p>
-<div class="flex justify-end gap-3"><button type="button" id="own-close">Hủy</button><button class="bg-blue-600 text-white" id="own-submit" type="submit">Tiếp tục</button></div>
+<div class="flex justify-end gap-3"><button type="button" id="own-close">Hủy</button><button class="bg-blue-600 text-white" id="own-submit" type="submit">Lưu PIN</button></div>
 </form>
 </dialog>
 <link rel="stylesheet" href="css/thanh-cong-cu.css">
-<dialog id="key-card" aria-labelledby="key-title"><h3 id="key-title" class="text-lg font-bold"></h3>
-<p>Sao chép và lưu liên kết này trước khi đóng. Gửi PIN qua kênh khác. Ai có liên kết cũng có thể thử PIN. Liên kết dùng lại được cho đến khi đổi mã hoặc thu hồi quyền.</p>
-<input readonly id="new-secret" aria-label="Liên kết kích hoạt" onclick="this.select()">
-<div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('key-card').close()">Đóng</button>
-<button id="copy-secret" type="button" class="bg-blue-600 rounded-xl text-white p-3">Sao chép</button></div></dialog>
 <link rel="stylesheet" href="css/soan-thao.css">
 <div id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-msg" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5 border border-rose-100">
@@ -1172,9 +1116,10 @@
 <script src="js/tang-ni.js"></script>
 <script src="js/phat-tu.js"></script>
 <script src="js/menu.js"></script>
-<script src="js/tai-khoan.js"></script>
+<script src="js/tai-khoan.js?v=35"></script>
 <script src="js/danh-sach.js"></script>
-<script src="js/he-thong.js"></script>
+<script src="js/he-thong.js?v=35"></script>
 <script src="js/anh-du-phong.js"></script>
+<script src="../js/lich-viet.js"></script>
 </body>
 </html>

@@ -1,0 +1,87 @@
+/* V32 • Quản lý thẻ. Chỉ cuộn phần danh sách khi có nhiều thẻ. */
+body:has(#modal-tag-manager[open]){overflow:hidden}
+#modal-tag-manager{margin:auto;width:min(620px,96vw);max-width:none;max-height:94dvh;border:0;padding:0;border-radius:21px;color:#182d4e;box-shadow:0 20px 80px #0e24572e;background:#fff}
+#modal-tag-manager::backdrop{background:#15274375;backdrop-filter:blur(4px)}
+.tt-box{padding:24px;display:flex;flex-direction:column;gap:18px;max-height:90vh;max-height:90dvh;overflow:auto}
+.tt-top,.tt-line,#tag-list-container li,.tt-confirm{display:flex;align-items:center;gap:10px}
+.tt-top h3{font-size:21px;font-weight:750}
+.tt-top button{margin-left:auto;background:#f1f5fa;color:#405674;width:40px;height:40px;font-size:24px;border-radius:50%}
+#modal-tag-manager #add-tag-form{background:#f5f8ff;border:1px solid #dfe9ff;border-radius:15px;padding:16px}
+#add-tag-form label,.tt-search strong{font-size:15px;font-weight:700}
+#add-tag-form .tt-line{margin:8px 0}
+#modal-tag-manager .tt-line input{flex:1;min-width:0;box-shadow:none;border:1px solid #dbe3f0;border-radius:11px;height:44px;padding:0 12px;font-size:15px;background:white}
+#modal-tag-manager .tt-line button{background:#255cdb;color:white;border-radius:11px;min-height:44px;padding:0 16px;font-size:14px;font-weight:650}
+#tt-note,#tag-list-container small{font-size:13px;color:#59708e;overflow-wrap:anywhere}
+#tt-note.tt-error{color:#b62040}
+.tt-search{justify-content:space-between}
+#modal-tag-manager .tt-search input{max-width:52%;height:39px}
+#tag-list-container{min-height:80px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0;list-style:none;padding:0 4px}
+#tag-list-container li{padding:13px 0;border-top:1px solid #e8edf5;font-size:14px;flex-wrap:wrap}
+#tag-list-container li>div:first-child{flex:1;min-width:0}
+#tag-list-container strong{display:inline-block;border-radius:9px;font-size:14px;line-height:1.4;padding:5px 10px;border:1px solid;overflow-wrap:anywhere}
+#tag-list-container small{display:block;margin:4px 0 0 3px}
+#tag-list-container span{color:#4e6481;font-weight:600}
+#tag-list-container button{padding:8px 13px;border-radius:10px;background:#eef2f8;font-weight:650;min-height:40px}
+#tag-list-container .tt-delete{background:#fff1f4;color:#b52748}
+#modal-tag-manager button:hover{filter:brightness(.95)}
+.tt-confirm{padding:12px;flex-basis:100%;background:#fff8f9;flex-wrap:wrap;border-radius:12px}
+.tt-confirm p{width:100%;overflow-wrap:anywhere}
+/* Lịch • Ngày dương ở trên, ngày âm ở dưới. */
+#lich-viet{background:white;border-radius:18px;border:1px solid #e2e9f2;display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);box-shadow:0 4px 18px #1c396009;overflow:hidden;color:#182c50}
+.lv-info{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(18px,2.4vw,38px);background:radial-gradient(circle at 105% 0,#d5f1ff,transparent 46%),linear-gradient(135deg,#f1f7ff,#edf1ff)}
+#lich-viet h3{font-size:18px;font-weight:750;color:#224995}
+#lv-solar{font-size:clamp(18px,1.55vw,24px);font-weight:750;text-transform:capitalize}
+#lv-lunar{font-size:16px;font-weight:650;color:#6d47ba;margin-top:4px}
+.lv-key{display:flex;flex-wrap:wrap;gap:8px 14px;color:#41597b;font-size:12px;font-weight:600}
+.lv-key span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1b355d;margin-right:5px}
+.lv-key span:nth-child(2):before{background:#7652af}
+.lv-key span:nth-child(3):before{background:#e08a12}
+.lv-grid{padding:16px 22px;min-width:0}
+.lv-bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#lich-viet .lv-bar button{height:38px;min-width:38px;background:#eff4ff;color:#2556bf;border-radius:10px;font-size:24px;line-height:1}
+#lich-viet #lv-today{font-size:14px;font-weight:700;padding:0 13px;margin-left:auto}
+.lv-bar button:disabled{opacity:.4}
+.lv-week,#lv-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.lv-week{font-size:12px;font-weight:700;color:#5a7192;padding:6px 0}
+.lv-week span:last-child{color:#bb304c}
+#lv-days button{display:grid;place-content:center;font-size:15px;font-weight:700;min-height:44px;border-radius:10px;line-height:1.25;padding:2px;color:#1b355d}
+#lv-days small{font-weight:550;color:#7652af;font-size:12px}
+#lv-days button.lv-mark{background:#fff5dd}
+#lv-days .lv-mark small{color:#955000;font-weight:750}
+#lv-days button:hover,#lich-viet .lv-bar button:hover{background:#e5eeff}
+#lv-days button[aria-current]{box-shadow:inset 0 0 0 2px #3664de}
+#lv-days button[aria-pressed=true]{color:white;background:#285ee0}
+#lv-days button[aria-pressed=true] small{color:white}
+@media(max-width:1000px){
+ #lich-viet{grid-template-columns:minmax(0,1fr)}
+ .lv-info{padding:15px;gap:8px}
+ .lv-grid{padding:12px}
+ #lv-solar{font-size:16px}
+ #lv-lunar{font-size:14px}
+ .lv-key{gap:5px 10px}
+}
+@media(max-width:560px){
+ .tt-box{padding:15px;gap:12px}
+ #modal-tag-manager #add-tag-form{padding:11px}
+ #modal-tag-manager .tt-line input{font-size:16px;padding:0 8px}
+ #modal-tag-manager .tt-line button{padding:0 9px;font-size:13px}
+ #tag-list-container button{min-height:44px}
+ .lv-grid{padding:10px 6px}
+ .lv-bar{gap:6px;font-size:14px}
+ #lich-viet #lv-today{padding:0 8px;font-size:13px}
+ .lv-week,#lv-days{gap:2px}
+ #lv-days small{font-size:11px}
+ .lv-key{font-size:11px}
+}
+/* Lễ Phật giáo • Giữ chấm hồng khi chọn ngày và giữ số âm màu vàng khi trùng rằm. */
+#lich-viet .lv-key .lv-festival-key:before{background:#cc2461}
+#lv-days button.lv-festival{position:relative;background:#ffe6f0;color:#9f164d}
+#lv-days .lv-festival:after{content:"";position:absolute;right:8%;top:5px;width:6px;height:6px;background:#cc2461;border-radius:50%}
+#lv-days button.lv-festival:hover{background:#ffcede}
+#lv-days button.lv-festival[aria-pressed=true]{background:#af174f;color:white}
+#lv-days .lv-festival[aria-pressed=true]:after{background:#ffcbda}
+#lv-event{margin-top:12px;padding:10px 12px;background:#ffebf2;border-left:3px solid #d42f69;color:#9d174b;border-radius:8px;font-size:15px;font-weight:700;line-height:1.5}
+@media(max-width:560px){
+ #lv-event{font-size:14px;margin-top:7px;padding:7px 9px}
+ #lv-days .lv-festival:after{width:5px;height:5px;right:2px;top:3px}
+}

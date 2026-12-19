@@ -1,0 +1,65 @@
+/* Lịch công khai • Dùng màu và phông chữ chung của trang chủ. */
+#lich-phat-giao{padding-bottom:clamp(45px,6vw,92px)}
+#lich-viet{display:grid;grid-template-columns:35% minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 9px 32px #52251709}
+.lv-info{padding:clamp(22px,3vw,42px);padding-bottom:112px;position:relative;isolation:isolate;background:linear-gradient(145deg,#551e26,#883638);color:#fff8eb}
+.lv-mountains{position:absolute;bottom:0;left:0;width:100%;height:100px;z-index:-1}
+.lv-info .kicker{color:#ffda9b}
+.lv-info h2{color:white;font-size:clamp(26px,2.7vw,36px);margin-top:4px}
+.lv-date{margin:20px 0 16px;border-top:1px solid #ffffff40;padding-top:20px}
+#lv-solar{font-weight:700;text-transform:capitalize;font-size:18px}
+#lv-lunar{color:#ffdb98;font:600 20px/1.5 var(--serif);margin-top:3px}
+#lv-event{margin-top:14px;color:white;font-size:16px;line-height:1.45;font-weight:700}
+#lv-event:not(.lv-hint):before{content:'✦';color:#ffcf80;margin-right:8px}
+#lv-event.lv-hint{font-size:14px;font-weight:500;color:#ffe6d8}
+.lv-grid{align-self:center;min-width:0;padding:24px clamp(18px,3vw,42px)}
+.lv-bar,.lv-key{display:flex;align-items:center;gap:12px}
+.lv-key{font-size:13px;flex-wrap:wrap;gap:6px 16px}
+.lv-key span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:white;margin-right:6px}
+.lv-key span:nth-child(2):before{background:#d3bdf7}
+.lv-key span:nth-child(3):before{background:#ffc661}
+.lv-key span:last-child:before{background:#ff8ab0}
+.lv-bar strong{font:600 20px/1.3 var(--serif);color:var(--deep)}
+.lv-bar button{min-width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font:24px/1 Arial;color:var(--wine)}
+#lv-today{margin-left:auto;background:var(--cream);font-family:inherit;font-size:15px;font-weight:700;padding:0 16px;border-radius:12px}
+.lv-week,#lv-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.lv-week{font-size:14px;font-weight:700;color:var(--soft);padding:14px 0 9px}
+.lv-week span:last-child{color:#a53341}
+#lv-days button{display:grid;place-content:center;min-height:51px;border-radius:12px;font-weight:700;line-height:1.3;font-size:17px;position:relative;transition:background .15s}
+#lv-days small{font-size:13px;color:#785596;font-weight:600}
+#lv-days .lv-mark{background:#fff1d4}
+#lv-days .lv-mark small{color:#925209}
+#lv-days .lv-festival{background:#ffe3ee;color:#9d174e}
+#lv-days .lv-festival:after{content:"";position:absolute;right:9%;top:6px;background:#d42b65;border-radius:50%;width:6px;height:6px}
+#lv-days button[aria-current]{box-shadow:inset 0 0 0 2px var(--wine)}
+#lv-days button:hover,.lv-bar button:hover{background:#f5ebdf}
+#lv-days button[aria-pressed=true]{background:var(--wine);color:white}
+#lv-days button[aria-pressed=true] small{color:#ffe4bb}
+#lv-days .lv-festival[aria-pressed=true]:after{background:#ffacc9}
+@media(max-width:930px){
+ #lich-viet{grid-template-columns:100%}
+ .lv-info{padding:19px 22px}
+ .lv-info h2{font-size:24px}
+ .lv-info .kicker{display:none}
+ .lv-mountains{width:40%;left:auto;right:0;mask-image:linear-gradient(90deg,transparent,black);opacity:.48}
+ .lv-date{margin:6px 0 10px;border:none;padding:0}
+ #lv-solar,#lv-lunar{font-size:16px}
+ #lv-event{margin-top:6px;font-size:15px}
+ .lv-grid{padding:16px}
+}
+@media(max-width:550px){
+ #lich-phat-giao{width:calc(100% - 24px)}
+ .lv-info{padding:14px 16px}
+ .lv-info h2{font-size:21px}
+ .lv-key{font-size:12px;gap:3px 10px}
+ .lv-mountains{display:none}
+ .lv-grid{padding:12px 6px}
+ .lv-bar{gap:5px;padding-inline:3px}
+ .lv-bar strong{font-size:15px}
+ .lv-bar button{min-width:38px;height:40px}
+ #lv-today{font-size:13px;padding-inline:9px}
+ .lv-week,#lv-days{gap:2px}
+ .lv-week{font-size:13px;padding:8px 0}
+ #lv-days button{min-height:46px;font-size:15px;border-radius:9px}
+ #lv-days small{font-size:12px}
+ #lv-days .lv-festival:after{width:5px;height:5px;top:4px;right:3px}
+}
