@@ -1,0 +1,34 @@
+/* Trang bảo trì dùng phông hệ thống để nội dung hiện ngay cả khi mạng chậm. */
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  padding:clamp(14px,4vw,40px);text-align:center;color:#544038;
+  background:radial-gradient(ellipse at 50% 12%,#ffedcc,transparent 66%),#faf6ef;
+  font:1rem/1.7 system-ui,sans-serif
+}
+main{
+  width:min(100%,620px);background:#fffefa;border-radius:24px;overflow:hidden;
+  border:1px solid #eadac3;box-shadow:0 20px 56px #63350812
+}
+.hoa-dang{height:clamp(140px,25vh,214px);background:#592326 url('../images/hoadang2.jpg') center 52%/cover}
+img{display:block;background:white;border:5px solid white;border-radius:50%;margin:-39px auto 12px;box-shadow:0 3px 14px #62271520}
+p{margin:0;text-wrap:pretty}
+.ten-chua{font:700 1.25rem/1.4 Georgia,serif;color:#812e30}
+.noi-dung{max-width:480px;margin:auto;padding:18px 26px 28px}
+h1{color:#502024;font:700 clamp(1.5rem,4.4vw,2rem)/1.3 Georgia,serif;margin:0 0 12px;text-wrap:balance}
+a{
+  display:inline-flex;gap:9px;align-items:center;margin-top:23px;padding:11px 20px;
+  min-height:46px;border-radius:12px;font-size:.9375rem;font-weight:600;
+  color:white;background:#812e30;text-decoration:none;transition:background .18s
+}
+a:hover{background:#612024}
+a:focus-visible{outline:3px solid #cc8633;outline-offset:4px}
+footer{background:#fdf6ea;border-top:1px solid #f2e5d3;padding:18px 10px;color:#804825;font: .9375rem/1.55 Georgia,serif;text-wrap:balance}
+footer svg{display:block;margin:0 auto 6px;color:#ae7333}
+/* Điện thoại nhỏ • Giữ chữ nội dung 15px ở mức thu phóng mặc định. */
+@media(max-width:480px){
+  .noi-dung{padding:14px 16px 22px;font-size:.9375rem}
+  .ten-chua{font-size:1.125rem}
+  footer{font-size:.875rem;padding:12px 8px}
+  .hoa-dang{height:clamp(112px,21svh,164px)}
+}

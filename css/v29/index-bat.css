@@ -1,0 +1,15 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • index-bat. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+#header-container #site-menu[open] #mobile-links a { animation:vh-link-in .34s cubic-bezier(.2,.65,.3,1) backwards; animation-delay:calc(40ms + var(--link-order,0)*38ms) }
+    @keyframes vh-link-in { from { opacity:0; transform:translateX(16px) } }
+
+
+    @keyframes vh-arrive { from { opacity:0; transform:translateY(23px) } to { opacity:1; transform:none } }
+    @keyframes vh-breathe { from {scale:1.04} to {scale:1.12} }
+    @keyframes vh-open { from {opacity:.3; transform:scale(.985) translateY(15px)} }
+    .hero-text>* { animation:vh-arrive .84s var(--glide) both }
+    .hero-text h1 { animation-delay:.09s }
+    .hero-text .welcome { animation-delay:.18s }
+    .hero-text .hero-actions { animation-delay:.26s }
+    .hero .scene { animation:vh-breathe 11s ease-in-out infinite alternate }
+    .hero.still .scene { animation-play-state:paused }
+    .form-box[open],#closedFormModal[open] { animation:vh-open .3s var(--glide) }

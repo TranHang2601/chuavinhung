@@ -1,0 +1,24 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • bao-tri. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 50%, #FCD34D 100%);
+            color: #451A03;
+            overflow-x: hidden;
+        }
+        .lotus-glow {
+            filter: drop-shadow(0 0 15px rgba(180, 83, 9, 0.3));
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            box-shadow: 0 20px 40px rgba(120, 53, 15, 0.1);
+        }
+        @media (prefers-reduced-motion: reduce) { .floating, .animate-pulse { animation:none!important } }

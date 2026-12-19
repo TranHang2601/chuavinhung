@@ -1,0 +1,15 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • nut-tin. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+@media (max-width:639px) {
+  #vh-page #news-table-body tr {column-gap:6px}
+  #vh-page #news-table-body tr td:nth-child(6) {grid-column:1}
+  #vh-page #news-table-body tr td:nth-child(7) {grid-column:2}
+  #vh-page #news-table-body tr td:nth-child(7)>div {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px
+  }
+  #vh-page #news-table-body tr td:nth-child(6)>span,
+  #vh-page #news-table-body tr td:nth-child(7) button {
+    display:flex;align-items:center;justify-content:center;
+    min-width:0;width:100%;min-height:44px;padding:6px 2px;
+    font-size:13px;line-height:1.35;white-space:nowrap;border-radius:11px
+  }
+}

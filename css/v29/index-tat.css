@@ -1,0 +1,18 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • index-tat. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+:is(#header-container,#footer-container) *,:is(#header-container,#footer-container) *::before,:is(#header-container,#footer-container) *::after { scroll-behavior:auto!important; animation:none!important; transition:none!important }
+
+
+    #header-container .brand:hover :is(.seal,img),#header-container .main-cta:hover,
+    #footer-container #social-links a:hover,#footer-container .copyright a:hover span,
+    #footer-container #footer-links a:hover { transform:none }
+
+
+    *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important }
+
+
+    .hero .btn:hover,.story>a:hover,.video-list .talk:hover,.round:hover,.talk:hover .play,.reg:hover .emblem,.reg:hover .icon,
+    .inset:hover img,.talk:hover img,.story>a:hover img,.reg:hover .reg-info strong,.text-link:hover svg { transform:none!important }
+
+
+    .hero .scene { opacity:0 }
+    .hero .scene.ready { opacity:1 }

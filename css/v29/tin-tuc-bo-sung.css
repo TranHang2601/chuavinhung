@@ -1,0 +1,23 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • tin-tuc-bo-sung. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+#filters {
+    position:sticky; top:var(--vh-bar-height,var(--bar)); z-index:24;
+    background:#fffefa; box-shadow:0 5px 9px -10px #48252899;
+}
+.item-meta .label {border:1px solid transparent;max-width:100%;overflow-wrap:anywhere}
+#sub-tags {position:relative;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;
+    scrollbar-color:#cbb49c transparent;padding:12px 4px;gap:10px;border-bottom:1px solid var(--line)}
+#sub-tags .tag {flex:none;max-width:100%;padding:7px 15px;min-height:40px}
+#sub-tags .tag[data-tag]:not([data-tag=""])[aria-pressed=true] {box-shadow:0 0 0 2px currentColor;font-weight:800}
+#sub-tags .tag:focus-visible {outline-offset:1px}
+#sub-tags .tag:hover {text-decoration:underline;text-underline-offset:3px}
+html[data-vh-public] {scroll-padding-top:calc(var(--vh-bar-height,var(--bar)) + var(--filter-height,0px) + 12px)}
+@media(max-width:700px){
+    #filters .filter-row{padding-top:10px;gap:2px}
+    #filters .sections{min-height:46px}
+    #sub-tags{padding-block:8px}
+}
+@media(max-height:460px){
+    #filters .filter-row{min-height:52px;padding-top:3px;gap:1px}
+    #filters .sections{min-height:40px}
+    #filters .search :is(input,button){height:36px}
+}

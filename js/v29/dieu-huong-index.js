@@ -1,29 +1,30 @@
-// Điều hướng và thông tin liên hệ dùng chung. Chỉ đọc dữ liệu công khai.
+/* Chùa Vĩnh Hưng • Menu và chân trang của index. Liên kết hiện hành được đánh dấu theo trang. */
+// Điều hướng và chân trang có sẵn trong trang chủ, cập nhật từ các mục công khai của Admin.
 (() => {
     'use strict';
     const databaseURL = 'https://chuavinhhung-web-default-rtdb.asia-southeast1.firebasedatabase.app';
 
     // Giới hạn cả thời gian tải phần thân, kể cả khi trình duyệt đã nhận HTTP 200.
-    async function request(url, format, timeout = 6500) {
+    // Gửi yêu cầu dữ liệu. Kiểm tra phản hồi trước khi cập nhật màn hình.
+    async function request(url, timeout = 6500) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeout);
         try {
             const response = await fetch(url, {
                 signal: controller.signal,
-                cache: 'no-cache',
-                ...(format === 'text' ? { mode: 'same-origin' } : {})
+                cache: 'no-cache'
             });
             if (!response.ok) {
                 throw Object.assign(new Error('HTTP ' + response.status), { status: response.status });
             }
-            return await response[format]();
+            return await response.json();
         } finally {
             clearTimeout(timer);
         }
     }
 
     async function readMenuNode(name) {
-        const data = await request(databaseURL + '/' + name + '.json', 'json');
+        const data = await request(databaseURL + '/' + name + '.json');
         if (data == null) return null;
         if (typeof data !== 'object' || typeof data.error === 'string') {
             throw new Error('Dữ liệu menu không hợp lệ.');
@@ -47,40 +48,7 @@
         }
     }
 
-    const readPublic = path => request(databaseURL + '/' + path + '.json','json');
-    const scriptUrl = document.currentScript?.src;
-    const base = scriptUrl ? new URL('../',scriptUrl) : new URL('.',document.baseURI);
-    const nested = base.href !== new URL('.',document.baseURI).href;
-    function projectPath(path) {
-        if (path.startsWith('#')) {
-            if (!home && /^#(?:dang-ky|gioi-thieu|phat-phap|tin-tuc)$/.test(path) && !byId(path.slice(1))) path='index.html'+path;
-            else return path;
-        }
-        return nested ? new URL(path,base).href : path;
-    }
-    async function getFragment(path,part) {
-        try {
-            const raw = await request(new URL(path,base),'text',5000);
-            if (/<!doctype|<html[\s>]|<body[\s>]/i.test(raw)) return null;
-            const fragment=make('template');
-            fragment.innerHTML=raw;
-            if (!fragment.content.querySelector('[data-vh-part="' + part + '"]') ||
-                fragment.content.querySelector('script,iframe,object,embed,base')) return null;
-            if (nested) {
-                for(const node of fragment.content.querySelectorAll('img[src]')) {
-                    node.setAttribute('src',projectPath(node.getAttribute('src')));
-                }
-                for(const node of fragment.content.querySelectorAll('a[href]')) {
-                    node.setAttribute('href',projectPath(node.getAttribute('href')));
-                }
-            }
-            return fragment.content;
-        } catch {
-            return null;
-        }
-    }
-    window.VHMain = { readMenu, readPublic };
-
+    const readPublic = path => request(databaseURL + '/' + path + '.json');
     const byId = id => document.getElementById(id);
     const all = (q, parent = document) => [...parent.querySelectorAll(q)];
     const make = (tag, text) => {
@@ -115,13 +83,6 @@
             if (img.complete) ready();
         });
     }
-    if (!document.querySelector('link[href*="vh-layout.css"]')) {
-        const sheet=make('link');
-        sheet.rel='stylesheet';
-        sheet.href=projectPath('css/vh-layout.css?v=3');
-        document.head.append(sheet);
-    }
-    const home = document.documentElement.hasAttribute('data-vh-home');
     const known = /^(?:(?:\.\/)?pages\/|\/pages\/)(index|gioi-thieu|tin-tuc|video|lien-he|hoi-dap|chi-tiet-tin-tuc)\.html([?#].*)?$/i;
     function menuRows(data) {
         if (!data || typeof data !== 'object' || !Object.keys(data).length) return null;
@@ -133,7 +94,7 @@
     }
     function anchor(item) {
         const link = make('a',item.title);
-        link.href = projectPath(item.url);
+        link.href = item.url;
         const path = s => s.split('/').pop().replace(/\.html$/i,'') || 'index';
         const current = path(location.pathname);
         if (link.origin === location.origin && (!link.hash || link.hash === location.hash)
@@ -231,7 +192,6 @@
         drawer.addEventListener('click',event => {
             if (event.target === drawer || event.target.closest('a,[data-close]')) close();
         });
-        if (!home) all('a[href="#dang-ky"]',byId('header-container')).forEach(a=>a.href=projectPath('index.html#dang-ky'));
         window.addEventListener('resize',() => {
             if (mq.matches && drawer.open) close();
             requestFit();
@@ -308,7 +268,7 @@
             const address=text(config.address);
             direction.replaceChildren(address?'Chỉ đường':'Liên hệ',glyph('out'));
             direction.href=address ? 'https://www.google.com/maps/dir/?api=1&destination='+
-                encodeURIComponent('Chùa Vĩnh Hưng, '+address) : projectPath('lien-he.html');
+                encodeURIComponent('Chùa Vĩnh Hưng, '+address) : 'lien-he.html';
             if (address) { direction.target='_blank'; direction.rel='noopener noreferrer'; }
             else { direction.removeAttribute('target'); direction.removeAttribute('rel'); }
         }
@@ -317,14 +277,8 @@
         if (!byId('contact-details')) return;
         logo(byId('footer-container'));
         byId('year').textContent=new Date().getFullYear();
-        if (!home) {
-            const top=byId('footer-container').querySelector('a[href="#top"]');
-            if (top) top.addEventListener('click',event=>{ event.preventDefault(); window.scrollTo(0,0); });
-        }
         drawNav();
         populateFooter(footerData);
-        const foot = byId('home-footer');
-        if (foot) document.dispatchEvent(new CustomEvent('vh:footer', {detail:foot}));
     }
     let footerData = {};
     let menuPromise, footerPromise;
@@ -338,38 +292,12 @@
             populateFooter(footerData);
         }).catch(()=>{ footerPromise=null; });
     }
-    // Nạp từng phần độc lập để lỗi ở chân trang không ảnh hưởng đến menu.
-    async function mount(part,init) {
-        const container = byId(part+'-container');
-        if (!container) return;
-        const path='pages/'+part+'.html?v=3';
-        const html = await getFragment(path,part);
-        if (html) container.replaceChildren(html);
-        else if (!container.childElementCount) {
-            const bar=make('div');
-            bar.className=part==='header'?'nav-fallback':'foot-fallback';
-            bar.append(anchor({title:'Trang chủ',url:'index.html'}),document.createTextNode(' · '),anchor({title:'Liên hệ',url:'lien-he.html'}));
-            container.append(bar);
-        }
-        init();
-    }
     function start() {
-        // Khởi tạo một lần cho cả các trang con đang dùng Firebase.
-        if (window.firebase && firebase.apps && !firebase.apps.length) {
-            try { firebase.initializeApp({databaseURL}); } catch {}
-        }
-        if (!byId('header-container') && !byId('footer-container')) return;
-        if (byId('header-container')) setupScroll();
+        setupScroll();
         refresh();
-        mount('header',initHeader);
-        mount('footer',initFooter);
+        initHeader();
+        initFooter();
         window.addEventListener('online',refresh);
     }
-    window.initHeader=initHeader;
-    window.loadHeaderContainer=()=>mount('header',initHeader);
-    window.loadFooterContainer=()=>mount('footer',initFooter);
-    window.loadHeaderDynamicMenus=()=>{menuPromise=null; refresh();return menuPromise;};
-    window.loadFooterDynamicData=()=>{footerPromise=null; refresh();return footerPromise;};
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
-    else start();
+    start();
 })();

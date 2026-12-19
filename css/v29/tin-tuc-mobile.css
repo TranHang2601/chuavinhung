@@ -1,0 +1,14 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • tin-tuc-mobile. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+@media (max-width:767px) {
+#header-container #mobile-links a {font-size:15.5px;min-height:44px}
+#footer-container .contact .brand {font-size:20px}
+#footer-container footer h2 {font-size:18px}
+#footer-container .vh-motto p {font-size:clamp(16px,4.35vw,19px);line-height:1.5}
+
+.news-intro h1 {font-size:clamp(21px,5.85vw,26px);line-height:1.32;text-wrap:balance}
+main .section-title {font-size:19px;line-height:1.36}
+
+main .feature .post-title {font-size:clamp(19px,5.1vw,22px);line-height:1.38}
+main .story:not(.feature) .post-title {font-size:16.5px;line-height:1.42}
+main .section-title {font-size:17px}
+}

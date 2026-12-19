@@ -1,0 +1,71 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • tieu-su. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+body:has(#modal-monk:not(.hidden)),body:has(#vh-review-dialog[open]){overflow:hidden}
+.vh-compose,.vh-profile-fields{min-width:0;min-height:0;background:white;border:1px solid #dbe5f2;border-radius:16px;display:flex;flex-direction:column;color:#213353}
+.vh-comp-head,.vh-save-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:13px 18px;font-size:16px;font-weight:800}
+.vh-comp-head strong{line-height:1.3}
+.vh-comp-head button.vh-review,.vh-profile-tabs button{background:#edf4ff;color:#2156c9;padding:9px 12px;font-size:14px;line-height:1.3;font-weight:750;border-radius:10px;white-space:nowrap}
+.vh-comp-head button.vh-review:hover{background:#deebff}
+.vh-scroll{overflow:auto;max-height:63dvh;min-height:0;scrollbar-width:thin;scrollbar-color:#bbcde5 transparent}
+.vh-tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:3px;background:#f7faff;border-block:1px solid #e3ebf6;padding:8px}
+.vh-tools button[data-op]{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:35px;min-height:35px;padding:6px;color:#344a68;font-size:14px;border-radius:8px;font-weight:800}
+.vh-tools span{width:1px;height:19px;background:#d8e2f2;margin-inline:3px}
+.vh-tools button[data-op=image]{background:#e7f1ff;color:#2158c7}
+.vh-tools button[data-op=facebook]{color:#6732be;background:#efeaff}
+.vh-tools button:hover,.vh-tools button[aria-pressed=true]{color:#164ecc;background:#dfeaff}
+.vh-compose .vh-write,.vh-compose .vh-write[contenteditable]:focus-visible,#vh-review-dialog article{padding:20px 24px;font:400 17px/1.8 "Nunito Sans",Arial,sans-serif;color:#263650;overflow-wrap:anywhere;min-height:235px;outline:none!important;box-shadow:none!important}
+.vh-compose:focus-within{border-color:#83aefa}
+.vh-write:empty::before{content:"Bắt đầu viết nội dung tại đây…";color:#7888a2;pointer-events:none}
+.vh-meter{border-top:1px solid #edf0f5;font-size:13px;color:#586c89;padding:11px 18px}
+#vh-review-dialog{width:min(820px,95vw);margin:auto;background:white;max-height:92dvh;border-radius:18px;overscroll-behavior:contain;overflow:hidden;color:#203657}
+#vh-review-dialog[open]{display:flex;flex-direction:column}
+#vh-review-dialog::backdrop{background:#1325449c;backdrop-filter:blur(4px)}
+#vh-review-dialog .vh-comp-head{border-bottom:1px solid #e4eaf2}
+#vh-review-dialog article{overflow:auto;min-height:0;padding:clamp(18px,4vw,44px);background:#fffefa}
+#vh-review-dialog h1{font:700 clamp(24px,3vw,34px)/1.35 Georgia,serif;color:#551f25;margin-bottom:20px}
+#vh-review-dialog small{color:#99601a;font-weight:800}
+#vh-review-dialog iframe,.vh-write iframe{max-width:100%}
+#modal-monk{padding:2vh 2vw;background:#12203b87}
+.vh-profile-dialog{width:min(1320px,100%);height:95dvh;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#f5f8fd}
+.vh-profile-dialog>div:first-child{padding:12px 20px;background:white}
+#monk-modal-title{font:800 20px/1.3 'Nunito Sans',sans-serif;text-transform:none}
+#monk-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(335px,34%);grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0;flex:1;padding:16px 16px 0}
+#monk-form>*{margin:0}
+#monk-form .vh-compose{grid-area:1/1}
+#monk-form .vh-scroll{flex:1;display:flex;flex-direction:column;max-height:none}
+#monk-bio-editor{flex:1 0 auto}
+#monk-form .vh-profile-fields{grid-area:1/2;padding:18px;overflow:auto;gap:18px;font-size:14px;scrollbar-width:thin}
+#monk-form .vh-profile-fields>div{flex:none}
+#monk-form .vh-profile-fields label{font-weight:750;text-transform:none;color:#30435e;font-size:14px}
+#monk-form input[type=text]{box-shadow:none;padding:11px;font-size:16px}
+#monk-form .vh-profile-fields>div+div>div:nth-child(2){flex-wrap:wrap}
+#monk-form .vh-save-row{grid-column:1/-1;justify-content:flex-end;background:white;border-top:1px solid #dde6f3;margin:0 -16px}
+#monk-form .vh-save-row button{margin:0;min-width:0;padding:12px 20px;text-transform:none;font-size:15px}
+.vh-profile-tabs{display:none}
+#tab-sec-gioithieu .history-stage-item{background:#f5f8fe;border:1px solid #e1e8f3;border-radius:18px}
+#tab-sec-gioithieu .history-stage-item label{font-size:14px;text-transform:none}
+#tab-sec-gioithieu .history-stage-item input{font-size:16px;box-shadow:none}
+@media(max-width:900px){
+ #modal-monk{padding:0}
+ .vh-profile-dialog{height:100dvh;border-radius:0}
+ .vh-profile-dialog>div:first-child{padding:9px 14px}
+ .vh-profile-tabs{display:flex;gap:6px;padding:4px 10px;background:white}
+ .vh-profile-tabs button{flex:1;background:white;color:#54637c}
+ .vh-profile-tabs button[aria-pressed=true]{background:#eaf2ff;color:#2357d1}
+ #monk-form{grid-template-columns:minmax(0,1fr);padding:8px 8px 0;gap:8px}
+ #monk-form .vh-profile-fields{grid-area:1/1;padding:12px}
+ #monk-form.vh-info .vh-compose,#monk-form:not(.vh-info) .vh-profile-fields{display:none}
+ #monk-form .vh-save-row{margin:0 -8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+ #monk-form .vh-save-row button{flex:1}
+ .vh-compose .vh-write,.vh-compose .vh-write[contenteditable]:focus-visible{padding:14px}
+ .vh-tools{padding:5px;gap:2px}
+ .vh-tools span{display:none}
+ .vh-comp-head{font-size:15px;padding:10px 12px}
+ .vh-meter{padding:8px 12px}
+ #tab-sec-gioithieu .history-stage-item{padding:10px}
+}
+@media(max-width:540px){
+ #tab-sec-gioithieu :is(.history-stage-item,#form-about-architecture)>div:has(.vh-compose){padding:6px}
+ .vh-comp-head button.vh-review{padding:9px;font-size:13px}
+ .vh-tools button[data-op]{min-width:36px;min-height:37px}
+}
+@media(max-height:580px),(max-width:365px){.vh-tools{position:static}}

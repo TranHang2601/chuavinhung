@@ -1,0 +1,62 @@
+/* Chùa Vĩnh Hưng • Tùy chỉnh quản trị sau các kiểu mặc định. */
+/* Giao diện chung của 11 mục quản trị. Đổi màu từng mục bằng biến --nhan. */
+#vh-page section {--nhan:#2563df}
+#tab-sec-gioithieu,#tab-sec-phattuc {--nhan:#008573!important}
+#tab-sec-news,#tab-sec-permissions {--nhan:#ce3968!important}
+#tab-sec-videos,#tab-sec-footer {--nhan:#7353ca!important}
+#tab-sec-qa,#tab-sec-monks {--nhan:#b96309!important}
+#vh-page section>.custom-shadow:not(.av-actions){border-radius:18px;box-shadow:0 4px 18px #1c396009;border:1px solid #e2e9f2}
+#vh-page section:not(#tab-sec-overview) h2.font-serif {font-size:clamp(20px,1.65vw,26px);line-height:1.35;text-transform:none;letter-spacing:-.025em}
+#vh-page section:not(#tab-sec-overview) h2.font-serif:before{content:"";display:inline-block;vertical-align:-.09em;width:4px;height:1em;background:var(--nhan);border-radius:4px;margin-right:10px}
+#vh-page section:not(#tab-sec-overview) h2+p{color:#546681;line-height:1.5}
+#vh-page section label:not(.vh-tools label){text-transform:none;letter-spacing:normal;line-height:1.5}
+#vh-page section :is(input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=color]),textarea,select):focus{outline:3px solid #276bea1f;border-color:#4f83ee}
+#vh-page section tbody tr:hover{background-color:#f5f9ff}
+#vh-page section button:focus-visible, #vh-page summary:focus-visible{outline:3px solid #649cf0;outline-offset:2px}
+#vh-page section :is(th,button.uppercase){text-transform:none;letter-spacing:normal}
+#vh-page section th{font-size:13px;color:#415475}
+#vh-page section :is(button,a):active{filter:brightness(.96)}
+/* Hai thẻ nội dung và thanh lưu của trang Giới thiệu */
+#vh-page #tab-sec-gioithieu>.custom-shadow{padding:clamp(14px,2vw,30px)}
+#vh-page #tab-sec-gioithieu>.custom-shadow>div:first-child{border:0;padding:0}
+#vh-page .gt-tabs{display:flex;gap:18px;margin-top:16px;border-bottom:1px solid #dfe6f1}
+#vh-page .gt-tabs .subtab-btn{color:#51627a;background:transparent;box-shadow:none;border-radius:0;border:0;border-bottom:3px solid transparent;letter-spacing:normal;font-size:15px;text-transform:none;min-height:46px;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:7px}
+#vh-page .gt-tabs .subtab-btn.active{border-color:#2563df;color:#1e56ce}
+#vh-page .gt-tabs .subtab-btn:hover{background:#f4f8ff}
+#vh-page #tab-sec-gioithieu [id^=subtab-pane]{padding:0;margin-top:15px}
+#vh-page .gt-save{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#vh-page .gt-save strong{font-size:17px;color:#172e50}
+#vh-page .gt-save button{padding:10px 16px;min-height:42px;border-radius:10px;color:white;background:#245de1;font-size:14px;font-weight:700;box-shadow:0 3px 7px #2159ca20}
+#vh-page .gt-save button:hover{background:#164ac2}
+#vh-page .gt-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+#vh-page .gt-box{padding:18px;min-width:0;background:#f5f9ff;border:1px solid #dce7f6;border-radius:15px}
+#vh-page .gt-box:last-child{background:#f1fbf8;border-color:#d4eee7}
+#vh-page .gt-box h3{color:#2053b4;font-size:16px;font-weight:800;margin:0 0 13px}
+#vh-page .gt-box:last-child h3{color:#007362}
+#vh-page .gt-box label{display:block;margin:12px 0 5px;font-weight:700;font-size:14px;color:#344660}
+#vh-page .gt-box :is(input,textarea){display:block;box-sizing:border-box;width:100%;min-height:44px;height:auto;background:white;color:#172d49;border:1px solid #cfdae8;border-radius:10px;font:inherit;font-size:15px;line-height:1.55;padding:10px 12px;box-shadow:none}
+#vh-page .gt-box textarea{resize:vertical;min-height:94px;field-sizing:content}
+#vh-page .gt-line{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:24px 0 12px}
+#vh-page .gt-line h3{font-size:17px;font-weight:800}
+#vh-page .gt-line button{color:#1f56c4;background:#edf4ff;border-radius:9px;font-weight:700;padding:10px 14px}
+#history-stages-container{counter-reset:moc}
+#vh-page details.history-stage-item{counter-increment:moc;padding:0;background:#fff;border:1px solid #dae4ef;border-radius:13px;margin:10px 0}
+#vh-page .history-stage-item summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px;cursor:pointer;color:#263f62;font-weight:700;overflow-wrap:anywhere}
+.history-stage-item summary::-webkit-details-marker{display:none}
+.history-stage-item summary:before{content:counter(moc,decimal-leading-zero);padding:6px 9px;border-radius:9px;background:#e4edff;color:#2156c9;font-variant-numeric:tabular-nums}
+.history-stage-item summary:after{content:"";width:9px;height:9px;flex:none;margin:0 8px 3px auto;border:solid #567393;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.history-stage-item[open] summary:after{transform:rotate(225deg)}
+.history-stage-item[open] summary,.history-stage-item summary:hover{background:#f5f8ff;border-radius:13px}
+#vh-page .gt-stage{padding:0 15px 15px;min-width:0}
+#vh-page .gt-stage .grid>div{min-width:0}
+#vh-page .gt-remove{display:block;margin-left:auto;color:#bb2446;background:#fff2f5;font-weight:700;padding:9px 14px;border-radius:9px}
+@media(max-width:900px){
+ #vh-page .gt-panels{grid-template-columns:1fr;gap:12px}
+ #vh-page .gt-box{padding:14px}
+ #vh-page .gt-box :is(input,textarea){font-size:16px}
+ #vh-page .gt-tabs{gap:6px}
+ #vh-page .gt-tabs .subtab-btn{font-size:14px;flex:1}
+ #vh-page .gt-stage{padding:0 9px 10px}
+ #vh-page .gt-save strong,#vh-page .gt-line h3{font-size:15px}
+ #vh-page .gt-save button,#vh-page .gt-line button{font-size:13px;min-height:44px;padding:9px 11px}
+}

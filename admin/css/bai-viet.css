@@ -1,0 +1,103 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • bai-viet. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+body:has(#modal-news:not(.hidden)){overflow:hidden}
+#modal-news{background:#12203b87;backdrop-filter:blur(5px);padding:2vh 2vw;align-items:center;justify-content:center}
+#modal-news:not(.hidden){display:flex}
+#modal-news .writer{width:min(1320px,100%);height:95vh;height:95dvh;background:#f4f7fc;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;color:#172743;box-shadow:0 20px 70px #08183842}
+#modal-news .wtop{background:white;border-bottom:1px solid #dfe6f0;display:flex;align-items:center;gap:12px;padding:15px 22px}
+#modal-news .wtop>i{padding:12px;background:#e5eeff;color:#255bea;border-radius:12px}
+#modal-news .wtop h3{flex:1;font:800 20px/1.3 'Nunito Sans',sans-serif}
+#modal-news button{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:9px;font:750 14px/1.25 'Nunito Sans',sans-serif;color:#40526c;padding:8px;min-height:38px;min-width:36px}
+#modal-news button:hover,#modal-news button[aria-pressed=true]{background:#e1ecff;color:#164fd4}
+#modal-news #w-save,#modal-news #w-preview{padding:10px 16px;min-height:42px}
+#modal-news #w-save{background:#225be2;color:white}
+#modal-news #w-preview{border:1px solid #ccd9f3;color:#2258cc}
+#modal-news #w-save:hover{background:#1644bc}
+#modal-news button:disabled{opacity:.55}
+#modal-news #news-form{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px;padding:18px}
+#modal-news :is(.w-page,.w-side,#w-reader){overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cad4e4 transparent}
+#modal-news :is(.w-page,.w-side section,#w-reader article){border-radius:16px;background:white;border:1px solid #e0e7f0}
+#modal-news .w-page{display:flex;flex-direction:column;min-width:0}
+#modal-news .w-title{padding:24px 30px 14px}
+#modal-news label{display:block;font:750 14px/1.5 'Nunito Sans',sans-serif;color:#475976;margin:14px 0 6px}
+#modal-news .w-title label{color:#2259d5;margin:0 0 8px}
+#modal-news #news-title{display:block;border:0;outline:none;resize:none;padding:0;width:100%;font:800 clamp(23px,2.1vw,32px)/1.35 'Nunito Sans',sans-serif;letter-spacing:-.035em;max-height:21dvh;background:white;box-shadow:none}
+#modal-news #w-tools{position:sticky;top:0;z-index:2;background:#f8faff;border-block:1px solid #e3eaf3;padding:8px 15px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#modal-news #w-tools button{min-height:34px;min-width:34px}
+#modal-news #w-tools button[data-op=image]{color:#1758cc;background:#e6efff}
+#modal-news #w-tools button[data-op=facebook]{color:#6441bc;background:#f0eaff}
+#modal-news #w-tools span{width:1px;height:20px;background:#d7dfec;margin-inline:4px}
+#modal-news #wysiwyg-editor{flex:1;padding:24px 30px;min-height:310px;outline:0;scroll-margin-top:110px}
+#modal-news #wysiwyg-editor:empty:before{content:'Bắt đầu viết nội dung tại đây…';color:#8997ac;pointer-events:none}
+#modal-news .w-foot{color:#627590;display:flex;justify-content:space-between;gap:8px;padding:13px 22px;font-size:13px;border-top:1px solid #edf0f5}
+#modal-news .w-side section{padding:19px}
+#modal-news .w-side section+section{margin-top:14px}
+#modal-news h4{font-size:17px;font-weight:800}
+#modal-news h4 i{color:#2563eb;margin-right:6px}
+#modal-news .w-side section+section h4 i{color:#0a9677}
+#modal-news .w-side :is(input:not([type=file]),select),#w-caption{border:1px solid #dae2ec;background:#fafcff;border-radius:10px;width:100%;min-width:0;font-size:15px;padding:10px 12px;color:#192a46;min-height:44px;box-shadow:none}
+#modal-news #imagekit-dropzone{position:relative;padding:18px 5px;text-align:center;border:1px dashed #7cbbaf;background:#effbf7;color:#076b56;border-radius:12px;margin:15px 0 8px;cursor:pointer}
+#dropzone-prompt>*{display:block;font-size:14px}
+#dropzone-prompt i{font-size:24px;margin-bottom:6px}
+#dropzone-prompt small{font-size:12px;color:#466e68}
+#dropzone-loading{position:absolute;inset:0;background:white;overflow:auto;font-size:14px}
+#modal-news .w-url{display:flex;gap:6px}
+#modal-news .w-url button{color:#bf2844;background:#fff1f4}
+#news-preview-img{width:100%;border-radius:10px;margin-top:10px}
+#modal-news .w-prose{font:400 17px/1.8 'Nunito Sans',Arial,sans-serif;overflow-wrap:anywhere;color:#263650}
+.w-prose :is(h2,h3){font:700 1.5em/1.35 Georgia,serif;color:#592325;margin:1em 0 .5em}
+.w-prose h3{font-size:1.22em}
+.w-prose p,.w-prose>div,.w-prose figure,.w-prose :is(ul,ol){margin:0 0 .85em}
+.w-prose ul{list-style:disc}.w-prose ol{list-style:decimal}.w-prose :is(ul,ol){padding-left:1.5em}
+.w-prose blockquote{background:#fff7e9;border-left:4px solid #c28939;border-radius:0 12px 12px 0;color:#663120;padding:16px 22px;font:italic 1.12em/1.65 Georgia,serif;margin:1em 0}
+.w-prose a{color:#225bd1;text-decoration:underline}
+.w-prose img{max-width:100%;margin:10px auto;border-radius:12px;max-height:62vh;object-fit:contain}
+.w-prose figcaption{text-align:center;color:#627084;font:italic 15px/1.6 'Nunito Sans',sans-serif}
+#modal-news #w-reader article{max-width:820px;margin:18px auto;padding:clamp(20px,4vw,58px)}
+#modal-news #w-reader h1{font:700 clamp(26px,3vw,42px)/1.32 Georgia,serif;color:#511c22;margin:12px 0 24px}
+#modal-news .w-tabs,#modal-news.preview #news-form,#modal-news.preview .w-tabs,#modal-news [hidden]{display:none!important}
+#modal-inline-image,#modal-facebook-embed{z-index:70}
+#modal-inline-image button,#modal-facebook-embed button{min-width:0;flex-shrink:1}
+#modal-inline-image>div{overflow:auto;max-height:94dvh}
+@media(max-width:900px){
+ #modal-news{padding:0}
+ #modal-news .writer{height:100dvh;border-radius:0}
+ #modal-news .wtop{padding:9px 10px;gap:6px}
+ #modal-news .wtop h3{font-size:16px}
+ #modal-news .wtop>i,#modal-news .wtop button i:not(.fa-xmark){display:none}
+ #modal-news #w-preview,#modal-news #w-save{font-size:13px;padding:7px 9px;white-space:nowrap}
+ #modal-news .writer:not(.preview) .w-tabs{display:flex!important;background:white;border-bottom:1px solid #dae3ec;padding:5px 10px;gap:6px}
+ #modal-news .w-tabs button{flex:1}
+ #modal-news #news-form{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:7px}
+ #modal-news #news-form:not(.settings) .w-side,#modal-news #news-form.settings .w-page{display:none}
+ #modal-news .w-title,#modal-news #wysiwyg-editor{padding:15px}
+ #modal-news #w-tools{padding:5px;gap:3px}
+ #modal-news #w-tools span{display:none}
+ #modal-news #w-tools button{padding:6px;min-width:36px;min-height:37px}
+ #modal-news .w-foot{padding:10px}
+ #modal-news .w-side :is(input,select){font-size:16px!important}
+}
+@media(max-height:525px){#modal-news #w-tools{position:relative}}
+@media(min-width:1280px){
+ #modal-news #w-tools{padding-inline:10px;gap:2px}
+ #modal-news #w-tools button{min-width:32px;padding:7px}
+ #modal-news #w-tools span{margin-inline:2px}
+}
+#modal-news #news-title:focus-visible,#modal-news #wysiwyg-editor:focus-visible{outline:none!important;box-shadow:none!important}
+#modal-news .w-title:focus-within{box-shadow:inset 3px 0 #4084eb}
+#modal-news .w-page:focus-within{border-color:#aac6ee}
+#modal-news .w-page>*{flex-shrink:0}
+#modal-news #wysiwyg-editor{flex:1 0 auto}
+#modal-news .w-prose iframe{max-width:100%}
+#modal-news .w-prose a[href*="facebook.com/"]{border-radius:9px;background:#eaf4ff;display:inline-block;padding:7px 14px;font-size:14px}
+#modal-news .w-prose .w-old-picture{display:block;max-width:100%}
+#modal-news .w-side{min-width:0}
+#modal-news .w-side input[type=date]{appearance:none}
+#modal-news #news-file-input{display:none!important}
+:is(#wysiwyg-editor,.vh-write) a[data-img-preview]{display:inline-block;max-width:min(100%,320px);padding:2px 10px;border:1px solid #cddfff;color:#215ac9;background:#eff5ff;line-height:1.55;font-size:14px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;cursor:zoom-in;text-underline-offset:3px}
+:is(#wysiwyg-editor,.vh-write) a[data-img-preview]:before{content:"\f03e";font:900 14px 'Font Awesome 6 Free';display:inline-block;margin-right:7px}
+:is(#wysiwyg-editor,.vh-write) a[data-img-preview]:hover{background:#dfebff}
+#w-peek{position:fixed;pointer-events:none;width:min(290px,92vw);z-index:99999;background:white;border:1px solid #d8e3f2;padding:7px;border-radius:14px;box-shadow:0 10px 32px #13274636}
+#w-peek[hidden]{display:none!important}
+#w-peek img{height:min(175px,32dvh);width:100%;object-fit:contain;background:#f3f6fb;border-radius:9px}
+#w-peek div{padding:6px 4px 1px;font-size:13px;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#233650}
+.w-prose .w-caption{display:block;text-align:center;font-style:italic;font-size:15px;color:#526079}

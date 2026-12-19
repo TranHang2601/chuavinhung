@@ -1,11 +1,10 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • dieu-huong-index. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
 /* Kiểu dùng chung cho pages/header.html và pages/footer.html */
 #header-container, #footer-container { font: 16px/1.64 "Nunito Sans",Arial,sans-serif; color:#302626; -webkit-font-smoothing:antialiased }
 #header-container { position:sticky; inset:0 0 auto; z-index:40; min-height:var(--bar); background:#fffdf8 }
 html:not([data-vh-home]) #header-container { position:fixed; width:100% }
 html.vh-menu-open { overflow:hidden; overscroll-behavior:none }
 #header-container .bar,#header-container .menu-panel {color:#302626}
-#header-container .nav-fallback { display:flex; align-items:center; justify-content:space-between; min-height:var(--bar); padding:0 5%; gap:10px }
-#footer-container .foot-fallback {padding:30px;text-align:center; background:#4c1a1d;color:#fff}
 #header-container, #footer-container {
     --wine:#772b2c; --deep:#4c1a1d; --bronze:#966023; --honey:#f6ce83;
     --ink:#302626; --soft:#675b55; --line:#e7ded4; --cream:#faf5ec;
@@ -43,7 +42,7 @@ html.vh-menu-open { overflow:hidden; overscroll-behavior:none }
 #header-container .dlg-heading h2 { font-size:21px; color:var(--wine) }
 #header-container #site-menu { width:390px; max-width:94vw; height:100vh; height:100dvh; max-height:none; margin:0 0 0 auto; border-radius:20px 0 0 20px }
 #header-container #site-menu[open] { animation:vh-drawer-in .23s ease-out }
-@keyframes vh-drawer-in { from { transform:translateX(100%) } to { transform:translateX(0) } }
+@keyframes vh-drawer-in { from { clip-path:inset(0 0 0 100%);opacity:.3 } to { clip-path:inset(0);opacity:1 } }
 #header-container .menu-panel { height:100%; display:flex; flex-direction:column; padding-top:env(safe-area-inset-top,0px); padding-right:env(safe-area-inset-right,0px) }
 #header-container #mobile-links { flex:1; overflow:auto; overscroll-behavior:contain; padding:14px 18px }
 #header-container #mobile-links a { display:flex; align-items:center; gap:10px; justify-content:space-between; font-size:17px; font-weight:700; padding:15px 14px; min-height:54px; line-height:1.35; border-radius:10px; overflow-wrap:anywhere }
@@ -96,9 +95,7 @@ html.vh-menu-open { overflow:hidden; overscroll-behavior:none }
     #header-container, #footer-container { --bar:57px; --gutter:max(5vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)) }
     #header-container .menu-cta,#header-container .dlg-heading { padding-block:6px }
 }
-@media (prefers-reduced-motion:reduce) {
-    :is(#header-container,#footer-container) *,:is(#header-container,#footer-container) *::before,:is(#header-container,#footer-container) *::after { scroll-behavior:auto!important; animation:none!important; transition:none!important }
-}
+
 
 :is(#header-container,#footer-container) .real-logo { aspect-ratio:1; height:auto; object-fit:contain; border-radius:50% }
 :is(#header-container,#footer-container) .real-logo:not([hidden])+.seal {display:none}
@@ -169,10 +166,7 @@ html[data-vh-home] { scroll-padding-top:calc(var(--vh-bar-height,var(--bar)) + 1
     #header-container .main-cta:hover::before { transform:translateX(100%); transition:transform .75s }
     #header-container .main-cta:hover svg { transform:translateY(2px) }
 }
-@media (prefers-reduced-motion:no-preference) {
-    #header-container #site-menu[open] #mobile-links a { animation:vh-link-in .34s cubic-bezier(.2,.65,.3,1) backwards; animation-delay:calc(40ms + var(--link-order,0)*38ms) }
-    @keyframes vh-link-in { from { opacity:0; transform:translateX(16px) } }
-}
+
 
 /* Minh họa toàn cảnh ở chân trang */
 #footer-container { --ivory:#fff4dc; --sun:#f5cf90; --pearl:#f2dbca; --edge:#e9b8854d }
@@ -211,7 +205,7 @@ html[data-vh-home] { scroll-padding-top:calc(var(--vh-bar-height,var(--bar)) + 1
 #footer-container #directions svg { width:15px; transition:transform .26s }
 #footer-container #visit-photo,#footer-container #map-area { position:relative; padding:6px; background:#ffffff0a; min-height:210px; border:1px solid #ebc48c91; border-radius:19px; box-shadow:0 14px 34px #29091235; display:grid; overflow:hidden; align-items:stretch; justify-items:stretch }
 #footer-container #map-area :is(iframe,a) { min-height:211px; width:100%; height:100%; border-radius:13px }
-#footer-container #map-area a,#footer-container #visit-photo { display:flex; align-items:end; justify-content:center; gap:8px; padding:18px; background:linear-gradient(0deg,#311716b0 5%,transparent 90%),url('../images/ngoichua3.jpg') center / cover,#703136 }
+#footer-container #map-area a,#footer-container #visit-photo { display:flex; align-items:end; justify-content:center; gap:8px; padding:18px; background:linear-gradient(0deg,#311716b0 5%,transparent 90%),url('../../images/ngoichua3.jpg') center / cover,#703136 }
 #footer-container #visit-photo span { display:flex; align-items:center; gap:6px; border-radius:10px; background:#58232bea; padding:10px 16px }
 #footer-container .copyright { display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--edge); padding:19px 0 23px; color:var(--pearl); font-size:14px }
 #footer-container .copyright a { display:flex; align-items:center; gap:10px; font-weight:700 }
@@ -267,8 +261,3 @@ html[data-vh-home] { scroll-padding-top:calc(var(--vh-bar-height,var(--bar)) + 1
 }
 #footer-container .vh-sunset .vh-shrine { max-width:642px }
 #footer-container .vh-sunset .vh-grove { max-width:665px }
-@media (prefers-reduced-motion:reduce) {
-    #header-container .brand:hover :is(.seal,img),#header-container .main-cta:hover,
-    #footer-container #social-links a:hover,#footer-container .copyright a:hover span,
-    #footer-container #footer-links a:hover { transform:none }
-}

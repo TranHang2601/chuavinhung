@@ -1,0 +1,10 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • thanh-cong-cu. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+#own-dialog{margin:auto;width:min(94vw,490px);border-radius:18px;padding:22px;color:#182e50;max-height:90dvh;overflow:auto;font:15px/1.55 system-ui}
+#own-dialog::backdrop{background:#102545aa}
+#own-dialog [hidden],#own-start[hidden]{display:none!important}
+#own-dialog label{display:block;font-weight:600;margin:12px 0 6px}
+#own-dialog p{margin:10px 0}
+#own-dialog input:not([type=checkbox]){display:block;width:100%;border:1px solid #bacce3;border-radius:10px;padding:10px;font-size:16px}
+#own-dialog button,#own-start{border-radius:10px;padding:10px 14px;font-weight:700}
+#own-dialog button:not(#own-submit),#own-start{background:#edf4ff;color:#174fb9}
+#own-dialog button:disabled{opacity:.6}

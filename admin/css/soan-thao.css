@@ -1,0 +1,15 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • soan-thao. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+html body .vh-denied,#issue-choice[hidden],#admin-acc-uid[hidden],#vh-login [hidden]{display:none!important}
+#vh-login #change-login{box-shadow:none;padding:5px;font-size:14px;color:#2852a5;background:transparent}
+#rights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}
+#rights-grid label{display:flex;align-items:center;gap:10px;border:1px solid #dce5f2;border-radius:12px;padding:12px;cursor:pointer;font-weight:600;color:#263c59}
+#rights-grid label:has(:checked){background:#eef6ff;border-color:#89b8ff;color:#1550b3}
+#rights-grid input{width:18px;height:18px;accent-color:#245de3}
+#login-pass[inputmode=numeric]{text-align:center;font-weight:bold;letter-spacing:.55em;font-size:21px}
+#login-pass[inputmode=numeric]::placeholder{letter-spacing:normal;font-size:15px;font-weight:400}
+#pin-fields[hidden]{display:none!important}
+#key-card{margin:auto;width:min(94vw,460px);padding:24px;border-radius:20px;color:#192e52}
+#key-card::backdrop{background:#14234299}
+#new-secret{font:600 clamp(12px,3.4vw,17px) monospace;width:100%;background:#eef6ff;padding:14px 6px;text-align:center;margin:18px 0;border-radius:10px}
+#key-title{margin-bottom:10px}
+#mobile-quick-nav{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}

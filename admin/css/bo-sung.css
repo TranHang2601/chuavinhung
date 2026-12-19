@@ -1,0 +1,5 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • bo-sung. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+#liveAdmin:not([hidden]){display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:15px 20px;background:white;border:1px solid #dce6f2;border-radius:16px;color:#233654;font-size:15px}
+#liveAdmin div{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+#liveAdmin span{background:#ebfbf5;color:#066045;padding:6px 12px;border-radius:18px;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+#liveAdmin span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#12b981;margin-right:8px}

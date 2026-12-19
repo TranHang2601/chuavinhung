@@ -1,0 +1,62 @@
+/* Chùa Vĩnh Hưng • Kiểu hiển thị • hoi-dap-bo-sung. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
+.article-content { --base:19px; color:#392e2b; font-size:calc(var(--base) + var(--font-step,0px)); font-weight:450; line-height:1.84; overflow-wrap:anywhere }
+.article-content p,.article-content ul,.article-content ol,.article-content>div { margin:0 0 1em }
+.article-content h2,.article-content h3 { line-height:1.4; margin:1.35em 0 .54em; letter-spacing:-.02em; color:var(--deep) }
+.article-content h2 { font-size:1.55em }
+.article-content h3 { font-size:1.3em }
+.article-content ul,.article-content ol { padding-left:1.35em }
+.article-content li+li { margin-top:.38em }
+.article-content li::marker { color:var(--wine) }
+.article-content a { text-decoration:underline; text-underline-offset:4px; color:#8c3532; font-weight:700 }
+.article-content .facebook-link { display:inline-flex; align-items:center; gap:9px; padding:10px 16px; color:#215592; background:#edf4fc; border-radius:9px; font-size:.9em; text-decoration:none }
+.facebook-link .icon { width:18px; height:18px; flex:none }
+.article-content .facebook-link:hover { background:#deebfc }
+.article-content hr { border:0; border-top:1px solid var(--line); margin:1.8em auto }
+.article-content strong,.article-content b { font-weight:800 }
+.article-content figure { margin:1.3em 0 }
+.article-content figcaption { font-size:.88em; color:var(--soft); text-align:center; margin-top:.6em }
+.article-content figure .photo { margin:0 auto }
+.article-content blockquote { margin:1.5em 0; border-left:4px solid #c29352; padding:1em 1.35em; background:#fcf5e9; color:var(--deep); font:500 1.1em/1.72 var(--serif); border-radius:0 13px 13px 0 }
+.article-content blockquote>*:last-child { margin-bottom:0 }
+.article-content pre { white-space:pre-wrap; margin:1em 0 }
+.article-content .table-wrap { max-width:100%; overflow:auto; margin:1.4em 0; border:1px solid var(--line); border-radius:10px }
+.article-content table { border-collapse:collapse; width:100%; font-size:.93em }
+.article-content table td,.article-content table th { padding:.5em .85em; border:1px solid var(--line); min-width:110px; vertical-align:top }
+.article-content table th { background:var(--cream); color:var(--deep) }
+.article-embed { width:100%; max-width:100%; margin:1.4em auto; border:0; border-radius:12px; background:var(--cream) }
+.embed-youtube,.embed-facebook-video { aspect-ratio:16/9; height:auto }
+.embed-facebook { max-width:min(100%,500px) }
+.article-content :is(h2,h3){text-wrap:pretty;line-height:1.4;letter-spacing:-.025em;color:#5c2027}
+.article-content h2{font-size:1.42em;border-top:1px solid #ecdfcf;padding-top:.85em;margin:1.3em 0 .54em}
+.article-content h3{font-size:1.2em;color:#773b31}
+.article-content h2:first-child{border:0;margin-top:.4em;padding:0}
+.article-content ul{list-style:disc}
+.article-content ol{list-style:decimal}
+.article-content .zoom{position:relative;cursor:zoom-in;box-shadow:0 6px 22px #4320160e;max-width:100%;margin:1.3em auto}
+.article-content .zoom:hover{transform:none}
+.article-content .zoom:hover img{transform:none}
+.article-content .zoom:has(+.photo-caption){margin-bottom:8px}
+.article-content .photo-caption{display:block;text-align:center;font-size:.87em;font-style:italic;color:var(--soft);line-height:1.55;margin:8px auto 1.4em;max-width:94%}
+.article-content .embed-facebook{display:block;margin:1em auto;max-width:100%}
+.article-content .facebook-link{margin:6px auto}
+.article-content blockquote,.biography .profile .article-content blockquote{border-left:4px solid #bd8743;border-radius:0 15px 15px 0;padding:1em 1.3em;margin:1.35em auto;background:linear-gradient(100deg,#fcf2df,#fffbf3);color:#5d2b26;font:italic 500 1.08em/1.7 var(--serif)}
+.article-content blockquote blockquote{border:none;padding:0;margin:0;background:none;font:inherit}
+.qa-title,.answer,#questions,.qa{min-width:0;overflow-wrap:anywhere}
+.qa summary>.icon{flex:none}
+.qa[open] summary{background:#fdf8ef;border-radius:16px 16px 0 0}
+.qa[open] .answer{border:none;padding:18px 0}
+.answer .article-content{--base:18px;line-height:1.82;max-width:70ch;margin:1em 0}
+.answer .article-content .qa-plain{font:inherit;white-space:pre-line}
+.answer .article-content blockquote{font-size:1.06em;margin:1.1em 0}
+.answer .article-content strong{font:inherit;font-weight:800}
+.answer .article-content>:last-child{margin-bottom:0}
+.answer>.text-link{border-top:1px solid var(--line);width:100%;padding-top:14px;justify-content:flex-start}
+.answer .zoom{display:block;width:100%}
+.answer .picture img{height:auto;width:100%}
+@media(max-width:660px){
+ .answer .article-content{--base:17px;line-height:1.76}
+ .answer .article-content h2{font-size:1.32em}
+ .answer .article-content blockquote{padding:.8em .95em}
+ .answer .article-content [style*="text-align: justify"]{text-align:left!important}
+ .qa summary{gap:9px}
+}

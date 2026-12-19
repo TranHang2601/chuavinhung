@@ -1,0 +1,10 @@
+/* Chùa Vĩnh Hưng • Đọc bài và điều hướng bàn phím trên các trang công khai. */
+:where(main,article) :is(h1,h2,h3){text-wrap:balance;overflow-wrap:anywhere}
+:where(main,article) :is(p,li){text-wrap:pretty}
+:where(main,article) :is(a,button,summary):focus-visible{outline:3px solid #ad782b;outline-offset:3px}
+main .article-content {max-width:100%;overflow-wrap:anywhere}
+@media (max-width:767px){
+ main .article-content :is(ul,ol){padding-inline-start:1.35em}
+ main .article-content blockquote {margin-inline:0}
+ main .article-content p {margin-block-end:.95em}
+}
