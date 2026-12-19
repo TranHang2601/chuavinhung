@@ -860,7 +860,76 @@ body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-s
 #liveAdmin div{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
 #liveAdmin span{background:#ebfbf5;color:#066045;padding:6px 12px;border-radius:18px;font-size:14px;font-weight:700;overflow-wrap:anywhere}
 #liveAdmin span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#12b981;margin-right:8px}
-</style></head>
+</style><style id="vh-mobile-compact">
+@media(max-width:767px){
+ #admin-lock-screen h2{font-size:21px;line-height:1.3}
+ #admin-lock-screen label,#admin-lock-screen button,#vh-login #change-login,#vh-login #reset-pass{font-size:14px}
+ #vh-login{gap:9px;margin-top:15px}
+ #login-pass[inputmode=numeric]{font-size:19px}
+ #vh-login #change-login,#vh-login #reset-pass{min-height:42px}
+ #mobile-active-tab-subtitle{font-size:14px}
+ #admin-sidebar .tab-btn{font-size:14px;min-height:44px}
+ #vh-page>div:first-child{padding:12px}
+ #vh-page>div:first-child>section[id^=tab-sec-]{margin-top:0}
+ #vh-page section>.custom-shadow:not(.av-actions){padding:13px}
+ #vh-page section:not(#tab-sec-overview) h2,#vh-page section:not(#tab-sec-overview) h2.font-serif{font-size:19px;line-height:1.3;letter-spacing:-.02em}
+ #vh-page section:not(#tab-sec-overview) h2+p{font-size:13px;line-height:1.5;margin-top:4px}
+ #vh-page section:not(#tab-sec-overview) h3:not(.w-prose *){font-size:14px;line-height:1.4;letter-spacing:0;text-transform:none}
+ #vh-page .text-xs,body [id^=modal-] .text-xs,#vh-page table td{font-size:13px;line-height:1.45}
+ #vh-page section button.uppercase,#quick-action-buttons button,#own-start,#vh-page section button.text-xs{font-size:13px;text-transform:none;letter-spacing:0;line-height:1.35;font-weight:700;min-height:44px}
+ #vh-page section>.custom-shadow>div:first-child.border-b{padding-bottom:13px;gap:12px}
+ #vh-page section:not(#tab-sec-overview)>.custom-shadow>div:not(:first-child):not([hidden]){margin-top:13px}
+ #tab-sec-overview,.av-panels{gap:11px}
+ #liveAdmin:not([hidden]){font-size:13px;gap:8px;padding:10px 12px;line-height:1.4}
+ #liveAdmin span{font-size:12px;padding:5px 9px}
+ .av-land{padding:15px}
+ .av-land h2{font-size:21px;letter-spacing:-.025em}
+ .av-land p{font-size:12px;max-width:65%;margin-top:6px}
+ .av-metrics,#quick-action-buttons{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .av-metrics>div[role]{padding:11px 9px;gap:8px}
+ .av-metrics>div[role]>div:first-child{width:33px;height:33px;border-radius:11px;font-size:16px}
+ .av-metrics>div p{font-size:12px;line-height:1.35}
+ .av-metrics>div h3{font-size:19px;margin-top:3px}
+ .av-metrics #av-status{font-size:14px}
+ #quick-action-buttons button{padding:8px 5px;gap:5px}
+ .av-panels>div{padding:13px}
+ #vh-page .av-panels>div>div:first-child h3{font-size:15px;letter-spacing:0}
+ #overview-recent-news-list h5{font-size:14px}
+ #vh-page .av-panels td{font-size:12px}
+ #vh-page footer{font-size:12px}
+ #tab-sec-news div:has(>#btn-add-news){display:grid;grid-template-columns:1.12fr 1fr;gap:7px;min-width:0}
+ #tab-sec-news div:has(>#btn-add-news)>button{padding:8px 3px;min-width:0;white-space:normal}
+ #tab-sec-news div:has(>#news-per-page-select){gap:6px}
+ #tab-sec-news #news-per-page-select{padding:7px 4px}
+ #tab-sec-news #news-per-page-select+span{font-size:0}
+ #tab-sec-news #news-per-page-select+span:after{content:"mỗi trang";font-size:13px}
+ #tag-stats-container,#tag-stats-container+div{padding:11px;gap:7px}
+ #tab-sec-phattuc #reg-list,#reg-list .reg-person span,#reg-tabs button,#reg-summary,#reg-nav{font-size:13px;line-height:1.5}
+ #reg-list strong{font-size:15px}
+ #reg-list article{padding:12px;gap:9px}
+ #reg-list small,#reg-tabs button span{font-size:12px}
+ #reg-tabs button{padding:7px 2px;gap:3px}
+ #vh-page :is(input,textarea,select):not([type=checkbox],[type=radio],[type=file]),body [id^=modal-] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=file]){font-size:16px}
+ #vh-page input::placeholder,body [id^=modal-] input::placeholder{font-size:14px}
+ body [id^=modal-] h3.font-serif,#modal-admin-account h3,#own-title,#key-title,#reg-danger h3{font-size:17px;line-height:1.35}
+ #own-dialog,#key-card{font-size:14px;padding:16px}
+ #rights-grid label,#qa-context summary,.qa-reply label,.vh-comp-head,#modal-news h4{font-size:14px}
+ #modal-admin-account>div{padding:15px}
+ #rights-grid label{padding:10px;min-height:44px}
+ #vh-page #tab-sec-permissions table,#admin-accounts-table-body{display:block;width:100%;min-width:0}
+ #tab-sec-permissions thead{display:none}
+ #tab-sec-permissions .overflow-x-auto{border:0;box-shadow:none;overflow:visible}
+ #admin-accounts-table-body tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;border:1px solid #dce5f2;border-radius:14px;padding:12px;gap:8px;background:white;margin:10px 0}
+ #vh-page #admin-accounts-table-body td{display:block;white-space:normal;overflow-wrap:anywhere;padding:0;text-align:left}
+ #vh-page #admin-accounts-table-body td:first-child{font-size:14px;font-weight:750;color:#162e55}
+ #admin-accounts-table-body small{font-size:12px;font-weight:500;margin-top:3px}
+ #vh-page #admin-accounts-table-body td:nth-child(2){font-size:12px;color:#204fa5;background:#ecf3ff;border-radius:10px;padding:4px 7px}
+ #vh-page #admin-accounts-table-body td:nth-child(n+3){grid-column:1/-1}
+ #vh-page #admin-accounts-table-body td:last-child{border-top:1px solid #edf1f7;display:flex;align-items:center;flex-wrap:wrap;gap:4px;color:#526782;min-height:30px;padding-top:5px}
+ #vh-page #admin-accounts-table-body button{font-size:13px;min-height:44px;padding:6px;flex:1}
+}
+</style>
+</head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
     <symbol id="vh-i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
