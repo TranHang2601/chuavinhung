@@ -809,7 +809,28 @@ dialog.popup.biography{
  .stage{padding-left:19px}
  .stage>h3{font-size:23px}
 }
-</style></head>
+</style><style id="vh-mobile-reading">
+@media (max-width:767px) {
+#header-container #mobile-links a {font-size:15.5px;min-height:44px}
+#footer-container .contact .brand {font-size:20px}
+#footer-container footer h2 {font-size:18px}
+#footer-container .vh-motto p {font-size:clamp(16px,4.35vw,19px);line-height:1.5}
+
+.news-intro h1 {font-size:clamp(21px,5.85vw,26px);line-height:1.32;text-wrap:balance}
+main .section-title {font-size:19px;line-height:1.36}
+
+body .article-content, .answer .article-content, .biography .article-content {
+ --base:16px;font-size:calc(var(--base) + var(--font-step,0px));line-height:1.75
+}
+body .article-content h2,.answer .article-content h2 {font-size:1.25em;line-height:1.4}
+body .article-content h3,.answer .article-content h3 {font-size:1.125em;line-height:1.45}
+body .article-content blockquote {font-size:1.03em;padding: .8em 1em}
+
+body .history-head h2,body .panel>h2 {font-size:21px;line-height:1.4;text-wrap:balance}
+body .stage>h3,body .bio-title h2 {font-size:19px;line-height:1.4}
+}
+</style>
+</head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="ic-lotus" viewBox="0 0 24 24"><path d="M12 17c-3.9-3.6-4-8.7 0-14 4 5.3 3.9 10.4 0 14Z"/><path d="M8.9 9.2Q6.6 7 3.4 6C3.2 13.4 6.7 17 12 18.3 17.3 17 20.8 13.4 20.6 6q-3.2 1-5.5 3.2"/><path d="M4 12Q2.4 11.6.9 12C2.2 18 7.3 20.7 12 19.5 16.7 20.7 21.8 18 23.1 12q-1.5-.4-3.1 0M5 21q2.5.8 4 .2M19 21q-2.5.8-4 .2"/></symbol>
