@@ -1337,7 +1337,7 @@ body .film.lead strong {font-size:19px;line-height:1.42}
             busy=true;
             const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000);
             try{
-                const res=await fetch(DB+'/'+key+'.json',{signal:ctl.signal,cache:'no-store'});
+                const res=await fetch(DB+'/'+key+'.json'+'?orderBy=%22hidden%22&endAt=false',{signal:ctl.signal,cache:'no-store'});
                 if(!res.ok)throw Error();
                 const data=await res.json();
                 if(!active)receive(data);
@@ -1351,7 +1351,7 @@ body .film.lead strong {font-size:19px;line-height:1.42}
         }
         function init(){
             try{
-                db().ref(key).on('value',snap=>{active=true;receive(snap.val())},()=>{active=false;fallback()});
+                db().ref(key).orderByChild('hidden').endAt(false).on('value',snap=>{active=true;receive(snap.val())},()=>{active=false;fallback()});
             }catch{fallback()}
         }
         document.addEventListener('DOMContentLoaded',init,{once:true});

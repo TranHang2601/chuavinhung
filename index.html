@@ -1540,7 +1540,7 @@ main .story h3,main .video-main h3 {font-size:18px;line-height:1.4}
         const ctrl = new AbortController();
         const stop = setTimeout(()=>ctrl.abort(),9000);
         try {
-            const response = await fetch(BASE+'/'+path+'.json',{signal:ctrl.signal,cache:'no-cache'});
+            const response = await fetch(BASE+'/'+path+'.json'+(['news','videos'].includes(path)?'?orderBy=%22hidden%22&endAt=false':''),{signal:ctrl.signal,cache:'no-cache'});
             if (!response.ok) throw Error('HTTP '+response.status);
             const data = await response.json();
             if (typeof data?.error === 'string') throw Error('Lỗi dữ liệu');
@@ -1799,9 +1799,10 @@ main .story h3,main .video-main h3 {font-size:18px;line-height:1.4}
                     }
                 }
             }
-        } catch {
+        } catch (error) {
+            console.warn('Không tải được '+path,error);
             broken.add(path);
-            status('Chưa tải được '+name+'. Vui lòng kiểm tra kết nối.',true);
+            status('Chưa tải được '+name+(/HTTP (401|403)/.test(error.message)?'. Firebase từ chối quyền đọc.':'. Vui lòng thử lại sau.'),true);
         } finally {
             host.setAttribute('aria-busy','false');
             if (news) requestAnimationFrame(alignNews);

@@ -1417,10 +1417,13 @@ body .meditation p {font-size:18px;line-height:1.55}
             busy=true;
             const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000);
             try{
-                const res=await fetch(DB+'/'+key+'.json',{signal:ctl.signal,cache:'no-store'});
-                if(!res.ok)throw Error();
-                const data=await res.json();
-                if(!active)receive(data);
+                const batches=await Promise.all([true,'true'].map(async flag=>{
+                    const url=DB+'/'+key+'.json?orderBy=%22approved%22&equalTo='+encodeURIComponent(JSON.stringify(flag));
+                    const res=await fetch(url,{signal:ctl.signal,cache:'no-store'});
+                    if(!res.ok)throw Error('HTTP '+res.status);
+                    return await res.json();
+                }));
+                if(!active)receive({...batches[0],...batches[1]});
             }catch{
                 if(!active&&!loaded){
                     const retry=make('button','text-link','Thử lại');
@@ -1431,7 +1434,18 @@ body .meditation p {font-size:18px;line-height:1.55}
         }
         function init(){
             try{
-                db().ref(key).on('value',snap=>{active=true;receive(snap.val())},()=>{active=false;fallback()});
+                const approved=db().ref(key).orderByChild('approved');
+                const batches=new Map();
+                // Hỗ trợ cả cờ boolean và chuỗi trong dữ liệu cũ.
+                for(const flag of [true,'true']){
+                    approved.equalTo(flag).on('value',snap=>{
+                        batches.set(flag,snap.val()||{});
+                        if(batches.size===2){
+                            active=true;
+                            receive({...batches.get(true),...batches.get('true')});
+                        }
+                    },()=>{batches.delete(flag);active=false;fallback()});
+                }
             }catch{fallback()}
         }
         document.addEventListener('DOMContentLoaded',init,{once:true});
