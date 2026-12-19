@@ -1,6 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script>
+let initialDevice='';
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#activate='))location.reload()});
+if(location.hash.startsWith('#activate=')){
+ const candidate=location.hash.slice(10);
+ history.replaceState(null,'',location.pathname+location.search);
+ if(/^[a-f0-9]{64}$/.test(candidate))initialDevice=candidate;
+}
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Quản Trị Hệ Thống Chùa Vĩnh Hưng</title>
@@ -914,14 +924,15 @@ body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-s
 <div id="admin-lock-screen" class="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-12 custom-shadow border border-amber-200/80 text-center w-[calc(100%-2rem)] max-w-lg mx-auto space-y-6 my-8 sm:my-12">
     <div class="av-lock-art" aria-hidden="true"></div>
     <div><h2>Đăng nhập quản trị</h2>
-</div><form id="vh-login" onsubmit="unlockAdmin(event)">
+</div><form id="vh-login" onsubmit="unlockAdmin(event)"><div id="mail-box" hidden>
 <label for="login-mail">Email quản trị</label>
-<input id="login-mail" type="email" placeholder="Nhập email" autocomplete="username" required>
-<label for="login-pass">Mật khẩu</label>
-<input id="login-pass" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+<input id="login-mail" type="email" placeholder="Nhập email" autocomplete="username" disabled required></div>
+<p id="pin-intro" class="text-sm text-slate-600"></p><label for="login-pass">Mã PIN</label>
+<input id="login-pass" type="password" placeholder="Nhập mã PIN 6 số" autocomplete="off" inputmode="numeric" required>
 <p id="login-msg" role="status" aria-live="polite"></p>
 <button id="login-submit" type="submit" disabled>Đăng nhập</button>
-<button id="reset-pass" type="button" onclick="resetVHPassword()">Quên mật khẩu?</button>
+<button type="button" id="use-old" onclick="showLogin(loginMode==='old'?'pin':'old')">Dùng mật khẩu V20</button>
+<button id="reset-pass" type="button" hidden onclick="resetVHPassword()">Quên mật khẩu?</button><button type="button" id="change-login" onclick="changeLogin()">Đăng nhập dự phòng bằng email</button>
 </form>
 </div>
 
@@ -1642,7 +1653,7 @@ body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-s
                                     <tr class="bg-rose-50/70 text-rose-800 text-xs uppercase font-bold border-b border-rose-100">
                                         <th class="py-3.5 px-4">Tên Tài Khoản</th>
                                         <th class="py-3.5 px-4">Vai Trò</th>
-                                        <th class="py-3.5 px-4">UID Firebase</th>
+                                        <th class="py-3.5 px-4">Danh mục được phép</th>
                                         <th class="py-3.5 px-4 text-center">Thao Tác</th>
                                     </tr>
                                 </thead>
@@ -2064,26 +2075,61 @@ body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-s
             </div>
             <div>
                 <label class="block font-bold text-slate-700 uppercase mb-2">Vai Trò Phân Quyền <span class="text-rose-600">*</span></label>
-                <select id="admin-acc-role" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-sm sm:text-base outline-none bg-white font-medium shadow-inner">
+                <select onchange="syncRole()" id="admin-acc-role" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-sm sm:text-base outline-none bg-white font-medium shadow-inner">
                     <option value="super">Tối Cao (Super Admin)</option>
                     <option value="editor">Biên Tập Viên (Editor)</option>
                     <option value="viewer">Theo Dõi (Viewer)</option>
                 </select>
             </div>
             <div>
-<label for="admin-acc-uid" class="block font-bold mb-2">UID từ Firebase Authentication → Users</label>
-<input id="admin-acc-uid" required placeholder="Dán UID đã đối chiếu với email">
-<p class="mt-2">Tạo tài khoản email trong Firebase trước khi cấp quyền. Super Admin luôn có quyền đối với phiếu.</p>
-<label class="flex items-center gap-2 mt-4"><input id="allow-records" type="checkbox"> Cho phép xem và xuất phiếu đăng ký. Biên tập viên có thể xóa phiếu.</label>
+<div id="issue-choice"><label class="block font-bold mb-2" for="issue-mode">Cách đăng nhập</label>
+<select class="p-3 border rounded-xl w-full" id="issue-mode" onchange="syncMode()"><option value="pin">Đặt mã PIN 6 số</option><option value="uid">Liên kết UID Firebase có sẵn</option></select>
+<input id="admin-acc-uid" class="mt-2" placeholder="UID đã đối chiếu trong Authentication" aria-label="UID Firebase" hidden></div>
+<div id="pin-fields" hidden>
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+ <label class="font-bold">PIN 6 số
+ <input id="set-pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" placeholder="Nhập 6 chữ số" class="p-3 rounded-xl border w-full block mt-2"></label>
+ <label class="font-bold">Xác nhận PIN
+ <input id="repeat-pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" placeholder="Nhập lại PIN" class="p-3 rounded-xl border w-full block mt-2"></label>
+ </div>
+ <p class="mt-2 text-xs text-slate-600">Dùng mã riêng cho từng người. Tránh ngày sinh, số điện thoại và dãy dễ đoán.</p>
+ <p id="pin-alert" role="alert" class="text-rose-700 mt-2 font-bold"></p>
+</div>
+<fieldset class="mt-4"><legend class="font-bold mb-2">Danh mục được phép</legend>
+<p id="rights-hint" class="text-slate-600 mb-3"></p><div id="rights-grid"></div></fieldset>
+<p class="text-xs mt-3 text-slate-600">Tổng quan chỉ hiện dữ liệu được cấp. Chỉ Super Admin được phân quyền và xem người đang trực tuyến.</p>
+
+
+
             </div>
 <div class="vh-save-row">
                 <button type="button" onclick="closeAddAdminModal()" class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-2xl font-bold uppercase text-xs">Hủy</button>
-                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Lưu phân quyền</button>
+                <button id="issue-save" type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Lưu phân quyền</button>
             </div>
         </form>
     </div>
 </div>
-
+<dialog id="key-card" aria-labelledby="key-title"><h3 id="key-title" class="text-lg font-bold"></h3>
+<p>Sao chép và lưu liên kết này trước khi đóng. Gửi PIN qua kênh khác. Ai có liên kết cũng có thể thử PIN. Liên kết dùng lại được cho đến khi đổi mã hoặc thu hồi quyền.</p>
+<input readonly id="new-secret" aria-label="Liên kết kích hoạt" onclick="this.select()">
+<div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('key-card').close()">Đóng</button>
+<button id="copy-secret" type="button" class="bg-blue-600 rounded-xl text-white p-3">Sao chép</button></div></dialog>
+<style>
+html body .vh-denied,#issue-choice[hidden],#admin-acc-uid[hidden],#vh-login [hidden]{display:none!important}
+#vh-login #use-old,#vh-login #change-login{box-shadow:none;padding:5px;font-size:14px;color:#2852a5;background:transparent}
+#rights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}
+#rights-grid label{display:flex;align-items:center;gap:10px;border:1px solid #dce5f2;border-radius:12px;padding:12px;cursor:pointer;font-weight:600;color:#263c59}
+#rights-grid label:has(:checked){background:#eef6ff;border-color:#89b8ff;color:#1550b3}
+#rights-grid input{width:18px;height:18px;accent-color:#245de3}
+#login-pass[inputmode=numeric]{text-align:center;font-weight:bold;letter-spacing:.55em;font-size:21px}
+#login-pass[inputmode=numeric]::placeholder{letter-spacing:normal;font-size:15px;font-weight:400}
+#pin-fields[hidden]{display:none!important}
+#key-card{margin:auto;width:min(94vw,460px);padding:24px;border-radius:20px;color:#192e52}
+#key-card::backdrop{background:#14234299}
+#new-secret{font:600 clamp(12px,3.4vw,17px) monospace;width:100%;background:#eef6ff;padding:14px 6px;text-align:center;margin:18px 0;border-radius:10px}
+#key-title{margin-bottom:10px}
+#mobile-quick-nav{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+</style>
 <div id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-msg" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5 border border-rose-100">
         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-2xl sm:text-3xl shadow-inner">
@@ -2394,7 +2440,7 @@ function authProblem(err){
  'auth/network-request-failed':'Chưa kết nối được Firebase, hãy kiểm tra mạng.',
  'auth/operation-not-allowed':'Bật Email/Password trong Firebase Authentication.',
  'auth/too-many-requests':'Quá nhiều yêu cầu. Vui lòng thử lại sau.'};
- authMsg(errors[err?.code]||'Không đăng nhập được. Kiểm tra email, mật khẩu và cấu hình Firebase.');
+ authMsg(errors[err?.code]||'Không đăng nhập được. Kiểm tra mã PIN, liên kết hoặc mật khẩu dự phòng.');
 }
 async function beginAuth(){
  for(const key of ['vinhhung_admin_logged','vinhhung_admin_role','vinhhung_admin_name','vh_live_id'])sessionStorage.removeItem(key);
@@ -2402,6 +2448,7 @@ async function beginAuth(){
  try{
    const auth=firebase.auth();auth.languageCode='vi';
    await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+   if(initialDevice&&auth.currentUser)await auth.signOut();
    authReady=true;
    auth.onAuthStateChanged(user=>{
      if(leaving)return;
@@ -2420,10 +2467,15 @@ async function beginAuth(){
            return denyAccess('Tài khoản chưa được cấp quyền. Liên hệ quản trị viên để kiểm tra UID.');
         }
         if(account){
-           if(account.role!==a.role||account.records!==a.records||account.name!==a.name)location.reload();
+           if(JSON.stringify(account.access)!==JSON.stringify(a.access)||account.role!==a.role||account.records!==a.records||account.name!==a.name)location.reload();
            return;
         }
-        account={...a,uid:user.uid};canRecords=a.role==='super'||a.records===true;
+        if(initialDevice&&loginMode==='pin'&&user.email==='vh21.'+initialDevice.slice(0,24)+'@staff.invalid'){
+          try{localStorage.setItem(deviceKey,initialDevice)}
+          catch{alert('Trình duyệt chặn lưu dữ liệu. Lần sau bạn cần mở lại liên kết.')}
+        }
+        initialDevice='';
+        account={...a,uid:user.uid};canRecords=allowed('phattuc');
         document.body.classList.toggle('no-records',!canRecords);
         v19id('login-pass').value='';
         authMsg('');
@@ -2442,7 +2494,14 @@ async function unlockAdmin(e){
  v19id('login-submit').disabled=true;authMsg('Đang đăng nhập…');
  try{
   clearImageKitSession();
-  await firebase.auth().signInWithEmailAndPassword(v19id('login-mail').value.trim(),v19id('login-pass').value);
+  const pass=v19id('login-pass').value;
+  if(loginMode==='pin'&&!device()){
+   authMsg('Hãy mở liên kết riêng trên trình duyệt này trước khi nhập PIN.');
+   v19id('login-submit').disabled=false;return;
+  }
+  const creds=loginMode==='pin'?await pinCredentials(device(),pass):loginMode==='old'?splitSecret(pass):[v19id('login-mail').value.trim(),pass];
+  if(loginMode==='pin')v19id('login-pass').value='';
+  await firebase.auth().signInWithEmailAndPassword(...creds);
  }catch(err){authProblem(err);v19id('login-submit').disabled=false}
 }
 async function resetVHPassword(){
@@ -2524,7 +2583,7 @@ loadAllData();liveAdmin.start();
 
         document.addEventListener('DOMContentLoaded', () => {
             setupAdminNavigation();
-beginAuth();
+startPin();beginAuth();
 
             document.getElementById('setting-imagekit-auth-url').value = getImageKitAuthUrl();
 
@@ -2559,8 +2618,8 @@ beginAuth();
         }
 
         async function toggleRegistrationForm(formKey, isChecked) {
-            if (currentAdminRole !== 'super') {
-                showToast("Chỉ tài khoản Tối Cao (Super Admin) mới có quyền đóng/mở form đăng ký!", true);
+            if (!editable('settings')) {
+                showToast("Bạn không có quyền chỉnh sửa cài đặt.",true);
                 const snapshot = await database.ref(`settings/registration_forms/${formKey}`).once('value');
                 const currentVal = snapshot.val() === null || snapshot.val() === undefined ? true : snapshot.val() === true;
                 updateSingleFormStatusUI(formKey, currentVal);
@@ -2849,8 +2908,8 @@ beginAuth();
         }
 
         async function toggleMaintenanceMode(isChecked) {
-            if (currentAdminRole !== 'super') {
-                showToast("Chỉ tài khoản Tối Cao (Super Admin) mới có quyền bật/tắt chế độ bảo trì!", true);
+            if (!editable('settings')) {
+                showToast("Bạn không có quyền chỉnh sửa cài đặt.",true);
                 document.getElementById('maintenance-toggle').checked = !isChecked; 
                 return;
             }
@@ -3937,13 +3996,37 @@ function openInlineImageModal() {
             const badge = document.getElementById('sidebar-role-badge');
             badge.textContent = 'QUYỀN: ' + role[1];
             badge.className = 'inline-block mt-1 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase shadow-sm ' + role[2];
-            for (const key of SYSTEM_TABS) {
-                document.getElementById('nav-' + key + '-wrapper').hidden = !unrestricted;
+            for(const key of SYSTEM_TABS) v19id('nav-'+key+'-wrapper').hidden=!allowed(key);
+            for(const id of ['vh-system-line','vh-system-label'])v19id(id).hidden=!SYSTEM_TABS.some(t=>allowed(t));
+            for(const el of document.querySelectorAll('[onclick^="switchTab"]')){
+              const key=el.getAttribute('onclick').split("'")[1];
+              el.classList.toggle('vh-denied',!allowed(key));
             }
-            for (const id of ['vh-system-line', 'vh-system-label', 'vh-system-link']) {
-                document.getElementById(id).hidden = !unrestricted;
+            const quick=v19id('quick-action-buttons');
+            Array.from(quick.children).forEach((el,i)=>el.classList.toggle('vh-denied',!editable(['qa','news','videos','gioithieu'][i])));
+            quick.parentElement.classList.toggle('vh-denied',!quick.querySelector('button:not(.vh-denied)'));
+            v19id('overview-recent-news-list').parentElement.classList.toggle('vh-denied',!allowed('news'));
+            if(!unrestricted){
+              v19id("setting-imagekit-auth-url").parentElement.parentElement.classList.add("vh-denied");
+              if(currentAdminRole==="viewer"){
+                for(const el of document.querySelectorAll("#tab-sec-settings input,#tab-sec-gioithieu input,#tab-sec-gioithieu textarea"))el.disabled=true;
+                for(const el of document.querySelectorAll("#vh-page section:not(#tab-sec-overview) button[onclick]"))if(/^(openNewsModal|openVideoModal|openMonkModal|openMenuModal|toggleFooterEditMode|addHistoryStageItem|triggerArchBatchUpload|openTagManagerModal)/.test(el.getAttribute("onclick")))el.classList.add("vh-denied");
+              }
+              const panel=document.createElement('div');panel.className='flex flex-wrap gap-2';
+              for(const t of sections.filter(t=>allowed(t))){
+                const b=document.createElement('button'); b.className='rounded-xl bg-blue-50 text-blue-800 px-4 py-3 font-bold';
+                b.textContent=TAB_LABELS[t];b.onclick=()=>switchTab(t);panel.append(b);
+              }
+              if(!panel.children.length)panel.textContent='Chưa được cấp danh mục. Vui lòng liên hệ Super Admin.';
+              document.querySelector('.av-land').after(panel);
             }
         }
+
+
+
+
+
+
 
 
 
@@ -3955,7 +4038,7 @@ function openInlineImageModal() {
         function switchTab(tabName) {
             const section = document.getElementById('tab-sec-' + tabName);
             const selected = document.getElementById('tab-btn-' + tabName);
-if(tabName==='phattuc'&&!canRecords)return;            if (!section || !selected || (SYSTEM_TABS.includes(tabName) && currentAdminRole !== 'super')) return;
+if(!section||!selected||!allowed(tabName))return;
 
 
             document.querySelectorAll('section[id^="tab-sec-"]').forEach(el => el.classList.toggle('hidden', el !== section));
@@ -3985,29 +4068,32 @@ if(tabName==='phattuc'&&!canRecords)return;            if (!section || !selected
             }
             try { localStorage.setItem('vinhhung_admin_active_tab', tabName); } catch {}
             if (tabName === 'overview') {
-                updateOverviewPhatTuStats();
+                if(canRecords)updateOverviewPhatTuStats();
             } else if (tabName === 'phattuc') {
                 reloadReg();
             }
         }
 
-        async function loadAllData() {
-            await Promise.all([
-                loadTags(), 
-                loadQA(), 
-                loadNews(), 
-                loadVideos(), 
-                loadMonks(), 
-                loadMenu(), 
-                loadAdminAccounts(), 
-                loadFooterConfigData(), 
-                loadAboutConfigData(), 
-                loadMaintenanceState(),
-                loadRegistrationFormsState(),
-                reloadReg(),
-                updateOverviewPhatTuStats()
-            ]);
-        }
+async function loadAllData(){
+ const loaders={news:[loadTags,loadNews],qa:[loadQA],videos:[loadVideos],monks:[loadMonks],menu:[loadMenu],permissions:[loadAdminAccounts],footer:[loadFooterConfigData],gioithieu:[loadAboutConfigData],settings:[loadMaintenanceState,loadRegistrationFormsState],phattuc:[reloadReg]};
+ await Promise.all(Object.keys(loaders).filter(t=>allowed(t)).flatMap(t=>loaders[t].map(fn=>fn())));
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         async function loadNews() {
             try {
@@ -5302,7 +5388,7 @@ function exportReg(){
                     const el = row.querySelector(selector);
                     el.setAttribute('aria-label', label + ' ' + title);
                     el.addEventListener('click', () => {
-                        if (currentAdminRole === 'super' && !menuMoving) action(key);
+                        if (editable('menu') && !menuMoving) action(key);
                     });
                 };
                 bind('.vh-menu-status', 'Hiển thị trên website mục', toggleHideMenu);
@@ -5321,7 +5407,7 @@ function exportReg(){
         }
 
         async function moveMenuItem(key, delta) {
-            if (currentAdminRole !== 'super' || menuMoving) return;
+            if (!editable('menu') || menuMoving) return;
             const keys = orderedMenuKeys();
             const from = keys.indexOf(key), to = from + delta;
             if (from < 0 || to < 0 || to >= keys.length) return;
@@ -5429,7 +5515,7 @@ function exportReg(){
             tbody.querySelectorAll('tr.draggable-row').forEach(row => {
                 row.draggable = desktopNav.matches;
                 row.addEventListener('dragstart', e => {
-                    if (!desktopNav.matches || menuMoving || currentAdminRole !== 'super') { e.preventDefault(); return; }
+                    if (!desktopNav.matches || menuMoving || !editable('menu')) { e.preventDefault(); return; }
                     draggedRow = row;
                     row.classList.add('dragging');
                 });
@@ -5480,46 +5566,208 @@ function loadAdminAccounts(){
   adminAccountsData=s.val()||{};liveAdmin.render();renderAdminAccountsTable()
  },()=>showToast('Không đọc được phân quyền.',true));
 }
+const sections=Object.keys(TAB_LABELS).filter(t=>!['overview','permissions'].includes(t));
+const roles20={super:'Super Admin',editor:'Biên tập viên',viewer:'Chỉ xem'};
+function allowed(t,a=account){
+ return !!a && Object.hasOwn(TAB_LABELS,t) && (a.role==='super'||t==='overview'||
+ (sections.includes(t)&&a.access?.[t]===true&&(t!=='phattuc'||a.records===true)));
+}
+function editable(t){return allowed(t)&&account.role!=='viewer'}
+function clearPin(){
+ for(const id of ['set-pin','repeat-pin'])v19id(id).value='';
+ v19id('pin-alert').textContent='';
+}
+function validPin(){
+ const value=v19id('set-pin').value;
+ const weak=/^(\d)\1{5}$|^(\d{2})\2{2}$|^(\d{3})\3$/.test(value)||'0123456789012345'.includes(value)||'9876543210987654'.includes(value);
+ const msg=!/^[0-9]{6}$/.test(value)?'Cần nhập đúng 6 chữ số.':weak?'Mã quá dễ đoán. Hãy chọn dãy số khác.':value!==v19id('repeat-pin').value?'Hai mã PIN chưa trùng nhau.':'';
+ v19id('pin-alert').textContent=msg;
+ return !msg
+}
+window.addEventListener('pagehide',clearPin);
+const deviceKey='vh-pin-device-v21';
+function device(){
+ if(initialDevice)return initialDevice;
+ try{return localStorage.getItem(deviceKey)||''}catch{return ''}
+}
+async function pinCredentials(seed,pin){
+ if(!/^[a-f0-9]{64}$/.test(seed)||!/^\d{6}$/.test(pin))throw Error('invalid');
+ const enc=new TextEncoder();
+ const key=await crypto.subtle.importKey('raw',enc.encode(seed.slice(24)+':'+pin),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode('vh21:'+seed.slice(0,24))},key,256);
+ return ['vh21.'+seed.slice(0,24)+'@staff.invalid','Vh!2'+btoa(String.fromCharCode(...new Uint8Array(bits)))];
+}
+function newDevice(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+let loginMode='pin';
+function showLogin(mode){
+ loginMode=mode;
+ const mail=v19id('login-mail'),p=v19id('login-pass'),pin=mode==='pin';
+ mail.disabled=mode!=='mail';
+ for(const id of ['mail-box','reset-pass'])v19id(id).hidden=mail.disabled;
+ v19id('change-login').textContent=mail.disabled?'Đăng nhập dự phòng bằng email':'Quay lại nhập PIN';
+ v19id('use-old').textContent=mode==='old'?'Quay lại nhập PIN':'Dùng mật khẩu V20';
+ p.value='';p.placeholder=pin?'Nhập mã PIN 6 số':mail.disabled?'Dán mật khẩu V20':'Mật khẩu Firebase';
+ document.querySelector('label[for="login-pass"]').textContent=pin?'Mã PIN':'Mật khẩu';
+ p.inputMode=pin?'numeric':'text';p.maxLength=pin?6:4096;p.pattern=pin?'[0-9]{6}':'.+';
+ p.autocomplete=pin?'off':'current-password';
+ v19id('pin-intro').hidden=!pin;
+ authMsg('');
+}
+function changeLogin(){showLogin(loginMode==='mail'?'pin':'mail')}
+
+function startPin(){
+ showLogin('pin');
+ v19id('pin-intro').textContent=initialDevice?'Nhập PIN để kích hoạt tài khoản trên trình duyệt này. Chỉ kích hoạt trên máy riêng.':device()?'Trình duyệt đã kích hoạt.':'Lần đầu sử dụng, hãy mở liên kết riêng do Super Admin gửi.';
+}
+function splitSecret(input){
+ const key=input.toUpperCase().replace(/[\s-]/g,'');
+ if(!/^[A-HJ-NP-Z2-9]{24}$/.test(key))throw Error('format');
+ return ['vh.'+key.slice(0,8).toLowerCase()+'@staff.invalid','Vh!2'+key.slice(8)];
+}
+const card=v19id('key-card'),secret=v19id('new-secret');
+card.onclose=()=>{secret.value=''};
+window.addEventListener('pagehide',()=>{secret.value='';card.close()});
+v19id('copy-secret').onclick=async function(){
+ try{await navigator.clipboard.writeText(secret.value);this.textContent='Đã sao chép'}
+ catch{secret.select();this.textContent='Chọn Sao chép hoặc Ctrl+C'}
+};
+let editing='',saving=false,resetting=false;
 function renderAdminAccountsTable(){
- const tbody=v19id('admin-accounts-table-body');tbody.replaceChildren();
- const names={super:'Super Admin',editor:'Biên tập viên',viewer:'Theo dõi'};
+ const body=v19id('admin-accounts-table-body');body.replaceChildren();
  for(const [uid,a] of Object.entries(adminAccountsData)){
-   const tr=tbody.insertRow();
-   for(const txt of [a.name,names[a.role]+(a.role==='super'||a.records?' · Phiếu đăng ký':''),uid]){
-     const cell=tr.insertCell();cell.className='p-3';cell.textContent=txt;
-   }
-   const td=tr.insertCell();td.className='p-3';
-   if(uid===account.uid){td.textContent='Bạn';continue}
-   for(const [label,fn] of [['Sửa',()=>openAddAdminModal(uid)],['Thu hồi',()=>deleteAdminAccount(uid)]]){
-     const b=document.createElement('button');b.className='p-2 text-sm font-bold '+(label==='Sửa'?'text-blue-700':'text-rose-700');
-     b.textContent=label;b.onclick=fn;td.append(b);
-   }
+  const tr=body.insertRow();
+  const summary=a.role==='super'?'Tất cả danh mục':sections.filter(t=>allowed(t,a)).map(t=>TAB_LABELS[t]).join(' · ')||'Chưa cấp danh mục';
+  for(const s of [a.name,roles20[a.role],summary]){
+   const c=tr.insertCell();c.textContent=s;c.className='p-3';
+  }
+  const info=document.createElement('small');info.className='block text-slate-500';info.textContent=(a.kind==='code'?'PIN / V20':'Firebase')+' · '+uid;tr.cells[0].append(info);
+  const td=tr.insertCell();td.className='p-2 text-center';
+  if(uid===account.uid){td.textContent='Bạn';continue}
+  function action(label,fn){
+   const b=document.createElement('button');b.className='p-2 font-bold whitespace-nowrap '+(label==='Thu hồi'?'text-rose-700':'text-blue-700');
+   b.textContent=label;b.onclick=fn;td.append(b)
+  }
+  action('Sửa quyền',()=>openAddAdminModal(uid));
+  if(a.kind==='code')action('Đặt lại PIN',()=>openAddAdminModal(uid,true));
+  action('Thu hồi',()=>deleteAdminAccount(uid));
  }
 }
-function openAddAdminModal(uid=''){
+function syncRole(){
+ const role=v19id('admin-acc-role').value;
+ v19id('rights-grid').style.display=role==='super'?'none':'grid';
+ v19id('rights-hint').textContent=role==='super'?'Toàn quyền, bao gồm cấp tài khoản và dữ liệu cá nhân.':
+ role==='editor'?'Có thể sửa và xóa trong mục đã chọn. Quyền Phật tử bao gồm xuất Excel và xóa từng phiếu.':'Chỉ xem những mục đã chọn. Quyền Phật tử bao gồm xuất Excel.';
+}
+function syncMode(){
+ const issue=resetting||(!editing&&v19id('issue-mode').value==='pin');
+ clearPin();v19id('pin-fields').hidden=!issue;
+ for(const id of ['set-pin','repeat-pin']){
+   v19id(id).disabled=!issue;v19id(id).required=issue;
+ }
+ const u=v19id('admin-acc-uid');u.hidden=u.disabled=issue||!!editing;u.required=!u.disabled;
+ v19id('issue-save').textContent=issue?(resetting?'Đổi PIN và tạo liên kết mới':'Lưu và tạo liên kết'):'Lưu phân quyền';
+}
+function openAddAdminModal(uid='',rotate=false){
+ if(saving||currentAdminRole!=='super'||uid===account.uid)return;
+ editing=uid;resetting=rotate;
+ v19id('admin-account-form').parentElement.scrollTop=0;
  const a=adminAccountsData[uid];
  v19id('admin-acc-name').value=a?.name||'';
  v19id('admin-acc-role').value=a?.role||'viewer';
- v19id('admin-acc-uid').value=uid;v19id('admin-acc-uid').readOnly=!!uid;
- v19id('allow-records').checked=a?.records===true;
- v19id('modal-admin-account').classList.remove('hidden');
+ v19id('issue-choice').hidden=!!uid;v19id('issue-mode').value='pin';v19id('admin-acc-uid').value='';
+ const grid=v19id('rights-grid');grid.replaceChildren();
+ for(const t of sections){
+  const l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.value=t;
+  b.checked=!!a&&a.role!=='super'&&allowed(t,a);l.append(b,TAB_LABELS[t]);grid.append(l)
+ }
+ syncMode();syncRole();v19id('modal-admin-account').classList.remove('hidden');
+ v19id('admin-acc-name').focus();
 }
-function closeAddAdminModal(){v19id('modal-admin-account').classList.add('hidden')}
-async function saveAdminAccount(e){
+function closeAddAdminModal(){if(!saving){clearPin();v19id('modal-admin-account').classList.add('hidden')}}
+async function issueCode(profile,old=''){
+ const seed=newDevice();
+ const credentials=await pinCredentials(seed,v19id('set-pin').value);
+ const code=location.origin+location.pathname+'#activate='+seed;
+ const temp=firebase.initializeApp(firebaseConfig,'vh-issue-'+Date.now());
+ const auth=temp.auth();
+ try{
+  await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+  const {user}=await auth.createUserWithEmailAndPassword(...credentials);
+  const change={['vh19_staff/'+user.uid]:{...profile,kind:'code'}};
+  if(old){change['vh19_staff/'+old]=null;change['admin_presence/'+old]=null}
+  try{await database.ref().update(change)}
+  catch(err){await user.delete().catch(()=>{});throw err}
+  v19id('key-title').textContent='Liên kết riêng của '+profile.name;
+  secret.value=code;v19id('copy-secret').textContent='Sao chép';card.showModal();
+ }finally{await auth.signOut().catch(()=>{});await temp.delete().catch(()=>{})}
+}
+async function manage20(fn){
+ if(saving||currentAdminRole!=='super')return;
+ saving=true;v19id('issue-save').disabled=true;
+ try{await fn();v19id('modal-admin-account').classList.add('hidden');showToast('Đã cập nhật quyền quản trị.')}
+ catch(err){showToast('Thao tác chưa hoàn tất. Kiểm tra Rules V20, Email/Password và kết nối. '+(err.code||''),true)}
+ finally{clearPin();saving=false;v19id('issue-save').disabled=false}
+}
+function saveAdminAccount(e){
  e.preventDefault();
- const uid=v19id('admin-acc-uid').value.trim(),name=v19id('admin-acc-name').value.trim(),role=v19id('admin-acc-role').value;
- if(!name||name.length>100||!/^[A-Za-z0-9_-]{1,128}$/.test(uid)||uid===account.uid)return showToast('Kiểm tra tên và UID của thành viên khác.',true);
- if(!v19id('admin-acc-uid').readOnly&&adminAccountsData[uid])return showToast('UID đã có. Hãy chọn Sửa.',true);
- const records=role==='super'||v19id('allow-records').checked;
- if(!confirm('Cấp quyền '+role+' cho '+name+'?\nUID '+uid+(records?'\nBao gồm dữ liệu cá nhân trên phiếu đăng ký.':'')))return;
- try{await database.ref('vh19_staff/'+uid).set({role,name,records});closeAddAdminModal();showToast('Đã lưu quyền truy cập.')}
- catch{showToast('Chưa lưu được. Kiểm tra quyền Super Admin và UID.',true)}
+ const name=v19id('admin-acc-name').value.trim(),role=v19id('admin-acc-role').value;
+ const uid=editing||(v19id('issue-mode').value==='uid'?v19id('admin-acc-uid').value.trim():'');
+ const issue=resetting||(!editing&&v19id('issue-mode').value==='pin');
+ if(issue&&!validPin())return;
+ if(!editing&&!issue&&!uid)return showToast('Cần nhập UID Firebase.',true);
+ if(!name||name.length>100||uid===account.uid||(uid&&!/^[A-Za-z0-9_-]{1,128}$/.test(uid))||(!editing&&uid&&adminAccountsData[uid])||(editing&&!adminAccountsData[uid]))return showToast('Kiểm tra tên và UID. Với tài khoản đã có, chọn Sửa quyền.',true);
+ const access=Object.fromEntries(Array.from(v19id('rights-grid').querySelectorAll('input'),b=>[b.value,role==='super'||b.checked]));
+ if(!Object.values(access).some(Boolean))return showToast('Hãy chọn ít nhất một danh mục.',true);
+ const a={name,role,access,records:access.phattuc};
+ if(editing&&adminAccountsData[uid]?.kind==='code')a.kind='code';
+ if(!confirm((resetting?'Liên kết và quyền đăng nhập cũ sẽ bị thu hồi. '+name+' sẽ có UID mới.\n':'')+name+' • '+roles20[role]+'\n'+(role==='super'?'Toàn quyền quản trị, bao gồm phân quyền':sections.filter(t=>access[t]).map(t=>TAB_LABELS[t]).join(', '))+(a.records?'\nBao gồm thông tin cá nhân trên phiếu.':'')+'\nXác nhận lưu?'))return;
+ return manage20(()=>issue?issueCode(a,editing):database.ref('vh19_staff/'+uid).set(a))
 }
-async function deleteAdminAccount(uid){
- if(uid===account.uid||!confirm('Thu hồi quyền quản trị của '+adminAccountsData[uid].name+'?'))return;
- try{await database.ref().update({['vh19_staff/'+uid]:null,['admin_presence/'+uid]:null});showToast('Đã thu hồi quyền quản trị.')}
- catch{showToast('Chưa thu hồi được quyền.',true)}
+function deleteAdminAccount(uid){
+ if(uid!==account.uid&&confirm('Thu hồi quyền quản trị của '+adminAccountsData[uid].name+'?'))return manage20(()=>database.ref().update({['vh19_staff/'+uid]:null,['admin_presence/'+uid]:null}))
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         async function testCloudConnection() {
