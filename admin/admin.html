@@ -931,7 +931,6 @@ body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-s
 <input id="login-pass" type="password" placeholder="Nhập mã PIN 6 số" autocomplete="off" inputmode="numeric" required>
 <p id="login-msg" role="status" aria-live="polite"></p>
 <button id="login-submit" type="submit" disabled>Đăng nhập</button>
-<button type="button" id="use-old" onclick="showLogin(loginMode==='old'?'pin':'old')">Dùng mật khẩu V20</button>
 <button id="reset-pass" type="button" hidden onclick="resetVHPassword()">Quên mật khẩu?</button><button type="button" id="change-login" onclick="changeLogin()">Đăng nhập dự phòng bằng email</button>
 </form>
 </div>
@@ -2150,7 +2149,7 @@ body.no-records :is(#tab-btn-phattuc,[data-nav-target=phattuc],#v19-stats,#tab-s
 <button id="copy-secret" type="button" class="bg-blue-600 rounded-xl text-white p-3">Sao chép</button></div></dialog>
 <style>
 html body .vh-denied,#issue-choice[hidden],#admin-acc-uid[hidden],#vh-login [hidden]{display:none!important}
-#vh-login #use-old,#vh-login #change-login{box-shadow:none;padding:5px;font-size:14px;color:#2852a5;background:transparent}
+#vh-login #change-login{box-shadow:none;padding:5px;font-size:14px;color:#2852a5;background:transparent}
 #rights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}
 #rights-grid label{display:flex;align-items:center;gap:10px;border:1px solid #dce5f2;border-radius:12px;padding:12px;cursor:pointer;font-weight:600;color:#263c59}
 #rights-grid label:has(:checked){background:#eef6ff;border-color:#89b8ff;color:#1550b3}
@@ -2533,7 +2532,7 @@ async function unlockAdmin(e){
    authMsg('Hãy mở liên kết riêng trên trình duyệt này trước khi nhập PIN.');
    v19id('login-submit').disabled=false;return;
   }
-  const creds=loginMode==='pin'?await pinCredentials(device(),pass):loginMode==='old'?splitSecret(pass):[v19id('login-mail').value.trim(),pass];
+  const creds=loginMode==='pin'?await pinCredentials(device(),pass):[v19id('login-mail').value.trim(),pass];
   if(loginMode==='pin')v19id('login-pass').value='';
   await firebase.auth().signInWithEmailAndPassword(...creds);
  }catch(err){authProblem(err);v19id('login-submit').disabled=false}
@@ -5708,8 +5707,7 @@ function showLogin(mode){
  mail.disabled=mode!=='mail';
  for(const id of ['mail-box','reset-pass'])v19id(id).hidden=mail.disabled;
  v19id('change-login').textContent=mail.disabled?'Đăng nhập dự phòng bằng email':'Quay lại nhập PIN';
- v19id('use-old').textContent=mode==='old'?'Quay lại nhập PIN':'Dùng mật khẩu V20';
- p.value='';p.placeholder=pin?'Nhập mã PIN 6 số':mail.disabled?'Dán mật khẩu V20':'Mật khẩu Firebase';
+ p.value='';p.placeholder=pin?'Nhập mã PIN 6 số':'Mật khẩu Firebase';
  document.querySelector('label[for="login-pass"]').textContent=pin?'Mã PIN':'Mật khẩu';
  p.inputMode=pin?'numeric':'text';p.maxLength=pin?6:4096;p.pattern=pin?'[0-9]{6}':'.+';
  p.autocomplete=pin?'off':'current-password';
@@ -5721,11 +5719,6 @@ function changeLogin(){showLogin(loginMode==='mail'?'pin':'mail')}
 function startPin(){
  showLogin('pin');
  v19id('pin-intro').textContent=initialDevice?'Nhập PIN để kích hoạt tài khoản trên trình duyệt này. Chỉ kích hoạt trên máy riêng.':device()?'Trình duyệt đã kích hoạt.':'Lần đầu sử dụng, hãy mở liên kết riêng do Super Admin gửi.';
-}
-function splitSecret(input){
- const key=input.toUpperCase().replace(/[\s-]/g,'');
- if(!/^[A-HJ-NP-Z2-9]{24}$/.test(key))throw Error('format');
- return ['vh.'+key.slice(0,8).toLowerCase()+'@staff.invalid','Vh!2'+key.slice(8)];
 }
 const card=v19id('key-card'),secret=v19id('new-secret');
 card.onclose=()=>{secret.value=''};
@@ -5743,7 +5736,7 @@ function renderAdminAccountsTable(){
   for(const s of [a.name,roles20[a.role],summary]){
    const c=tr.insertCell();c.textContent=s;c.className='p-3';
   }
-  const info=document.createElement('small');info.className='block text-slate-500';info.textContent=(a.kind==='code'?'PIN / V20':'Firebase')+' · '+uid;tr.cells[0].append(info);
+  const info=document.createElement('small');info.className='block text-slate-500';info.textContent=(a.kind==='code'?'PIN':'Firebase')+' · '+uid;tr.cells[0].append(info);
   const td=tr.insertCell();td.className='p-2 text-center';
   if(uid===account.uid){td.textContent='Bạn';continue}
   function action(label,fn){
@@ -5808,7 +5801,7 @@ async function manage20(fn){
  if(saving||currentAdminRole!=='super')return;
  saving=true;v19id('issue-save').disabled=true;
  try{await fn();v19id('modal-admin-account').classList.add('hidden');showToast('Đã cập nhật quyền quản trị.')}
- catch(err){showToast('Thao tác chưa hoàn tất. Kiểm tra Rules V20, Email/Password và kết nối. '+(err.code||''),true)}
+ catch(err){showToast('Thao tác chưa hoàn tất. Kiểm tra quy tắc Firebase, Email/Password và kết nối. '+(err.code||''),true)}
  finally{clearPin();saving=false;v19id('issue-save').disabled=false}
 }
 function saveAdminAccount(e){
