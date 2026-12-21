@@ -139,12 +139,13 @@
         if(external(url)){a.target='_blank';a.rel='noopener noreferrer'}
         return a;
     }
-    function photo(url,alt,backup=''){
+    function photo(sources,alt){
         const wrap=make('span','picture'),img=new Image();
         wrap.append(icon('lotus'));img.loading='lazy';img.alt=alt;
-        const pool=[...new Set([url,backup].map(x=>cleanUrl(x,true)).filter(Boolean))];
+        const pool=[...new Set(sources.map(x=>cleanUrl(x,true)).filter(Boolean))];
         function next(){if(pool.length)img.src=pool.shift();else img.remove()}
         img.onerror=next;
+        img.onload=()=>{if(img.naturalWidth<150 && pool.length && /\/(?:maxres|sd|hq|mq)?default\./.test(img.src)) next()};
         if(pool.length){wrap.append(img);next()}
         return wrap;
     }
@@ -211,7 +212,7 @@
             const key=youtube(v.url),card=key?make('button'):link('',v.url);
             card.className='film'+(i===0?' lead':'');
             if(key)card.onclick=()=>play(v,key);
-            const pic=photo(v.thumbnail,'',key?'https://i.ytimg.com/vi/'+key+'/hqdefault.jpg':'images/ngoichua3.jpg');
+            const pic=photo(window.vhAnhVideo(key,i===0,v.thumbnail,v.image),'');
             const playBtn=make('span','disc');playBtn.append(icon('play'));pic.append(playBtn);
             const copy=make('span','film-copy'),date=stamp(v.created_at);
             const meta=make('span','muted',date?dateFormat.format(date):'Pháp thoại');meta.prepend(icon(date?'calendar':'lotus'));

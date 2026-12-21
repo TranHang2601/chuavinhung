@@ -1,0 +1,24 @@
+/* V44 • Tranh trang trong. Tệp WebP gồm hai cột, ba hàng. */
+#noi-dung :is(.news-intro,.temple-hero) {background:linear-gradient(105deg,#eff9f5,#f6fcf9 65%,#e6f6ef);border-color:#dbeee6}
+#noi-dung :is(.news-intro,.temple-hero) .wrap {isolation:auto}
+.tranh44 {
+ position:absolute;right:0;top:50%;transform:translateY(-50%);
+ width:min(42%,31vw,435px);aspect-ratio:1.5;
+ background:url('../images/tranh-44.webp') no-repeat 0 0 / 200% 300%;
+ mix-blend-mode:multiply;pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 92%,transparent);
+}
+.tranh44.den-long {background-position:100% 0}
+.tranh44.chuong {background-position:0 50%}
+.tranh44.sen {background-position:100% 50%}
+.tranh44.ben-do {background-position:0 100%;width:min(40%,30vw,356px)}
+#noi-dung .temple-hero .intro-copy {width:57%}
+@media(max-width:1000px) {
+ .tranh44,.tranh44.ben-do {width:39%}
+}
+@media(max-width:700px) {
+ #noi-dung :is(.news-intro,.temple-hero) .wrap {display:block;min-height:0}
+ #noi-dung :is(.news-intro,.temple-hero) .intro-copy {width:100%;max-width:none;padding:22px 0 0}
+ #noi-dung .news-intro .intro-copy p {max-width:none}
+ .tranh44,.tranh44.ben-do {display:block;position:relative;top:auto;transform:none;width:clamp(172px,54vw,234px);margin:0 auto}
+}

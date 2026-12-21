@@ -1,24 +1,24 @@
 /* Chùa Vĩnh Hưng • Kiểu hiển thị • gioi-thieu-bo-sung. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
 .stage,.history-head,.profile,.bio-title>div,.timeline,#archdesc{min-width:0;overflow-wrap:anywhere}
-.stage>h3,.bio-title h2{letter-spacing:-.025em;text-wrap:pretty;color:#511f22}
+.stage>h3,.bio-title h2{letter-spacing:-.025em;text-wrap:pretty;color:#103f39}
 .stage>h3{line-height:1.38;margin:14px 0 18px;font-size:clamp(24px,2vw,31px)}
-.article-content :is(h2,h3){text-wrap:pretty;line-height:1.4;letter-spacing:-.025em;color:#5c2027}
-.article-content h2{font-size:1.42em;border-top:1px solid #ecdfcf;padding-top:.85em;margin:1.3em 0 .54em}
-.article-content h3{font-size:1.2em;color:#773b31}
+.article-content :is(h2,h3){text-wrap:pretty;line-height:1.4;letter-spacing:-.025em;color:#12564c}
+.article-content h2{font-size:1.42em;border-top:1px solid #def3eb;padding-top:.85em;margin:1.3em 0 .54em}
+.article-content h3{font-size:1.2em;color:#07685b}
 .article-content h2:first-child{border:0;margin-top:.4em;padding:0}
 .article-content ul{list-style:disc}
 .article-content ol{list-style:decimal}
-.article-content .zoom{position:relative;cursor:zoom-in;box-shadow:0 6px 22px #4320160e;max-width:100%;margin:1.3em auto}
+.article-content .zoom{position:relative;cursor:zoom-in;box-shadow:0 6px 22px #1037310e;max-width:100%;margin:1.3em auto}
 .article-content .zoom:hover{transform:none}
 .article-content .zoom:hover img{transform:none}
 .article-content .zoom:has(+.photo-caption){margin-bottom:8px}
 .article-content .photo-caption{display:block;text-align:center;font-size:.87em;font-style:italic;color:var(--soft);line-height:1.55;margin:8px auto 1.4em;max-width:94%}
 .article-content .embed-facebook{display:block;margin:1em auto;max-width:100%}
 .article-content .facebook-link{margin:6px auto}
-.article-content blockquote,.biography .profile .article-content blockquote{border-left:4px solid #bd8743;border-radius:0 15px 15px 0;padding:1em 1.3em;margin:1.35em auto;background:linear-gradient(100deg,#fcf2df,#fffbf3);color:#5d2b26;font:italic 500 1.08em/1.7 var(--serif)}
+.article-content blockquote,.biography .profile .article-content blockquote{border-left:4px solid #48a691;border-radius:0 15px 15px 0;padding:1em 1.3em;margin:1.35em auto;background:linear-gradient(100deg,#f3fbf8,#f9fdfb);color:#12564c;font:italic 500 1.08em/1.7 var(--serif)}
 .article-content blockquote blockquote{border:none;padding:0;margin:0;background:none;font:inherit}
-.bio-bar{font-weight:800;background:linear-gradient(110deg,#fff7e6,#fffcf6)}
-.bio-title{background:linear-gradient(100deg,#fcf4e5,#fffefa);padding:20px;border-radius:15px;border:1px solid #f2e7d5}
+.bio-bar{font-weight:800;background:linear-gradient(110deg,#f3fbf8,#f9fdfb)}
+.bio-title{background:linear-gradient(100deg,#f3fbf8,#f9fdfb);padding:20px;border-radius:15px;border:1px solid #eaf8f3}
 .bio-title .zoom{position:relative}
 .biography .article-content{line-height:1.82}
 #archdesc{max-width:830px;margin:10px auto 24px}

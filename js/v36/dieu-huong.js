@@ -1,7 +1,9 @@
-/* Chùa Vĩnh Hưng • Menu và chân trang của chi-tiet-tin-tuc. Liên kết hiện hành được đánh dấu theo trang. */
+/* Chùa Vĩnh Hưng • Menu và chân trang dùng chung. Liên kết hiện hành được đánh dấu theo trang. */
 // Điều hướng và chân trang có sẵn trong trang chủ, cập nhật từ các mục công khai của Admin.
 (() => {
     'use strict';
+    const homePage=document.documentElement.hasAttribute('data-vh-home');
+    const contactPage=document.currentScript.hasAttribute('data-contact');
     const databaseURL = 'https://chuavinhhung-web-default-rtdb.asia-southeast1.firebasedatabase.app';
 
     // Giới hạn cả thời gian tải phần thân, kể cả khi trình duyệt đã nhận HTTP 200.
@@ -98,7 +100,7 @@
     }
     function anchor(item) {
         const link = make('a',item.title);
-        link.href = /^#(?:dang-ky|gioi-thieu|phat-phap|tin-tuc)$/.test(item.url) ? 'index.html'+item.url : item.url;
+        link.href = !homePage && /^#(?:dang-ky|gioi-thieu|phat-phap|tin-tuc)$/.test(item.url) ? 'index.html'+item.url : item.url;
         const path = s => s.split('/').pop().replace(/\.html$/i,'') || 'index';
         const current = path(location.pathname);
         if (link.origin === location.origin && (!link.hash || link.hash === location.hash)
@@ -204,7 +206,37 @@
         document.fonts?.addEventListener?.('loadingdone',requestFit);
         drawNav();
     }
+    // Tận dụng dữ liệu liên hệ đã có, không mở thêm kết nối Firebase.
+    let lastLogo='';
+    function branding(data) {
+        const url=typeof data?.logo==='string' && /^https:\/\//i.test(data.logo)?data.logo:'';
+        if(lastLogo!==url){
+            lastLogo=url;
+            const image=new Image();
+            image.referrerPolicy='no-referrer';
+            image.onload=()=>{
+                if(lastLogo!==url)return;
+                all('.real-logo').forEach(node=>{
+                    node.style.filter=url?'none':'';
+                    node.style.borderRadius=url?'8px':'';
+                    node.referrerPolicy='no-referrer';
+                    node.onerror=()=>{
+                        node.onerror=null;
+                        node.style.filter=node.style.borderRadius='';
+                        node.src='images/logo.png';
+                    };
+                    node.src=image.src;
+                });
+            };
+            image.src=url||'images/logo.png';
+        }
+        if(homePage && data){
+            window.vhHomeImages=data;
+            window.dispatchEvent(new Event('vh:images'));
+        }
+    }
     function populateFooter(config) {
+        branding(config.branding);
         const details = byId('contact-details');
         if (!details) return;
         const contact = [];
@@ -225,7 +257,7 @@
         row('hours','clock');
         row('phone','phone',/^\+?\d{7,15}$/.test(first)? 'tel:'+first : '');
         row('email','mail',/^[^\s@?&#]+@[^\s@?&#]+$/.test(mail)? 'mailto:'+mail : '');
-        if (contact.length) details.replaceChildren(...contact);
+        if (contactPage || contact.length) details.replaceChildren(...contact);
         const socials=byId('social-links');
         socials.replaceChildren();
         for (const label of ['Facebook','YouTube','TikTok']) {
@@ -291,11 +323,16 @@
             rows=menuRows(data) || defaultRows;
             drawNav();
         }).catch(()=>{ menuPromise=null; });
-        if (!footerPromise) footerPromise = readPublic('footer_config').then(data=>{
+        if (!contactPage && !footerPromise) footerPromise = readPublic('footer_config').then(data=>{
             footerData=data || {};
             populateFooter(footerData);
         }).catch(()=>{ footerPromise=null; });
     }
+    // Trang liên hệ đã lấy dữ liệu chân trang, tránh yêu cầu trùng.
+    if(contactPage)window.refreshContactFooter=data=>{
+        footerData=data||{};
+        populateFooter(footerData);
+    };
     function start() {
         setupScroll();
         refresh();

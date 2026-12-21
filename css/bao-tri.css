@@ -1,30 +1,30 @@
-/* V32 • Chỉnh màu nút ngay tại đây. */
-:root{--do-tram:#812e30}
+/* V44 • Chỉnh màu nút ngay tại đây. */
+:root{--ngoc:#07685b}
 *{box-sizing:border-box}
 body{
  margin:0;position:relative;isolation:isolate;min-height:100vh;min-height:100svh;
  display:grid;place-items:center;text-align:center;padding:30px 16px;
- color:#5e4b40;font:1rem/1.7 system-ui,sans-serif;
- background:radial-gradient(ellipse at 50% 34%,#fffef9 15%,#fff9ed 60%,#f9ebd6)
+ color:#07685b;font:1rem/1.7 system-ui,sans-serif;
+ background:radial-gradient(ellipse at 50% 34%,#f9fdfb 15%,#f3fbf8 60%,#eaf8f3)
 }
 /* Núi ở sau chữ, không cản thao tác khi cuộn hoặc nhấn nút. */
 .nui{position:absolute;inset:auto 0 0;width:100%;height:min(38vh,27vw);z-index:-1;pointer-events:none}
 main{width:min(100%,510px)}
-.dau-chua{display:block;width:clamp(112px,19svh,152px);height:auto;margin:0 auto 26px}
-.ten-chua{color:#925623;font-size:.8125rem;text-transform:uppercase;letter-spacing:.17em;font-weight:650;display:flex;align-items:center;justify-content:center;gap:14px}
-.ten-chua::before,.ten-chua::after{content:"";height:1px;width:40px;background:#d4ae78}
+.dau-chua{filter:hue-rotate(150deg) saturate(.78);display:block;width:clamp(112px,19svh,152px);height:auto;margin:0 auto 26px}
+.ten-chua{color:#08796b;font-size:.8125rem;text-transform:uppercase;letter-spacing:.17em;font-weight:650;display:flex;align-items:center;justify-content:center;gap:14px}
+.ten-chua::before,.ten-chua::after{content:"";height:1px;width:40px;background:#a9d7cb}
 p{margin:0;text-wrap:balance}
-h1{color:#60232a;font:700 clamp(1.5rem,4vw,2.125rem)/1.28 Georgia,serif;margin:12px 0 13px;text-wrap:balance}
+h1{color:#12564c;font:700 clamp(1.5rem,4vw,2.125rem)/1.28 Georgia,serif;margin:12px 0 13px;text-wrap:balance}
 .noi-dung p{max-width:450px;margin:auto}
 a{
  display:inline-flex;gap:9px;align-items:center;margin-top:24px;padding:11px 22px;
  min-height:46px;border-radius:12px;font-size:.9375rem;font-weight:600;
- color:white;background:var(--do-tram);text-decoration:none;box-shadow:0 5px 14px #74281c1c;transition:background .18s
+ color:white;background:var(--ngoc);text-decoration:none;box-shadow:0 5px 14px #12564c1c;transition:background .18s
 }
-a:hover{background:#612024}
-a:focus-visible{outline:3px solid #cc8633;outline-offset:4px}
-footer{margin-top:36px;color:#804825;font:italic 1rem/1.55 Georgia,serif;text-wrap:balance}
-footer svg{display:block;margin:0 auto 7px;color:#b27935}
+a:hover{background:#12564c}
+a:focus-visible{outline:3px solid #178a79;outline-offset:4px}
+footer{margin-top:36px;color:#07685b;font:italic 1rem/1.55 Georgia,serif;text-wrap:balance}
+footer svg{display:block;margin:0 auto 7px;color:#178a79}
 @media(max-width:520px){
  .noi-dung{font-size:.9375rem}
  .ten-chua{font-size:.75rem}

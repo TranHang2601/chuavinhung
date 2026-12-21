@@ -95,25 +95,22 @@
         };
         image.onerror = next;
         image.onload = () => {
-            if (image.naturalWidth < 150 && urls.length && image.src.includes('/maxresdefault.')) next();
+            if (image.naturalWidth < 150 && urls.length && /\/(?:maxres|sd|hq|mq)?default\./.test(image.src)) next();
         };
         next();
         parent.append(image);
     }
     function initGallery() {
-        const photos = all('.scene');
+        let photos = all('.scene');
         const controls = document.querySelector('.gallery-controls');
         // Đổi ảnh bằng lớp mờ chồng nhau, giữ nguyên khi người xem bấm dừng.
-        const hero=document.querySelector('.hero'), pause=id('hero-pause'), status=id('gallery-status');
+        const hero=document.querySelector('.hero'), status=id('gallery-status');
         const loaded=()=>photos.filter(node=>node.complete && node.naturalWidth);
-        const delay=8500;
-        let active, timer, inView=true, paused=false;
+        let delay=8000;
+        let active, timer, inView=true;
         function schedule() {
             clearTimeout(timer);
-            const running=!paused && !reducedMotion.matches;
-            pause.hidden=reducedMotion.matches;
-            pause.classList.toggle('stopped',!running);
-            pause.setAttribute('aria-label',running?'Tạm dừng chuyển ảnh':'Tiếp tục chuyển ảnh');
+            const running=!reducedMotion.matches;
             status.setAttribute('aria-live',running?'off':'polite');
             const canPlay=running && !controls.hidden && !document.hidden && inView;
             hero.classList.toggle('still',!canPlay);
@@ -131,19 +128,78 @@
             status.textContent=fmt(ready.indexOf(active)+1)+' / '+fmt(ready.length);
             schedule();
         }
-        function step(direction,manual=false) {
+        function step(direction) {
             const ready=loaded();
             if (!ready.length) return;
-            if (manual) paused=true;
             select(ready[(ready.indexOf(active)+direction+ready.length)%ready.length]);
         }
-        photos.forEach(img=>{
-            img.addEventListener('load',()=>select(active || photos[0]));
+        // Giữ ảnh gốc đến khi tải được banner mới. Bỏ qua ảnh hỏng.
+        function bind(img){
+            img.addEventListener('load',()=>select(active||photos[0]));
             img.addEventListener('error',()=>select(active));
-        });
-        pause.onclick=()=>{ paused=!paused; schedule(); };
-        id('hero-next').onclick=()=>step(1,true);
-        id('hero-prev').onclick=()=>step(-1,true);
+        }
+        photos.forEach(bind);
+        // V46 • Ảnh nổi độc lập với danh sách ảnh nền. Dữ liệu cũ mặc định hiện tháp.
+        const tower=hero.querySelector('.thap-vo-uu');
+        const originalTower=tower.src;
+        function applyTower(data){
+            // Các giá trị đều tính theo phần trăm. Không nhận chuỗi CSS từ dữ liệu.
+            for(const device of ['desktop','mobile']){
+                const cfg=data[device==='mobile'?'towerMobile':'towerDesktop'];
+                for(const [key,min,max,def] of [['size',55,140,100],['x',-35,35,0],['y',-35,35,0]]){
+                    const value=Number.isFinite(cfg?.[key])?Math.max(min,Math.min(max,cfg[key])):def;
+                    tower.style.setProperty('--'+device+'-'+key,key==='size'?String(value/100):value+'%');
+                }
+            }
+            const visible=data.towerVisible!==false;
+            tower.hidden=!visible;
+            hero.classList.toggle('an-thap',!visible);
+            if(!visible)return;
+            const url=typeof data.tower==='string' && /^https:\/\//i.test(data.tower) && link(data.tower,true) || originalTower;
+            tower.classList.toggle('anh-rieng',url!==originalTower);
+            if(tower.src===url)return;
+            tower.onerror=()=>{tower.onerror=null;tower.classList.remove('anh-rieng');tower.src=originalTower};
+            tower.src=url;
+        }
+        function applyImages(){
+            const data=window.vhHomeImages;
+            if(!data)return;
+            applyTower(data);
+            if(Number.isInteger(data.seconds)&&data.seconds>=3&&data.seconds<=60)delay=data.seconds*1000;
+            schedule();
+            if(!Array.isArray(data.banners))return;
+            const list=data.banners.filter(v=>typeof v==='string'&&
+                (/^https:\/\//i.test(v)||['ngoichua4.jpg','ngoichua3.jpg'].includes(v)));
+            const next=list.map((url,i)=>{
+                const img=new Image();
+                img.alt='';img.hidden=true;img.className='scene';
+                img.decoding='async';img.referrerPolicy='no-referrer';
+                img.fetchPriority=i?'low':'high';
+                img.src=url.startsWith('ngoichua')?'images/'+url:url;
+                return img;
+            });
+            // Ưu tiên đúng thứ tự đã lưu, kể cả khi ảnh sau tải nhanh hơn.
+            async function show(){
+                for(const img of next){
+                    if(!img.complete)await new Promise(done=>{
+                        img.onload=img.onerror=done;
+                        setTimeout(done,7000);
+                    });
+                    if(!img.naturalWidth)continue;
+                    if(window.vhHomeImages!==data)return;
+                    photos=next;
+                    photos.forEach(bind);
+                    hero.querySelector('.scenery').replaceChildren(...photos);
+                    select(img);
+                    return;
+                }
+            }
+            show();
+        }
+        window.addEventListener('vh:images',applyImages);
+        applyImages();
+        id('hero-next').onclick=()=>step(1);
+        id('hero-prev').onclick=()=>step(-1);
         document.addEventListener('visibilitychange',schedule);
         reducedMotion.addEventListener?.('change',schedule);
         if ('IntersectionObserver' in window) {
@@ -210,12 +266,6 @@
         a.append(cover,metadata(item,notice?'Thông báo':'Tin tức',notice),make('h3','',text(item.title)));
         const brief=summary(item.content);
         if (brief) a.append(make('p','excerpt',brief));
-        const readMore=make('span','story-link','Đọc tiếp');
-        readMore.append(icon('arrow'));
-        a.append(readMore);
-        const cue=make('span','cover-action');
-        cue.append(icon('out'));
-        cover.append(cue);
         story.append(a);
         return story;
     }
@@ -242,12 +292,7 @@
         a.setAttribute('aria-label',text(item.title)+' (mở video trong thẻ mới)');
         const cover=make('div','cover');
         const key=youtube(item.url);
-        const sources=[item.thumbnail,item.image];
-        if (key) {
-            const base='https://img.youtube.com/vi/'+key+'/';
-            if (main) sources.push(base+'maxresdefault.jpg');
-            sources.push(base+'hqdefault.jpg');
-        }
+        const sources=window.vhAnhVideo(key,main,item.thumbnail,item.image);
         picture(cover,sources);
         const play=make('span','play');
         play.append(icon('play'));
@@ -260,31 +305,101 @@
     }
     const track=id('tin-tuc-container');
     const controls=id('news-controls');
-    function alignNews() {
-        const max = track.scrollWidth - track.clientWidth;
-        const cards = track.querySelectorAll('.story');
-        const canScroll = max > 2 && cards.length>1;
-        if (canScroll) {
-            const stride=cards[1].offsetLeft-cards[0].offsetLeft;
-            const current=Math.max(1,Math.min(cards.length,Math.round(track.scrollLeft/stride)+1));
-            const label=current+' / '+cards.length;
-            if (id('news-position').textContent!==label) id('news-position').textContent=label;
-        }
-        controls.hidden=!canScroll;
-        id('tin-tuc').classList.toggle('scrollable',canScroll);
-        id('news-prev').disabled=track.scrollLeft<=2;
-        id('news-next').disabled=track.scrollLeft>=max-2;
+    // V48 • Mỗi lần trượt một bài. Hai đầu có bản đệm để vuốt liền qua điểm nối.
+    const smallNews=matchMedia('(max-width:759px)');
+    let stories=[], first=0, visibleCount=0, pad=0, settleTimer;
+    const wrapIndex=i=>(i%stories.length+stories.length)%stories.length;
+    function stride(){
+        const [a,b]=track.children;
+        return b?b.getBoundingClientRect().left-a.getBoundingClientRect().left:0;
     }
-    function shiftNews(direction) {
-        const items=track.querySelectorAll('.story');
-        if (items.length<2) return;
-        const width=items[1].offsetLeft-items[0].offsetLeft;
-        const index=direction===1?Math.floor((track.scrollLeft+2)/width)+1:Math.ceil((track.scrollLeft-2)/width)-1;
-        track.scrollTo({left:index*width,behavior:reducedMotion.matches?'auto':'smooth'});
+    function markNews(slot){
+        first=wrapIndex(slot-pad);
+        const label=(first+1)+' / '+stories.length;
+        if(id('news-position').textContent!==label)id('news-position').textContent=label;
+        Array.from(track.children).forEach((page,i)=>{
+            page.inert=i<slot||i>=slot+visibleCount;
+        });
+    }
+    function placeNews(){
+        if(!stories.length)return;
+        clearTimeout(settleTimer);
+        visibleCount=Math.min(smallNews.matches?1:3,stories.length);
+        pad=stories.length>visibleCount?visibleCount:0;
+        if(!pad)first=0;
+        track.style.setProperty('--columns',visibleCount);
+        const pages=[];
+        for(let i=-pad;i<stories.length+pad;i++){
+            const page=make('div','news-page');
+            page.append(card(stories[wrapIndex(i)]));
+            pages.push(page);
+        }
+        track.replaceChildren(...pages);
+        controls.hidden=!pad;
+        id('tin-tuc').classList.toggle('scrollable',!!pad);
+        alignNews();
+    }
+    function renderNews(items){
+        stories=items;
+        first=0;
+        placeNews();
+    }
+    function alignNews(){
+        if(!stories.length){controls.hidden=true;return}
+        const slot=pad+first;
+        track.scrollTo({left:slot*stride(),behavior:'instant'});
+        markNews(slot);
+        scheduleNews();
+    }
+    function settleNews(){
+        if(!pad||touching)return;
+        const slot=Math.round(track.scrollLeft/stride());
+        if(!Number.isFinite(slot))return;
+        first=wrapIndex(slot-pad);
+        // Đổi sang bộ bài giống hệt ở giữa, không chạy ngược về đầu.
+        if(slot!==pad+first)alignNews();
+        else markNews(slot);
+    }
+    function shiftNews(direction){
+        if(!pad)return;
+        settleNews();
+        const slot=pad+first+direction;
+        track.scrollTo({left:slot*stride(),behavior:reducedMotion.matches?'instant':'smooth'});
     }
     id('news-prev').onclick=()=>shiftNews(-1);
     id('news-next').onclick=()=>shiftNews(1);
-    track.addEventListener('scroll',alignNews,{passive:true});
+    smallNews.addEventListener('change',placeNews);
+    // Tự chuyển từng tin đã tải, không gọi lại Firebase.
+    const newsArea=id('tin-tuc');
+    let newsTimer, onScreen=!('IntersectionObserver' in window), hovering=false, touching=false;
+    function scheduleNews(){
+        clearTimeout(newsTimer);
+        const run=onScreen && !document.hidden && !reducedMotion.matches && !hovering &&
+            !touching && !newsArea.matches(':focus-within') && !controls.hidden;
+        id('news-position').setAttribute('aria-live',run?'off':'polite');
+        if(!run)return;
+        newsTimer=setTimeout(()=>shiftNews(1),6000);
+    }
+    if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+        onScreen=entry.intersectionRatio>=0.2;
+        scheduleNews();
+    },{threshold:[0,0.2]}).observe(track);
+    newsArea.addEventListener('pointerenter',e=>{hovering=e.pointerType==='mouse';scheduleNews()});
+    newsArea.addEventListener('pointerleave',()=>{hovering=false;scheduleNews()});
+    newsArea.addEventListener('pointerdown',()=>{touching=true;scheduleNews()});
+    for(const type of ['pointerup','pointercancel'])window.addEventListener(type,()=>{
+        if(touching){touching=false;clearTimeout(settleTimer);settleTimer=setTimeout(settleNews,180);scheduleNews()}
+    });
+    newsArea.addEventListener('focusin',scheduleNews);
+    newsArea.addEventListener('focusout',()=>requestAnimationFrame(scheduleNews));
+    document.addEventListener('visibilitychange',scheduleNews);
+    reducedMotion.addEventListener('change',scheduleNews);
+    track.addEventListener('scroll',()=>{
+        clearTimeout(settleTimer);
+        settleTimer=setTimeout(settleNews,120);
+        scheduleNews();
+    },{passive:true});
+    track.addEventListener('scrollend',settleNews);
     window.addEventListener('resize',alignNews,{passive:true});
     // Nếu một mục tải lỗi, các mục khác vẫn hoạt động.
     const broken=new Set();
@@ -311,15 +426,15 @@
         try {
             const records=visible(await read(path));
             if (news) {
-                track.classList.toggle('single',records.length<=1);
                 if (!records.length) status('Hiện chưa có bài viết mới.');
-                else track.replaceChildren(...records.slice(0,8).map(card));
+                else renderNews(records.slice(0,8));
             } else {
                 const items=records.filter(item=>link(item.url)).slice(0,4);
                 if(!items.length) status('Hiện chưa có video.');
                 else {
                     host.replaceChildren(video(items[0],true));
-                    if(items.length>1){
+                    if(items.length===2)host.append(video(items[1],false));
+                    if(items.length>2){
                         const list=make('div','video-list');
                         list.append(...items.slice(1).map(item=>video(item,false)));
                         host.append(list);
@@ -498,7 +613,7 @@
     // Chuyển động theo nhịp cuộn. Nội dung luôn đọc được nếu trình duyệt thiếu API hiệu ứng.
     const moving = new Map();
     const entered = new WeakSet();
-    const selectors = '.forms,.section-head,.story,.about-photo,.about-text,.talk,.vh-motto,.vh-shrine,.footer-grid>div';
+    const selectors = '.forms,.section-head,.about-photo,.about-text,.talk,.vh-motto,.footer-grid>div';
     function appear(el, delay, fromTop) {
         if (!el.animate || el.matches(':focus-within') || moving.has(el) || reducedMotion.matches) return;
         const wide = innerWidth >= 950;
@@ -509,7 +624,7 @@
             translate:side ? 60*side+'px 0' : '0 '+(fromTop ? -1 : 1)*distance+'px'
         };
         const end = { opacity:1, translate:'0 0' };
-        if (el.matches('.about-photo,.video-main,.vh-shrine')) {
+        if (el.matches('.about-photo,.video-main')) {
             start.scale='.94';
             end.scale='1';
         }
@@ -565,7 +680,7 @@
         const rows=galleries.map(el=>el.getBoundingClientRect());
         const heads=titles.map(el=>el.getBoundingClientRect());
         const amount=limit(scrollY/Math.max(r.height,1));
-        scenery.style.setProperty('--scenic-shift',(amount*(small?42:72)).toFixed(2)+'px');
+        scenery.style.setProperty('--scenic-shift',(amount*(small?10:18)).toFixed(2)+'px');
         heroCopy.style.setProperty('--vh-lift',(-amount*(small?30:52)).toFixed(2)+'px');
         if (b.bottom>=0 && b.top<=height) {
             const pos=limit((height-b.top)/(height+b.height));

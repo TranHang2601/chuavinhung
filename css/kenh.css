@@ -1,0 +1,8 @@
+/* Nhận diện các kênh ở chân trang và trang Liên hệ. Chỉ tô biểu tượng chính. */
+:is(#channels,#social-links) [aria-label=Facebook] {--brand:#0866ff;--pale:#edf5ff}
+:is(#channels,#social-links) [aria-label=YouTube] {--brand:#ed0014;--pale:#fff2f3}
+:is(#channels,#social-links) [aria-label=TikTok] {--brand:#101218;--pale:#f4f6f8}
+#footer-container #social-links a {background:white;border:0;color:var(--brand)}
+#footer-container #social-links a:hover {background:var(--pale)}
+#channels a svg:first-child {color:var(--brand);stroke:none}
+:is(#channels,#social-links) [aria-label=TikTok] svg:first-child {filter:drop-shadow(-1.25px -1px #25f4ee) drop-shadow(1.25px 1px #fe2c55)}

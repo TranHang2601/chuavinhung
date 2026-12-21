@@ -1,19 +1,19 @@
 /* Chùa Vĩnh Hưng • Kiểu hiển thị • chi-tiet-tin-tuc-bo-sung. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
 .item-meta .label{border:1px solid transparent;border-radius:9px;padding:5px 12px;overflow-wrap:anywhere}
 #news-title{text-wrap:pretty;letter-spacing:-.027em;line-height:1.32}
-.article-header .byline{border-top:1px solid #eadfd2;padding-top:15px}
-#news-image-wrapper .photo{box-shadow:0 8px 24px #48210710}
-#news-toc{border:1px solid #eadbc4;border-radius:14px;padding:13px 20px;background:#fffaf0;margin-bottom:26px}
+.article-header .byline{border-top:1px solid #def3eb;padding-top:15px}
+#news-image-wrapper .photo{box-shadow:0 8px 24px #10373110}
+#news-toc{border:1px solid #def3eb;border-radius:14px;padding:13px 20px;background:#f9fdfb;margin-bottom:26px}
 #news-toc summary{color:var(--wine);font-weight:800;cursor:pointer}
-#news-toc a{display:block;color:#614333;margin:9px 0 3px;border-left:2px solid #d6a650;padding-left:14px;font-weight:700}
+#news-toc a{display:block;color:#07685b;margin:9px 0 3px;border-left:2px solid #78baaa;padding-left:14px;font-weight:700}
 #news-toc a.subheading{margin-left:17px;font-weight:550}
 #news-toc a:hover{color:var(--wine);text-decoration:underline}
 #news-content :is(h2,h3){text-wrap:pretty;scroll-margin-top:14px}
-#news-content h2{border-top:1px solid #ebdfd0;padding-top:.9em}
-#news-content h3{color:#763832}
+#news-content h2{border-top:1px solid #def3eb;padding-top:.9em}
+#news-content h3{color:#07685b}
 #news-content figure{margin:1.6em auto}
 #news-content figcaption{font-style:italic;font-size:.86em;line-height:1.55;margin:.8em auto;max-width:94%}
-#news-content blockquote{border-left:4px solid #bc873b;border-radius:0 16px 16px 0;background:linear-gradient(100deg,#fcf2df,#fffbf3);font-style:italic;line-height:1.7}
+#news-content blockquote{border-left:4px solid #178a79;border-radius:0 16px 16px 0;background:linear-gradient(100deg,#f3fbf8,#f9fdfb);font-style:italic;line-height:1.7}
 #news-content blockquote blockquote{border:none;background:none;margin:0;padding:0;font:inherit}
 #news-content :is(ul,ol){list-style-position:outside}
 #news-content ul{list-style-type:disc}

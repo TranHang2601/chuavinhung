@@ -1,0 +1,86 @@
+/* V42 • Hàng ảnh thu gọn, mở trình chỉnh riêng khi cần. */
+#vh-pictures {padding:clamp(14px,2.2cqw,32px);margin-bottom:28px;background:white;border:1px solid #dfe6f0;border-radius:19px;color:#18304c;font-size:14px}
+#vh-pictures [hidden]{display:none!important}
+#vh-pictures h3 {font-size:16px;font-weight:750;line-height:1.4;margin:0}
+#vh-pictures .vh-pic-head h3 {font-size:18px}
+#vh-count {display:inline-block;color:#2755ae;background:#eaf2ff;padding:2px 8px;border-radius:8px;font-size:14px}
+.vh-logo-slot {background:#f6f9fe;border-radius:14px;padding:0 16px;margin:20px 0 24px}
+.vh-pic-head,.vh-pic-save,.vh-pic-buttons,.vh-pic-bar,.vh-order {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vh-pic-head,.vh-pic-save,.vh-pic-bar {justify-content:space-between}
+.vh-pic {display:grid;grid-template-columns:128px minmax(0,1fr) auto auto;align-items:center;column-gap:20px;padding:14px 0}
+.vh-pics-grid .vh-pic {border-bottom:1px solid #e6ebf2}
+.vh-pic.logo {grid-template-columns:72px minmax(0,1fr) auto}
+.vh-pic-view {aspect-ratio:16/9;background:#e5effa;border-radius:10px;overflow:hidden}
+.logo .vh-pic-view {aspect-ratio:1;background:white;border-radius:50%}
+.vh-pic-view img {width:100%;height:100%;object-fit:cover;display:block}
+.logo .vh-pic-view img {object-fit:contain}
+.vh-pic-view img:not([src]) {display:none}
+#vh-pictures small,#vh-pictures .vh-edit p {color:#526883;font-size:13px;margin:3px 0 0}
+#vh-pictures button {background:white;color:#2655a9;border:1px solid #d5e1f0;border-radius:10px;min-height:42px;padding:8px 13px;font-size:14px;cursor:pointer;font-weight:700}
+#vh-pictures button:disabled {opacity:.55;cursor:default}
+#vh-pictures .vh-order {gap:4px;justify-content:flex-end}
+#vh-pictures .vh-order button,#vh-pictures #vh-default {color:#46607e;border-color:transparent;padding-inline:8px}
+#vh-pictures .vh-order button:last-child,#vh-pictures output.bad {color:#b11c40}
+#vh-pictures .vh-order button:hover {background:#eff4fb}
+#vh-pictures #vh-add,#vh-pictures .vh-pic-buttons button:first-child,#vh-pictures .vh-change[aria-expanded=true] {background:#eaf2ff;color:#164dbd;border-color:transparent}
+.vh-edit {grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px 18px;background:#f6f9fe;border-radius:12px;padding:15px;margin-top:14px}
+.vh-pic-buttons {grid-row:2}
+.vh-edit label,.vh-edit p {grid-column:2}
+#vh-pictures input:not([type=file]) {width:100%;min-width:0;min-height:44px;border:1px solid #cfdbe9;border-radius:10px;padding:8px 10px;font-size:16px;background:white}
+#vh-pictures #vh-seconds {width:72px;display:inline-block;margin-inline:6px}
+.vh-pic-bar {padding:14px 0}
+.vh-pic-save {padding-top:16px;border-top:1px solid #e4eaf1}
+#vh-pictures output {color:#24635b}
+#vh-pictures button[type=submit] {background:#225dd8;color:white;padding-inline:22px;border:0;min-height:45px;margin-left:auto}
+@container ds (max-width:760px){
+ .vh-pic {grid-template-columns:86px minmax(0,1fr) auto;column-gap:10px}
+ .vh-order {grid-column:1/-1;margin-top:6px}
+ .vh-edit {display:flex;flex-direction:column;align-items:stretch;padding:12px}
+ .vh-logo-slot {padding-inline:9px}
+ .vh-pic.logo {grid-template-columns:54px minmax(0,1fr) auto}
+ #vh-pictures button {padding:7px 9px;min-height:44px;font-size:13px}
+ #vh-pictures .vh-pic-head h3 {font-size:16px}
+ #vh-pictures h3 {font-size:15px}
+ #vh-pictures .vh-pic-head {gap:6px}
+ .vh-pic-bar {gap:4px}
+ #vh-pictures button[type=submit] {width:100%}
+}
+@container ds (max-width:350px){
+ .vh-pic {grid-template-columns:66px minmax(0,1fr) auto;column-gap:7px}
+ #vh-pictures .vh-pic-head h3 {font-size:15px}
+ #vh-pictures small {font-size:12px}
+}
+/* V46 • Giữ ảnh tháp tách biệt với các banner có thể sắp xếp. */
+.vh-tower-slot {margin:-14px 0 24px;background:#f6f9fe;padding:0 16px;border-radius:14px}
+.vh-pic.tower {grid-template-columns:72px minmax(0,1fr) auto}
+.tower .vh-pic-view {aspect-ratio:1;background:#d4eee8}
+.tower .vh-pic-view img {object-fit:contain}
+#vh-pictures .vh-show-tower {display:flex;align-items:center;gap:7px;min-height:40px;background:none;border:0;padding:0;font-size:13px;color:#51647c}
+#vh-pictures .vh-show-tower::before {content:"";width:38px;height:22px;border-radius:14px;background:radial-gradient(circle at 11px 50%,white 8px,transparent 9px),#728096}
+#vh-pictures .vh-show-tower[aria-checked=true] {color:#086c59}
+#vh-pictures .vh-show-tower[aria-checked=true]::before {background:radial-gradient(circle at 27px 50%,white 8px,transparent 9px),#098470}
+@container ds (max-width:760px){
+ .vh-tower-slot {padding-inline:9px}
+ .vh-pic.tower {grid-template-columns:54px minmax(0,1fr) auto}
+}
+@container ds (max-width:350px){
+ .vh-pic.tower .vh-show-tower {grid-column:1/-1}
+ #vh-pictures .vh-show-tower {font-size:12px;gap:5px;flex-wrap:wrap}
+}
+/* V47 • Căn ảnh tháp trên hai kích thước màn hình. */
+#vh-fit {margin:-18px 0 24px;border:1px solid #dbe6f4;background:#f7faff;border-radius:14px;padding:0 16px}
+#vh-fit summary {padding:14px 0;color:#204e9e;cursor:pointer;font-weight:750}
+#vh-fit .fit-tabs {display:flex;gap:6px;margin-bottom:15px}
+#vh-fit .fit-tabs button[aria-pressed=true] {background:#2058c9;border-color:#2058c9;color:white}
+#vh-fit .fit-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,30%);gap:22px;align-items:center;padding-bottom:18px}
+#vh-fit .fit-canvas {background:#e6edf6;position:relative;overflow:hidden;border-radius:10px;min-width:0}
+#vh-fit iframe {position:absolute;left:50%;top:0;display:block;pointer-events:none;transform-origin:top left;border:0;max-width:none}
+#vh-fit label {display:grid;grid-template-columns:1fr auto;font-size:14px;font-weight:700;align-items:center}
+#vh-fit b {color:#2058c9;font-variant-numeric:tabular-nums}
+#vh-pictures #vh-fit input[type=range] {grid-column:1/-1;accent-color:#225dd8;background:transparent;padding:0;border:0;cursor:pointer;margin:0;min-height:38px;appearance:auto}
+#vh-fit .fit-note {font-size:13px;line-height:1.5;color:#465d76;margin:8px 0 0}
+@container ds (max-width:800px){
+ #vh-fit {padding:0 10px}
+ #vh-fit .fit-columns {grid-template-columns:100%;gap:14px}
+ #vh-fit .fit-tabs button {flex:1;padding-inline:3px}
+}

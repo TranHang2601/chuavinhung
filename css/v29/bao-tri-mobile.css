@@ -1,4 +1,0 @@
-/* Chùa Vĩnh Hưng • Kiểu hiển thị • bao-tri-mobile. Điều chỉnh cỡ chữ, khoảng cách và màu tại đây. */
-@media (max-width:767px) {
-body h2.text-3xl {font-size:24px;line-height:1.35;text-wrap:balance}
-}

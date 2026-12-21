@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="css/danh-sach.css">
 <link rel="stylesheet" href="css/the-va-lich.css">
 <link rel="stylesheet" href="css/cai-dat.css">
+<link rel="stylesheet" href="css/hinh-anh.css?v=47">
 </head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -615,6 +616,41 @@
 
             <!-- Quản trị • footer -->
             <section id="tab-sec-footer" class="hidden ds30">
+    <!-- Logo và ảnh trình chiếu dùng chung quyền với mục liên hệ -->
+    <form id="vh-pictures">
+        <h2>Logo chùa &amp; banner trang chủ</h2>
+        <div class="vh-logo-slot"></div>
+        <div class="vh-tower-slot"></div>
+        <details id="vh-fit">
+          <summary>Kích thước và vị trí tháp</summary>
+          <div class="fit-tabs">
+            <button type="button" data-device="desktop" aria-pressed="true">Máy tính</button>
+            <button type="button" data-device="mobile" aria-pressed="false">Điện thoại</button>
+          </div>
+          <div class="fit-columns">
+            <div class="fit-canvas"><iframe title="Xem trước banner" sandbox="allow-same-origin" tabindex="-1"></iframe></div>
+            <div class="fit-sliders"><label>Kích thước<b></b><input type="range" data-axis="size" min="55" max="140" step="1"></label>
+<label>Trái ↔ Phải<b></b><input type="range" data-axis="x" min="-35" max="35" step="1"></label>
+<label>Lên ↕ Xuống<b></b><input type="range" data-axis="y" min="-35" max="35" step="1"></label>
+
+              <button type="button" id="fit-reset">Đặt lại trên máy tính</button>
+              <p class="fit-note"></p>
+            </div>
+          </div>
+        </details>
+        <div class="vh-pic-head">
+            <h3>Banner trang chủ <span id="vh-count"></span></h3>
+            <button type="button" id="vh-add">＋ Thêm banner</button>
+        </div>
+        <div class="vh-pics-grid"></div>
+        <div class="vh-pic-bar">
+            <label>Chuyển ảnh sau <input id="vh-seconds" type="number" value="8" required min="3" max="60" step="1" inputmode="numeric"> giây</label>
+            <button type="button" id="vh-default">Khôi phục 2 banner gốc</button>
+        </div>
+        <div class="vh-pic-save"><output role="status"></output>
+            <button type="submit">Lưu hình ảnh</button>
+        </div>
+    </form>
     <!-- Cấu hình liên hệ • Kiểu trình bày trong css/danh-sach.css -->
     <div class="ds-head">
         <h2><i aria-hidden="true"><svg width="1.15em" height="1.15em" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h15v18H5zM3 7h3m-3 5h3m-3 5h3M15 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M9 17c0-5 7-5 7 0"/></svg></i> Cấu hình liên hệ</h2>
@@ -783,7 +819,7 @@
 <div class="w-title"><label for="news-title">Tiêu đề bài viết</label><textarea id="news-title" required rows="1" oninput="autoGenerateSlug();writer.size()" placeholder="Nhập tiêu đề bài viết…"></textarea></div>
 <div id="w-tools" role="toolbar" aria-label="Định dạng bài viết"></div>
 <div id="wysiwyg-editor" role="textbox" aria-label="Nội dung bài viết" aria-multiline="true" contenteditable="true" class="w-prose" spellcheck="true"></div>
-<div class="w-foot"><span id="w-count"></span><span>Ctrl + Z để hoàn tác</span></div>
+<div class="w-foot"><span id="w-count"></span><span>Enter để thoát trích dẫn · Shift + Enter để xuống dòng</span></div>
 </div>
 <aside class="w-side">
 <section><h4><i class="fa-solid fa-sliders"></i> Thiết lập bài viết</h4>
@@ -1109,7 +1145,7 @@
 
     <script src="js/gioi-thieu.js"></script>
 <script src="js/the-tin.js"></script>
-<script src="js/lien-he.js"></script>
+<script src="js/lien-he.js?v=41"></script>
 <script src="js/tin-tuc.js"></script>
 <script src="js/video.js"></script>
 <script src="js/hoi-dap.js"></script>
@@ -1118,7 +1154,8 @@
 <script src="js/menu.js"></script>
 <script src="js/tai-khoan.js?v=35"></script>
 <script src="js/danh-sach.js"></script>
-<script src="js/he-thong.js?v=35"></script>
+<script src="js/he-thong.js?v=48"></script>
+<script src="js/hinh-anh.js?v=47"></script>
 <script src="js/anh-du-phong.js"></script>
 <script src="../js/lich-viet.js"></script>
 </body>

@@ -1,0 +1,44 @@
+/* V39 dùng chung • Bảng màu và khoảng cách */
+:root,#header-container,#footer-container {
+    --wine:#08796b; --deep:#103f39; --bronze:#08796b; --cream:#f2f9f6;
+    --ink:#183e39; --soft:#516762; --line:#ddebe5;
+}
+body,#header-container,#header-container #home-header { background:white }
+#header-container .brand {color:var(--deep)}
+#header-container .main-cta:hover,.hero .gold:hover {background:#096457}
+#header-container #menu-toggle,#header-container #mobile-links a[aria-current] {background:var(--cream);color:var(--wine)}
+#header-container #nav-items a:hover {color:var(--wine)}
+#header-container .real-logo {filter:hue-rotate(166deg) saturate(.65)}
+#header-container .vh-progress {background:#78baaa}
+/* Giữ bố cục và tranh chùa của chân trang V37. Màu các lớp núi nằm trong SVG của từng HTML. */
+#footer-container {--sun:#cde9e0;--ivory:#f9fdfb;--pearl:#deeee7;--edge:#ffffff38}
+#footer-container #home-footer {background:linear-gradient(#103f39 0 38%,#0a3631 100%)}
+#footer-container .vh-sunset {background:linear-gradient(white 4%,#f1faf6 56%,#e1f4ea)}
+#footer-container .vh-motto p {color:#103f39;text-shadow:0 1px 12px #fff}
+#footer-container .real-logo {filter:hue-rotate(166deg) saturate(.65)}
+#footer-container #visit-photo span {background:#103f39ed}
+/* Trang Liên hệ V37 • Giữ tranh và bố cục, làm mềm phần liên hệ. */
+.news-intro {background:linear-gradient(105deg,#f5fcf8,#e6f6ef 50%,#d3eee3);border-color:#cde6da}
+.news-intro h1 span {color:var(--wine)}
+.news-intro p {color:#3f5f56}
+
+.badge,.disc {background:#e7f5ef}
+.btn.wine:hover {background:#096457}
+#visit {border-radius:24px;box-shadow:0 14px 42px #12583b0c;border-color:#d9ebe3}
+.contact-list {background:linear-gradient(145deg,#f2fbf6,white 70%)}
+.contact-list .info {gap:15px;line-height:1.55}
+.contact-list .info>div {min-width:0}
+.contact-list .eyebrow {font-size:13px;letter-spacing:.01em;color:#57736a;text-transform:none}
+.contact-list .badge {background:#def3ea;color:#137663}
+.contact-list .info:nth-of-type(2) .badge {background:#eaf8f3;color:#08796b}
+.contact-list .info:nth-of-type(3) .badge {background:#e5f2ff;color:#2365ad}
+.contact-list .btn {border-radius:28px}
+#networks {gap:20px}
+#networks #channels a {border:none;background:var(--pale);border-radius:25px;min-height:48px;padding:12px 18px;gap:12px}
+#channels a svg:last-child {opacity:.68}
+@media(max-width:700px){
+ #visit {border-radius:18px}
+ .contact-list {padding:21px 17px}
+ .contact-list .info {gap:11px;font-size:16px;margin-top:17px}
+ #networks {gap:14px}
+}

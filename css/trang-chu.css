@@ -1,0 +1,257 @@
+/* Ảnh chùa hòa vào nền sáng. Trên điện thoại ảnh nằm dưới lời chào. */
+.hero {position:relative;isolation:isolate;background:#eff9f5;overflow:hidden}
+.hero .scenery {left:auto;right:0;width:63%;mask-image:linear-gradient(90deg,transparent,#0002 12%,#000c 38%,#000 53%)}
+.hero .scenery::after {content:"";background:linear-gradient(0deg,#02332a36,transparent 32%)}
+.hero .scene {object-position:center 48%;filter:saturate(.88)}
+.hero .hero-inner {position:relative;display:flex;align-items:center;min-height:clamp(462px,36.5vw,620px);padding:68px 0 112px}
+.hero-text {width:50%}
+.hero .invocation {display:flex;align-items:center;gap:10px;font:800 clamp(11px,.9vw,14px)/1.6 "Nunito Sans",Arial,sans-serif;letter-spacing:.115em;text-transform:uppercase;color:#157968;text-shadow:none}
+.invocation .icon {width:30px;height:30px;stroke-width:1.25}
+.hero h1 {font-size:clamp(44px,5vw,76px);line-height:1.24;letter-spacing:-.045em;color:var(--deep);text-shadow:none;margin:14px 0}
+.hero .welcome {max-width:min(440px,88%);font-size:clamp(17px,1.3vw,20px);line-height:1.65;color:#365950;text-wrap:pretty}
+.hero .hero-actions {gap:24px;margin-top:27px;align-items:center}
+.hero-actions .btn {border-radius:36px;font-size:16px;min-height:48px}
+.hero-actions .gold {color:white;background:var(--wine);padding-inline:23px}
+.hero-actions .glass,.hero-actions .glass:hover {color:var(--wine);background:none;border:0;backdrop-filter:none;padding:0}
+.hero .hero-actions .btn:hover {transform:translateY(-2px);box-shadow:none}
+.hero .gallery-controls {display:flex;position:absolute;align-items:center;bottom:76px;right:0;background:#15362da6;color:white;backdrop-filter:blur(10px);border-radius:30px;font:700 13px Arial,sans-serif;padding-inline:3px}
+.hero .gallery-controls button {background:none;color:white;border:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.hero .gallery-controls button:hover {background:#fff3}
+.gallery-controls .icon {width:18px}
+.hero #gallery-status {min-width:49px}
+/* Đăng ký Phật sự */
+.forms {background:white;border-radius:22px;box-shadow:0 8px 35px #184d4010,0 2px 5px #17493a09;border:1px solid #e2eee9}
+.forms .reg-heading {background:#e1f4ec;color:var(--deep)}
+.forms .reg-heading svg {color:#15806922}
+.reg .emblem {color:#087868;background:#e0f5ee}
+#btn-open-quyy .emblem {color:#406eac;background:#e8f2fe}
+/* V43 • Lớp phủ khi rê chuột và khi chọn bằng bàn phím. */
+.forms .reg::after {background:linear-gradient(180deg,#effaf6,#dff5ed)}
+.forms .reg:is(:hover,:focus-visible,:active) {background:#e7f8f2}
+#reg-options .reg:is(:hover,:focus-visible,:active) .emblem {background:#087869;color:white;box-shadow:0 4px 12px #08786922}
+.forms .reg:is(:hover,:focus-visible,:active) .reg-info strong {color:#076859}
+.forms .reg:focus-visible {outline:2px solid #087869}
+.forms #reg-retry:hover {background:#dff5ed;color:#07574b}
+.reg-info strong {font-size:clamp(17px,1.35vw,21px)}
+.reg-state {color:var(--soft)}
+.reg>.icon {color:#498278}
+.reg-panel {border-radius:inherit}
+/* Tin tức • trượt từng bài. Video giữ bố cục V37. */
+.block,#tin-tuc {padding-block:clamp(48px,4.7vw,78px)}
+.section-head {margin-bottom:25px}
+.section-head h2,.about-text h2 {font-size:clamp(28px,2.45vw,40px);letter-spacing:-.035em}
+.round {border-color:#d2e5df;background:#fff}
+.news-page {flex:0 0 calc((100% + var(--gap)) / var(--columns,1) - var(--gap));scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
+.news-page>.story:only-child {max-width:680px;width:100%;margin:auto}
+.story>a,.story>a:hover {border:none;box-shadow:none;background:transparent;border-radius:0;transform:none}
+.story .cover {border-radius:16px;aspect-ratio:16/10}
+.story .meta {margin:17px 0 8px;font-size:13px;gap:10px}
+.story .category {color:#08796b;border-color:#d0dfd9;padding-right:10px}
+.story h3,.story .excerpt {margin-inline:0}
+.story h3 {font-size:clamp(19px,1.5vw,24px)}
+.story .excerpt {font-size:15.5px}
+.about {gap:6%}
+.about .about-photo {order:2;margin:0}
+.about-photo::before {display:none}
+.about .inset {border-radius:22px}
+.about-text p:not(.kicker) {color:var(--soft)}
+.about-text .text-link {border:0}
+.place {background:white}
+@media (max-width:1100px) {
+    .hero-text {width:54%}
+    .hero .scenery {width:59%}
+    .hero .hero-actions {gap:16px}
+    .hero-actions .btn {font-size:14px}
+    .hero-actions .gold {padding-inline:16px}
+}
+@media (max-width:999px){
+    .hero .hero-inner {min-height:415px;padding:46px 0 80px}
+    .hero .invocation {letter-spacing:.05em}
+    .hero .gallery-controls {bottom:56px}
+    .forms .reg-heading {background:white;padding-bottom:4px}
+    .forms .reg-heading svg {display:none}
+    .forms .reg {padding-block:14px}
+    .forms .reg .emblem {width:46px}
+    .forms .reg .emblem svg {width:28px}
+    .about {gap:26px}
+}
+@media(max-width:759px){
+    .hero .hero-inner {display:block;min-height:0;padding:30px 0 calc(54vw + 36px)}
+    .hero-text {width:100%;text-align:center}
+    .hero .invocation {justify-content:center;font-size:clamp(9px,2.65vw,12px);gap:7px;letter-spacing:.055em}
+    .invocation .icon {width:22px;height:22px}
+    .hero h1 {font-size:clamp(32px,9.3vw,49px);margin:8px 0}
+    .hero .welcome {font-size:15px;max-width:370px;margin:auto;line-height:1.55;text-wrap:balance}
+    .hero .hero-actions {margin-top:16px;justify-content:center;gap:18px}
+    .hero .hero-actions .btn {flex:none;font-size:14px;min-height:44px}
+    .hero .scenery {inset:auto 0 0;width:100%;height:calc(54vw + 38px);mask-image:linear-gradient(transparent,black 24%)}
+    .hero .gallery-controls {bottom:42px;font-size:12px;background:#143e35ad}
+    .hero .gallery-controls button {width:40px;height:40px}
+    .forms {margin-top:-28px;border-radius:18px}
+    .forms .reg-heading {padding:15px 0 0}
+    .forms .reg-heading h2 {font-size:18px}
+    .forms .reg {gap:7px;padding:12px 0 16px}
+    .forms .reg-info strong {font:800 clamp(12px,3.42vw,16px)/1.4 "Nunito Sans",Arial,sans-serif}
+    .reg-state {font-size:11px}
+    .forms .reg-feedback {min-height:66px}
+    .block,#tin-tuc {padding-block:35px}
+    #tin-tuc.scrollable {padding-bottom:98px}
+    .pair {bottom:32px}
+    .section-head {align-items:center;gap:6px;margin-bottom:16px}
+    .section-head h2 {font-size:clamp(19px,5.55vw,25px)}
+    .section-head .text-link {margin:0;font-size:13px}
+    .news-page {display:flex;flex-direction:column;gap:16px}
+    .news-track {align-items:flex-start}
+    .story .meta {margin:12px 0 6px}
+    .story .excerpt {font-size:15px;line-height:1.55}
+    .about .about-photo {order:0}
+    .about .about-text {order:1}
+    .about .about-text p:not(.kicker) {font-size:15px}
+}
+@media(max-width:374px){
+    .hero .hero-actions {gap:10px}
+    .hero .hero-actions .btn {font-size:13px}
+    .hero-actions .gold {padding-inline:12px}
+    .section-head .text-link .icon {display:none}
+}
+/* Giữ mái chùa trong khung khi bật chuyển ảnh */
+html[data-motion=on] .hero .scenery .scene {top:-12px;bottom:-12px;height:calc(100% + 24px)}
+/* Video pháp thoại • một video chính và các video trước đó */
+#home-video-container {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.video-main:only-child {grid-column:1/-1;width:min(100%,820px);margin:auto}
+.talk .category {color:var(--wine)}
+#home-video-container>.talk {display:block}
+#home-video-container>.talk h3 {font-size:clamp(21px,1.85vw,28px)}
+.video-list {display:grid;grid-auto-rows:1fr;min-width:0}
+.video-list .talk {padding-block:15px;gap:clamp(12px,1.4vw,22px)}
+.video-list .talk+.talk {border-top:1px solid var(--line)}
+.video-list .meta {margin:0 0 6px;font-size:13px}
+.video-list h3 {font-size:clamp(16px,1.33vw,21px)}
+@media(min-width:760px){
+ .video-list .talk:first-child {padding-top:0}
+ .video-list .talk:last-child {padding-bottom:0}
+}
+@media(max-width:759px){
+ #home-video-container {display:block}
+ #home-video-container>.talk h3 {font-size:19px}
+ .video-list {margin-top:16px;grid-auto-rows:auto}
+ .video-list .talk,#home-video-container>.talk+.talk {display:grid;grid-template-columns:34% minmax(0,1fr);padding-block:14px;gap:12px}
+ .talk:not(.video-main) .cover {aspect-ratio:1.4;border-radius:10px}
+ #home-video-container .talk:not(.video-main) h3 {font-size:16px;line-height:1.4}
+ .talk:not(.video-main) .play {width:34px;height:34px}
+ .talk:not(.video-main) .meta {margin:0 0 4px;font-size:12px}
+}
+
+/* V40 • Khung ngoài của ba mẫu đăng ký. Nội dung nằm ở css/v29/dang-ky.css */
+.form-box .dlg-heading {background:linear-gradient(115deg,#f6fcfa,#dcf4eb);border-color:#d1e8de}
+.form-box .dlg-heading .temple-name {color:var(--wine)}
+.form-box .dlg-heading .round {background:#ffffffed;border-color:#c8ded7;min-width:44px;min-height:44px}
+.form-box .dlg-heading h2 {color:var(--deep)}
+.form-box::backdrop {background:#072e2980}
+
+/* V44 • Ghé thăm chùa. Dùng nền xanh đen và chữ sáng riêng cho vùng này. */
+#ghe-chua {background:radial-gradient(ellipse at 50% 0%,#103b40,transparent 67%),#061b25;color:white;padding:clamp(46px,5.3vw,86px) 0}
+#ghe-chua .ghe-nhan {display:flex;gap:10px;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.16em;color:#91e1d0;font:inherit;font-size:12px;font-weight:800;margin:0}
+#ghe-chua .ghe-nhan .icon {width:25px;height:25px}
+#noi-dung #ghe-chua h2 {color:white;text-align:center;line-height:1.24;font-size:clamp(30px,3.1vw,48px);margin:16px 0 clamp(28px,3vw,50px);letter-spacing:-.025em}
+#ghe-chua em {color:#8ae2cb;font-weight:500}
+.ghe-loi {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,26px)}
+.ghe-loi a {background:#0f303b;border:1px solid #28505a;border-radius:18px;padding:clamp(20px,2vw,32px);position:relative;transition:background .2s,border-color .2s;text-decoration:none}
+.ghe-loi a::after {content:'↗';position:absolute;right:24px;top:24px;color:#92dbcb;font:23px/1 system-ui}
+.ghe-loi a:is(:hover,:focus-visible) {background:#13444a;border-color:#75ceba;outline-color:#96efdf}
+.ghe-loi span {color:#80deca;font:500 38px/1 var(--serif)}
+#noi-dung #ghe-chua h3 {color:white;margin:18px 0 8px;font:inherit;font-size:clamp(18px,1.5vw,22px);line-height:1.35;font-weight:800}
+#ghe-chua .ghe-loi p {margin:0;font-size:16px;color:#c6dedf;line-height:1.65}
+@media(max-width:760px){
+ .ghe-loi {grid-template-columns:1fr;gap:12px}
+ .ghe-loi a {display:grid;grid-template-columns:auto 1fr;gap:5px 14px;padding:18px 16px}
+ .ghe-loi span {font-size:24px;grid-row:1/3}
+ .ghe-loi a::after {font-size:18px;right:15px;top:20px}
+ #noi-dung #ghe-chua h3 {margin:0;padding-right:19px;font-size:17px}
+ #ghe-chua .ghe-loi p {font-size:14px;line-height:1.55}
+ #ghe-chua .ghe-nhan {font-size:10px;letter-spacing:.12em}
+ #noi-dung #ghe-chua h2 {font-size:clamp(23px,6.6vw,29px)}
+}
+
+/* V45 • Đỉnh tháp vượt mép trên của ảnh nền. Không cắt phần tràn của .hero. */
+.hero {margin:clamp(52px,5vw,80px) auto 0;width:calc(100% - clamp(32px,4vw,84px));max-width:1840px;overflow:visible;background:#063e37;border-radius:26px}
+.hero .scenery {inset:0;width:100%;height:100%;mask-image:none;border-radius:inherit}
+.hero .scene {filter:saturate(.7);object-position:50% 52%}
+.hero .scenery::after {background:linear-gradient(90deg,#032e2cfa 0%,#063e39df 37%,#07474064 79%,#0738329c),linear-gradient(0deg,#041f21aa,transparent 48%)}
+.hero .hero-inner {width:min(88%,1232px);min-height:clamp(455px,37vw,595px);padding:62px 0 132px}
+.hero .thap-vo-uu {position:absolute;right:5%;bottom:-12px;height:calc(100% + clamp(50px,5vw,78px));width:44%;object-fit:contain;object-position:bottom center;pointer-events:none;filter:drop-shadow(0 10px 22px #001e2433)}
+.hero .hero-text {width:54%}
+.hero .invocation {color:#a4efda}
+#noi-dung .hero h1 {color:white;font-size:clamp(40px,4.65vw,77px)}
+.hero .welcome {color:#e0f6ee}
+.hero .hero-actions .gold {background:#abf1dc;color:#073c35}
+.hero .hero-actions .gold:is(:hover,:focus-visible) {background:white;color:#073c35}
+.hero .hero-actions .glass,.hero .hero-actions .glass:hover {color:white}
+.hero .hero-actions .glass:hover {text-decoration:underline;text-underline-offset:5px}
+.hero .gallery-controls {left:0;right:auto;bottom:58px;background:#001e215c;border:1px solid #ffffff50}
+.hero .gallery-controls button:hover {background:#ffffff28}
+#dang-ky.forms {margin-top:-32px;width:min(88%,1232px)}
+@media(min-width:760px) and (max-width:1050px){
+ .hero .hero-inner {width:92%;padding:40px 0 124px;min-height:390px}
+ .hero .thap-vo-uu {width:46%;right:0;object-fit:cover;object-position:top center;height:calc(100% + 60px);bottom:-10px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 96%,transparent)}
+ .hero .hero-actions {gap:12px}
+ .hero .welcome {max-width:100%}
+ .hero .gallery-controls {bottom:48px}
+}
+@media(max-width:759px){
+ .hero {width:calc(100% - 20px);margin:14px auto 0;border-radius:20px;--thap:clamp(235px,68vw,311px)}
+ .hero .hero-inner {width:94%;padding:28px 0 calc(var(--thap) + 10px)}
+ .hero .scenery::after {background:linear-gradient(180deg,#032e2cf7,#063e39e0 43%,#093f3c47 79%,#0328238a)}
+ .hero .hero-text {width:100%}
+ #noi-dung .hero h1 {font-size:clamp(30px,9vw,46px)}
+ .hero .welcome {max-width:96%;font-size:14px}
+ .hero .hero-actions {gap:12px}
+ .hero .hero-actions .btn {font-size:13px;padding-inline:8px}
+ .hero .hero-actions .gold {padding-inline:13px}
+ .hero .thap-vo-uu {height:calc(var(--thap) + 22px);width:81%;right:0;bottom:-12px;object-position:bottom right}
+ .hero .gallery-controls {bottom:39px;left:1%;background:#042b2de3}
+ #dang-ky.forms {margin-top:-20px;width:calc(100% - 34px)}
+}
+/* Chỉ tạo bóng ngay dưới nút phát, giữ độ sáng của ảnh. */
+#home-video-container .cover::after {background:none}
+#home-video-container .play {box-shadow:0 3px 16px #001f2359}
+@media(hover:hover){#home-video-container .talk:hover img {transform:scale(1.018);filter:none}}
+
+/* V46 • Khi ẩn tháp, dành lại khoảng trống cho ảnh nền. */
+.hero .thap-vo-uu[hidden] {display:none!important}
+@media(min-width:760px) {
+ .hero.an-thap {margin-top:22px}
+}
+@media(max-width:759px){
+ .hero .hero-inner {padding-bottom:104px}
+ .hero .hero-actions {display:grid;gap:10px;width:min(46%,165px);margin:calc(var(--thap) - 192px) 0 0 2%;justify-content:stretch;position:relative}
+ .hero .hero-actions .btn {width:100%;min-height:44px;padding:6px 2px;line-height:1.2;font-size:clamp(12px,3.55vw,14px);white-space:nowrap}
+ .hero .hero-actions .gold .icon {display:none}
+ .hero .hero-actions .glass {border:1px solid #ffffff85;background:#073832eb}
+ .hero .hero-actions .glass:is(:hover,:focus-visible) {background:#09534a;text-decoration:none}
+ .hero .gallery-controls {left:2%;width:min(46%,165px);justify-content:space-around;padding:0}
+ .hero .gallery-controls button {width:38px;height:40px}
+ .hero #gallery-status {min-width:0;font-size:12px}
+ .hero .thap-vo-uu {max-width:70%}
+ .hero.an-thap .hero-actions {margin-top:34px}
+}
+/* Đặt ảnh thay thế gọn trong vùng bên phải, tránh che nút khi ảnh có tỉ lệ khác. */
+.hero .thap-vo-uu.anh-rieng {object-fit:contain;object-position:bottom center;mask-image:none}
+@media(max-width:759px) {
+ .hero .thap-vo-uu.anh-rieng {width:51%;object-position:bottom right}
+ .hero .hero-inner {padding-bottom:88px}
+ .hero .hero-actions {margin-top:calc(var(--thap) - 176px)}
+}
+
+/* V47 • Neo ở chân tháp, dịch chuyển theo kích thước khung ảnh. */
+.hero .thap-vo-uu {
+ transform-origin:50% 100%;
+ transform:translate(var(--desktop-x,0%),var(--desktop-y,0%)) scale(var(--desktop-size,1));
+}
+.hero {clip-path:inset(calc(-1 * clamp(52px,5vw,80px)) 0 0)}
+.hero .hero-text {position:relative;z-index:1}
+.hero .gallery-controls {z-index:2}
+@media(max-width:759px){
+ .hero {clip-path:inset(-14px 0 0)}
+ .hero .thap-vo-uu {transform-origin:80% 100%;transform:translate(var(--mobile-x,0%),var(--mobile-y,0%)) scale(var(--mobile-size,1))}
+}

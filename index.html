@@ -1,28 +1,30 @@
 <!DOCTYPE html>
 <html lang="vi" data-vh-home data-vh-version="5">
 <head>
-<!-- Bố cục trong HTML. Tìm href="css/v29/ để đổi kiểu và src="js/v36/ để sửa chức năng. -->
+<!-- Bố cục trong HTML. Tìm css/trang-chu.css để đổi bố cục và màu và src="js/v36/ để sửa chức năng. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chùa Vĩnh Hưng | Trang chủ</title>
 <meta name="description" content="Tìm hiểu về Chùa Vĩnh Hưng tại Cù Lao Tân Triều, theo dõi tin Phật sự, nghe pháp thoại và đăng ký cầu an, cầu siêu, quy y Tam Bảo.">
-<meta name="theme-color" content="#fffcf6">
-<link rel="preload" as="image" href="images/ngoichua3.jpg" fetchpriority="high">
+<meta name="theme-color" content="#f3fbf8">
+<link rel="preload" as="image" href="images/ngoichua4.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&amp;family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
 <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
-<link rel="stylesheet" href="css/v29/dieu-huong-index.css" id="vh-layout-css">
-<link rel="stylesheet" href="css/v29/index.css">
-<link rel="stylesheet" href="css/v29/index-bo-sung.css" id="vh-scroll">
+<link rel="stylesheet" href="css/v29/dieu-huong.css?v=44" id="vh-layout-css">
+<link rel="stylesheet" href="css/v29/index.css?v=44">
+<link rel="stylesheet" href="css/v29/index-bo-sung.css?v=44" id="vh-scroll">
 <link rel="stylesheet" href="css/v29/index-bat.css" id="vh-motion-on" media="(prefers-reduced-motion:no-preference)">
 <link rel="stylesheet" href="css/v29/index-tat.css" id="vh-motion-off" media="(prefers-reduced-motion:reduce)">
 
 <script defer src="/js/maintenance-config.js?v=6"></script>
 <link rel="stylesheet" href="css/v29/index-mobile.css" id="vh-mobile-reading">
-<link rel="stylesheet" href="css/v29/doc-trang.css">
-<link rel="stylesheet" href="css/lich-trang-chu.css">
+<link rel="stylesheet" href="css/v29/doc-trang.css?v=44">
+<link rel="stylesheet" href="css/trang-chu.css?v=48">
+<link rel="stylesheet" href="css/dong-bo.css?v=44">
+<link rel="stylesheet" href="css/kenh.css?v=41">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -101,90 +103,22 @@
 <main id="noi-dung">
     <section class="hero" aria-label="Chùa Vĩnh Hưng">
         <div class="scenery" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 580" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-<defs>
-  <linearGradient id="sunset" x2="0%" y2="100%">
-    <stop stop-color="#8e6a63"/><stop offset=".31" stop-color="#e49965"/><stop offset=".58" stop-color="#ffdaa1"/><stop offset="1" stop-color="#a77257"/>
-  </linearGradient>
-  <radialGradient id="sunlight"><stop stop-color="#fff2be"/><stop offset="1" stop-color="#ffe0a2" stop-opacity="0"/></radialGradient>
-  <linearGradient id="lake" x2="0%" y2="100%"><stop stop-color="#f6c990"/><stop offset="1" stop-color="#7f504b"/></linearGradient>
-  <g id="bird" fill="none" stroke="#723730" stroke-width="1.6" stroke-linecap="round"><path d="M-12-5Q-3-4 0 1Q3-6 11-7"/></g>
-  <g id="fir">
-     <path d="M0 0L-3 40l-18 14 15-2-25 21 16-4-31 21 22-4-11 9 30-3-3 20H7L4 91 39 97 28 87l19 4-29-22 12 4L8 52l15 2L4 36Z" fill="currentColor"/>
-  </g>
-  <g id="canopy">
-    <path d="M-114 0Q-83 11-42-1L0-26 42-1Q83 11 114 0L104 12Q62 27 0 22Q-62 27-104 12Z" fill="#623333"/>
-    <path d="M-133-11Q-126-6-119-11Q-124-6-113-1Q-54 10-20-27L-12-31L0-38L12-31L20-27Q54 10 113-1Q124-6 119-11Q126-6 133-11Q119 9 98 12Q-7 27-98 12Q-119 9-133-11" fill="#823e31"/>
-    <path d="M-130-9Q-119 7-95 9Q0 23 95 9Q119 7 130-9M-113-1Q-54 10-20-27L-12-31L0-38L12-31L20-27Q54 10 113-1" fill="none" stroke="#f2ba70" stroke-width="3"/>
-    <path d="M-85 16L-64 33H64L85 16Z" fill="#4d2a2b"/>
-    <path d="M-75 23H75M-65 30H65" stroke="#bc7e4f" stroke-width="2"/>
-    <path d="M-104 12v15m-3 0 3-7 3 7M104 12v15m-3 0 3-7 3 7" stroke="#673629" stroke-width="2" fill="#673629"/>
-    <path d="M-8-32 0-46 8-32Z" fill="#68352c"/>
-  </g>
-  <g id="level">
-    <path fill="#995135" d="M-57 18h114v63H-57z"/>
-    <path fill="#f7be6a" d="M-49 67V45q11-16 22 0v22M-12 67V45q12-18 24 0v22M27 67V45q11-16 22 0v22"/>
-    <path d="M-39 43v24M0 40v27M39 43v24M-53 54H54" stroke="#6d3828" stroke-width="3"/>
-    <path d="M-60 27v42M60 27v42M-20 27v44M20 27v44" stroke="#5d2d2a" stroke-width="7"/>
-    <use href="#canopy"/>
-  </g>
-  <g id="pagoda">
-    <path d="M0-58V0" stroke="#572f2a" stroke-width="3"/>
-    <path d="M-3-47 0-58 3-47ZM-6-39 0-47 6-39ZM-5-30 0-38 5-30" fill="#552927"/>
-    <use href="#level" transform="scale(.43 .56)"/>
-    <use href="#level" transform="translate(0 40) scale(.59 .68)"/>
-    <use href="#level" transform="translate(0 88) scale(.75 .82)"/>
-    <use href="#level" transform="translate(0 145) scale(.91 .97)"/>
-    <use href="#level" transform="translate(0 212) scale(1.15 1.25)"/>
-    <path d="M-89 296H89M-97 306H97M-108 316H108" stroke="#492a28" stroke-width="10"/>
-  </g>
-</defs>
-<path fill="url(#sunset)" d="M0 0h1460v580H0Z"/>
-<circle cx="984" cy="194" r="320" fill="url(#sunlight)"/>
-<circle cx="984" cy="194" r="87" fill="#ffedb7"/>
-<path fill="#fff1cc" opacity=".36" d="M570 195q135-6 200-10l254 7-184 4Zm100-54 76-6 38 2 118-6-53 8Zm373 27 153-12 204 9Zm202-97 171-9 44 2v5Z"/>
-<use href="#bird" transform="translate(907 100) rotate(-12)"/><use href="#bird" transform="translate(856 123) rotate(10) scale(.75)"/><use href="#bird" transform="translate(931 75) scale(.66)"/>
-<path fill="#bc7756" opacity=".53" d="M0 282Q157 160 309 274T513 308L615 234 647 244Q710 265 834 176L924 250Q982 274 1029 227L1128 267 1316 135 1353 163 1400 135 1460 146V466H0Z"/>
-<path fill="#9b5750" opacity=".55" d="M0 171Q335 11 582 258L772 316Q839 316 913 285Q1008 233 1060 262L1186 331Q1266 308 1335 226L1379 239 1460 168V488H0Z"/>
-<path fill="#84494a" d="M0 220 270 206 440 302Q574 365 785 327L910 346Q1091 341 1175 292L1238 284 1328 221 1350 222 1460 191V421H0Z"/>
-<path fill="url(#lake)" d="M0 387H1460V580H0Z"/>
-<path fill="#ffdf9d" opacity=".6" d="M610 404 979 398l-41 5Zm270 12 159-4 43 4Zm-107 23 137-6 121 5Zm72 35 86-6 44 4Zm-109 10 177-3-45 6Zm21 34 310-14-48 7Z"/>
-<path fill="#653e3b" d="M1460 230Q1238 225 1161 292L1061 330 986 386 1100 412H1460Z"/>
-<g color="#603734">
-    <use href="#fir" transform="translate(1260 253) scale(.91)"/><use href="#fir" transform="translate(1308 177) scale(1.4 1.72)"/>
-    <use href="#fir" transform="translate(1430 147) scale(2.1 2)"/><use href="#fir" transform="translate(1030 254) scale(.92 1.2)"/>
-</g>
-<use href="#pagoda" transform="translate(1166 116) scale(.94)"/>
-<use href="#level" transform="translate(1377 353) scale(1.03)"/>
-<path fill="#4f3030" d="M875 430Q979 403 1001 409L1048 392 1163 405 1195 393Q1330 407 1460 333V580L1207 560 1053 495 1099 487 993 467 1009 458Z"/>
-<path fill="#312628" d="M0 183Q267 142 384 327Q596 439 726 420L868 466 732 478 843 530 1072 580H0ZM1460 381Q1340 361 1305 429L1170 467 1202 485 1134 490 1207 529 1055 571 1021 580H1460Z"/>
-<g color="#362728"><use href="#fir" transform="translate(1416 191) scale(2.93 2.22)"/><use href="#fir" transform="translate(1334 282) scale(1.33 1.66)"/></g>
-</svg>
-
-            <img class="scene" src="images/ngoichua3.jpg" alt="" fetchpriority="high" decoding="async">
-            <img class="scene" src="images/ngoichua6.jpg" alt="" fetchpriority="low" decoding="async" hidden>
+            <img class="scene" src="images/ngoichua4.jpg" alt="" fetchpriority="high" decoding="async">
+            <img class="scene" src="images/ngoichua3.jpg" alt="" fetchpriority="low" decoding="async" hidden>
         </div>
         <div class="wrap hero-inner">
+            <!-- Tháp đứng yên bên trên các ảnh nền chuyển tự động. -->
+            <img class="thap-vo-uu" referrerpolicy="no-referrer" src="images/thap-vo-uu.webp" width="1069" height="1472" alt="Tháp Vô Ưu" fetchpriority="high">
             <div class="hero-text">
-                <p class="invocation">Nam Mô Bổn Sư Thích Ca Mâu Ni Phật</p>
+                <p class="invocation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-lotus"/></svg>Nam Mô Bổn Sư Thích Ca Mâu Ni Phật</p>
                 <h1>Chùa Vĩnh Hưng</h1>
-                <p class="welcome">Nơi trở về nương tựa Tam Bảo, cùng nhau tu học Phật pháp và lan tỏa lòng từ bi.</p>
+                <p class="welcome">Nơi trở về nương tựa Tam Bảo, cùng tu học và lan tỏa lòng từ bi giữa Cù Lao Tân Triều.</p>
                 <div class="hero-actions">
                     <a class="btn gold" href="#gioi-thieu">Tìm hiểu về chùa <svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a>
                     <a class="btn glass" href="#tin-tuc">Tin tức mới nhất</a>
                 </div>
             </div>
-            <button type="button" id="motion-toggle" hidden>
-                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-                    <path d="m10 4 2.2 6.8L19 13l-6.8 2.2L10 22l-2.2-6.8L1 13l6.8-2.2Z"/>
-                    <path d="M19 2v6m-3-3h6M4 2v3M2.5 3.5h3"/>
-                </svg>
-                <span>Bật hiệu ứng</span>
-            </button>
             <div class="gallery-controls" hidden>
-                <button type="button" id="hero-pause" aria-label="Tạm dừng chuyển ảnh">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="pause-mark" d="M8 5v14M16 5v14" stroke-width="3.3"/><path class="play-mark" fill="currentColor" stroke="none" d="M6 3l14 9-14 9Z"/></svg>
-                </button>
                 <button type="button" id="hero-prev" aria-label="Ảnh chùa trước"><svg class="icon i-prev" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-prev"/></svg></button>
                 <span id="gallery-status" aria-live="polite">01 / 02</span>
                 <button type="button" id="hero-next" aria-label="Ảnh chùa tiếp theo"><svg class="icon i-next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-next"/></svg></button>
@@ -219,7 +153,7 @@
     </section>
     <section id="tin-tuc" class="wrap block" aria-labelledby="news-title">
         <div class="section-head">
-            <div><p class="kicker">Hoạt động tại chùa</p><h2 id="news-title">Tin tức &amp; Phật sự</h2></div>
+            <div><h2 id="news-title">Tin tức &amp; Phật sự</h2></div>
             <div class="tools">
                 <a href="tin-tuc.html" class="text-link">Xem tất cả <svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a>
                 <div class="pair" id="news-controls" hidden>
@@ -231,46 +165,16 @@
         </div>
         <div id="tin-tuc-container" class="news-track" aria-busy="true" role="region" aria-label="Tin mới nhất"><p class="fetch-status" role="status">Đang tải tin tức…</p></div>
     </section>
-    <!-- Lịch dùng chung với quản trị, sửa các ngày lễ trong js/lich-viet.js -->
-    <section class="wrap" id="lich-phat-giao" aria-labelledby="lv-heading">
-        <div id="lich-viet">
-                  <div class="lv-info">
-                    <div class="lv-heading"><p class="kicker">Lịch Phật giáo</p><h2 id="lv-heading">Lịch âm dương</h2></div>
-                    <div class="lv-date" aria-live="polite">
-                      <p id="lv-solar"></p>
-                      <p id="lv-lunar"></p>
-                    </div>
-                    <div class="lv-key"><span>Dương lịch</span><span>Âm lịch</span><span>Mùng 1, rằm</span></div>
-                    <svg class="lv-mountains" viewBox="0 0 450 120" aria-hidden="true" preserveAspectRatio="none">
-                      <circle cx="330" cy="60" r="41" fill="#f6c87d" opacity=".6"/>
-                      <path fill="#e9b271" opacity=".35" d="M0 10 89 48 153 31 248 69 361 47 450 11V120H0Z"/>
-                      <path fill="#dd9760" opacity=".6" d="M0 60 95 34 236 82 299 64 364 76 450 43V120H0Z"/>
-                      <path fill="#873e37" d="M0 52Q158 117 276 84T450 61V120H0Z"/>
-                      <path fill="#542427" d="M0 72Q197 138 450 80V120H0Z"/>
-                    </svg>
-                  </div>
-                  <div class="lv-grid">
-                    <div class="lv-bar">
-                      <button id="lv-prev" aria-label="Tháng trước">‹</button>
-                      <strong id="lv-title" aria-live="polite"></strong>
-                      <button id="lv-next" aria-label="Tháng sau">›</button>
-                      <button id="lv-today">Hôm nay</button>
-                    </div>
-                    <div class="lv-week"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
-                    <div id="lv-days"></div>
-                  </div>
-                </div>
-    </section>
     <section id="gioi-thieu" aria-labelledby="intro-title">
         <div class="wrap about block">
             <div class="about-photo">
-                <div class="inset"><img src="images/ngoichua6.jpg" alt="Khuôn viên Chùa Vĩnh Hưng" loading="lazy"></div>
+                <div class="inset"><img src="images/chua3.jpg" alt="Khuôn viên Chùa Vĩnh Hưng" loading="lazy"></div>
                 <div class="place"><svg class="icon i-pin" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-pin"/></svg> Cù Lao Tân Triều</div>
             </div>
             <div class="about-text">
                 <p class="kicker">Giới thiệu</p>
-                <h2 id="intro-title">Chùa Vĩnh Hưng trên đất Tân Triều</h2>
-                <p>Giữa màu xanh của Cù Lao Tân Triều, Chùa Vĩnh Hưng là nơi Phật tử gần xa về lễ Phật và tu học. Qua nhiều lần trùng tu, ngôi chùa vẫn giữ những nét kiến trúc truyền thống của Phật giáo Việt Nam.</p>
+                <h2 id="intro-title">Mái chùa giữa Cù Lao Tân Triều</h2>
+                <p>Qua nhiều lần trùng tu, Chùa Vĩnh Hưng vẫn giữ những nét kiến trúc truyền thống của Phật giáo Việt Nam.</p>
                 <p>Tại đây, chư Tôn đức Tăng Ni hướng dẫn các khóa tu Bát Quan Trai, khóa tu dành cho người trẻ và cùng Phật tử thực hiện nhiều hoạt động thiện nguyện.</p>
                 <a class="text-link" href="gioi-thieu.html">Lịch sử và kiến trúc <svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a>
             </div>
@@ -278,10 +182,34 @@
     </section>
     <section id="phat-phap" class="wrap block" aria-labelledby="talk-title">
         <div class="section-head">
-            <div><p class="kicker">Thư viện video</p><h2 id="talk-title">Lời Phật dạy &amp; Pháp thoại</h2></div>
+            <div><h2 id="talk-title">Video &amp; Pháp thoại</h2></div>
             <a class="text-link" href="video.html">Xem tất cả <svg class="icon i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ic-arrow"/></svg></a>
         </div>
         <div id="home-video-container" aria-busy="true"><p class="fetch-status" role="status">Đang tải video…</p></div>
+    </section>
+    <!-- V44 • Sửa lời mời và ba liên kết ở đây. Không tải thêm dữ liệu. -->
+    <section id="ghe-chua" aria-labelledby="ghe-chua-title">
+        <div class="wrap">
+            <p class="ghe-nhan"><svg class="icon" aria-hidden="true"><use href="#ic-lotus"/></svg> Ghé thăm Chùa Vĩnh Hưng</p>
+            <h2 id="ghe-chua-title">Bước qua cổng chùa,<br><em>để lòng mình chậm lại.</em></h2>
+            <div class="ghe-loi">
+                <a href="gioi-thieu.html#kien-truc">
+                    <span aria-hidden="true">01</span>
+                    <h3>Ngắm cảnh chùa</h3>
+                    <p>Dạo quanh sân chùa, ngắm mái ngói và những góc xanh qua từng khung ảnh.</p>
+                </a>
+                <a href="hoi-dap.html">
+                    <span aria-hidden="true">02</span>
+                    <h3>Hỏi đáp Phật pháp</h3>
+                    <p>Đọc những lời giải đáp hoặc gửi điều bạn còn băn khoăn đến nhà chùa.</p>
+                </a>
+                <a href="lien-he.html">
+                    <span aria-hidden="true">03</span>
+                    <h3>Tìm đường đến chùa</h3>
+                    <p>Xem giờ mở cửa, liên hệ với nhà chùa và mở bản đồ chỉ đường đến Tân Triều.</p>
+                </a>
+            </div>
+        </div>
     </section>
 </main>
 <!-- Chân trang được nhúng sẵn. Dữ liệu liên hệ lấy từ footer_config. -->
@@ -313,26 +241,26 @@
         <svg class="vh-range" viewBox="0 0 1600 252" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g id="vh-reg-range">
             <defs>
                 <linearGradient id="cloud-ink" x2="0" y2="1">
-                    <stop stop-color="#c79071"/><stop offset="1" stop-color="#ecc596"/>
+                    <stop stop-color="#90c4b4"/><stop offset="1" stop-color="#c8e5d8"/>
                 </linearGradient>
             </defs>
-            <path fill="#f1d7b3" d="M0 45 104 80 148 60 259 90 320 109 411 82Q524 132 626 151L720 161 741 157 849 171 972 148 1078 108 1128 120 1190 97 1252 119 1346 132 1460 78 1517 98 1600 42V252H0Z"/>
+            <path fill="#d9eee4" d="M0 45 104 80 148 60 259 90 320 109 411 82Q524 132 626 151L720 161 741 157 849 171 972 148 1078 108 1128 120 1190 97 1252 119 1346 132 1460 78 1517 98 1600 42V252H0Z"/>
             <path fill="url(#cloud-ink)" opacity=".77" d="M0 88 131 63Q190 95 235 106L313 93Q424 145 556 146L673 178 851 190 1003 166 1099 137 1154 128 1253 147 1360 115 1401 118 1503 83 1600 95V252H0Z"/>
-            <path fill="#b56c53" d="M0 81Q174 78 320 142T548 159L750 195 933 188 1024 176Q1136 144 1220 160T1380 147L1600 90V252H0Z"/>
-            <path fill="#91423d" d="M0 120Q154 87 238 121T427 178L591 192 704 202Q1003 218 1145 172L1225 148 1307 150 1419 134 1600 133V252H0Z"/>
-            <path d="M0 137Q122 125 222 148T462 189L604 207 729 214 969 207 1153 178Q1245 161 1439 157L1600 124V252H0Z" fill="#763034"/>
-            <path d="M0 147 165 147 327 169 429 199 685 220 742 221 903 219 1087 200 1182 184 1243 159 1411 157 1523 136 1600 132V252H0Z" fill="#62212b"/>
+            <path fill="#6bb1a1" d="M0 81Q174 78 320 142T548 159L750 195 933 188 1024 176Q1136 144 1220 160T1380 147L1600 90V252H0Z"/>
+            <path fill="#368678" d="M0 120Q154 87 238 121T427 178L591 192 704 202Q1003 218 1145 172L1225 148 1307 150 1419 134 1600 133V252H0Z"/>
+            <path d="M0 137Q122 125 222 148T462 189L604 207 729 214 969 207 1153 178Q1245 161 1439 157L1600 124V252H0Z" fill="#206257"/>
+            <path d="M0 147 165 147 327 169 429 199 685 220 742 221 903 219 1087 200 1182 184 1243 159 1411 157 1523 136 1600 132V252H0Z" fill="#103f39"/>
             <path d="M395 160q89 2 142-4l38 4 66-2-97 6zm599 19 78-7 139-2-85 5zm-87 8 84-2 41 1-57 3zM195 128l137-3 56 4-148 2z" fill="#f8d692" opacity=".62"/>
         </g></svg>
         <svg class="vh-shrine" viewBox="0 0 455 235" aria-hidden="true" focusable="false"><g id="vh-reg-shrine">
             <defs>
                 <g id="vh-tier">
-                    <path fill="#6a2530" d="M-45-1H45V41H-45Z"/>
+                    <path fill="#185349" d="M-45-1H45V41H-45Z"/>
                     <path fill="#f6bf68" d="M-33 38V23q5-9 10 0v15M-5 38V23q5-9 10 0v15M23 38V23q5-9 10 0v15"/>
-                    <path d="M-49 11H49M-40 17H40M-18 16v27M18 16v27" fill="none" stroke="#4b1723" stroke-width="3"/>
-                    <path fill="#60202b" d="M-85-11Q-78 1-63-2Q-35-5-9-19L0-26 9-19Q35-5 63-2 78 1 85-11L82-1Q71 13 46 13H-46Q-71 13-82-1Z"/>
+                    <path d="M-49 11H49M-40 17H40M-18 16v27M18 16v27" fill="none" stroke="#092e2b" stroke-width="3"/>
+                    <path fill="#103e38" d="M-85-11Q-78 1-63-2Q-35-5-9-19L0-26 9-19Q35-5 63-2 78 1 85-11L82-1Q71 13 46 13H-46Q-71 13-82-1Z"/>
                     <path d="M-85-9Q-80 3-64 2Q-28-2 0-24 28-2 64 2 80 3 85-9M-70 6Q0 15 70 6" stroke="#e7ac64" fill="none" stroke-width="1.7"/>
-                    <path d="M-74 6v11M74 6v11" stroke="#5b1b22" stroke-width="1.5"/><path d="m-77 18 3-6 3 6m142 0 3-6 3 6" fill="#5b1b22"/>
+                    <path d="M-74 6v11M74 6v11" stroke="#0d3936" stroke-width="1.5"/><path d="m-77 18 3-6 3 6m142 0 3-6 3 6" fill="#0d3936"/>
                 </g>
                 <g id="vh-cedar" fill="currentColor">
                     <path d="M0-90q-4 15-17 26l11-2-20 17 13-1-22 21 20-5-25 24 35-8-2 31H6L3-18l28 7-17-20 17 2-24-22 18 4-22-20 9 4Z"/>
@@ -343,25 +271,25 @@
             <circle cx="151" cy="107" r="63" fill="none" stroke="#dfab61" opacity=".64"/>
             <circle cx="151" cy="107" r="55" fill="url(#vh-sunglow)"/>
             <path d="M10 117h93l22-6h40l-24 6h38l-42 5H72l-12-2H10Z" fill="#fff0d1" opacity=".68"/>
-            <path fill="none" stroke="#a55a40" stroke-linecap="round" stroke-width="1.7" d="M37 67q11 0 14 4 2-6 12-9m-2-20q9 0 12 5 1-6 10-9M1 49q7-2 12 3 2-4 8-4"/>
-            <g color="#873235"><use href="#vh-cedar" transform="translate(333 212) scale(.9 1.4)"/><use href="#vh-cedar" transform="translate(153 213) scale(.7 1)"/><use href="#vh-cedar" transform="translate(399 218) scale(.94 .98)"/></g>
+            <path fill="none" stroke="#449789" stroke-linecap="round" stroke-width="1.7" d="M37 67q11 0 14 4 2-6 12-9m-2-20q9 0 12 5 1-6 10-9M1 49q7-2 12 3 2-4 8-4"/>
+            <g color="#277064"><use href="#vh-cedar" transform="translate(333 212) scale(.9 1.4)"/><use href="#vh-cedar" transform="translate(153 213) scale(.7 1)"/><use href="#vh-cedar" transform="translate(399 218) scale(.94 .98)"/></g>
             <g transform="translate(236 51)">
-                <path d="M0-45v37" stroke="#551928" stroke-width="2.1"/><path d="M0-43l-4 9H4ZM0-32l-5 10H5ZM0-19l-7 9H7Z" fill="#5e2228"/>
+                <path d="M0-45v37" stroke="#0a3531" stroke-width="2.1"/><path d="M0-43l-4 9H4ZM0-32l-5 10H5ZM0-19l-7 9H7Z" fill="#103c37"/>
                 <use href="#vh-tier" transform="scale(.53)"/>
                 <use href="#vh-tier" transform="translate(0 24) scale(.64)"/>
                 <use href="#vh-tier" transform="translate(0 52) scale(.78)"/>
                 <use href="#vh-tier" transform="translate(0 86) scale(.95)"/>
                 <use href="#vh-tier" transform="translate(0 129) scale(1.17)"/>
-                <path d="M-73 175H73l23 9H-96Z" fill="#62212b"/>
+                <path d="M-73 175H73l23 9H-96Z" fill="#103f39"/>
             </g>
-            <path fill="#62212b" d="M0 235q45-38 128-35l43-5h142l47-30 51-5 44 25v50Z"/>
-            <g color="#62212b"><use href="#vh-cedar" transform="translate(352 196) scale(.61 .9)"/><use href="#vh-cedar" transform="translate(89 223) scale(.56 .96)"/><use href="#vh-cedar" transform="translate(119 219) scale(.38 .67)"/></g>
+            <path fill="#103f39" d="M0 235q45-38 128-35l43-5h142l47-30 51-5 44 25v50Z"/>
+            <g color="#103f39"><use href="#vh-cedar" transform="translate(352 196) scale(.61 .9)"/><use href="#vh-cedar" transform="translate(89 223) scale(.56 .96)"/><use href="#vh-cedar" transform="translate(119 219) scale(.38 .67)"/></g>
         </g></svg>
         <svg class="vh-grove" viewBox="0 0 390 184" aria-hidden="true" focusable="false">
-            <path stroke="#ad674a" stroke-width="1.8" stroke-linecap="round" fill="none" d="M245 44q11-1 16 5 2-7 13-9m-38-16q8-2 12 2 0-5 8-6m27 8q6-1 10 3 2-5 10-4"/>
-            <g color="#6e2730"><use href="#vh-cedar" transform="translate(175 159) scale(.8 1.1)"/><use href="#vh-cedar" transform="translate(224 176) scale(.64 .94)"/><use href="#vh-cedar" transform="translate(261 178) scale(.4 .66)"/></g>
-            <path fill="#62212b" d="M0 89Q64 95 135 126T271 159L390 184H0Z"/>
-            <g color="#62212b"><use href="#vh-cedar" transform="translate(54 131) scale(1.25 1.39)"/><use href="#vh-cedar" transform="translate(102 130) scale(.87 1.1)"/><use href="#vh-cedar" transform="translate(134 146) scale(.6 .85)"/></g>
+            <path stroke="#589d90" stroke-width="1.8" stroke-linecap="round" fill="none" d="M245 44q11-1 16 5 2-7 13-9m-38-16q8-2 12 2 0-5 8-6m27 8q6-1 10 3 2-5 10-4"/>
+            <g color="#1a5149"><use href="#vh-cedar" transform="translate(175 159) scale(.8 1.1)"/><use href="#vh-cedar" transform="translate(224 176) scale(.64 .94)"/><use href="#vh-cedar" transform="translate(261 178) scale(.4 .66)"/></g>
+            <path fill="#103f39" d="M0 89Q64 95 135 126T271 159L390 184H0Z"/>
+            <g color="#103f39"><use href="#vh-cedar" transform="translate(54 131) scale(1.25 1.39)"/><use href="#vh-cedar" transform="translate(102 130) scale(.87 1.1)"/><use href="#vh-cedar" transform="translate(134 146) scale(.6 .85)"/></g>
         </svg>
     </div>
     <div id="lien-he" class="wrap">
@@ -395,6 +323,13 @@
             <a href="#top">Về đầu trang <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#vh-ic-up"/></svg></span></a>
         </div>
     </div>
+            <button type="button" id="motion-toggle" hidden>
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                    <path d="m10 4 2.2 6.8L19 13l-6.8 2.2L10 22l-2.2-6.8L1 13l6.8-2.2Z"/>
+                    <path d="M19 2v6m-3-3h6M4 2v3M2.5 3.5h3"/>
+                </svg>
+                <span>Bật hiệu ứng</span>
+            </button>
 </footer>
 </div>
 <dialog id="cauAnModal" class="form-box" aria-labelledby="cauAnTitle">
@@ -429,8 +364,8 @@
     <button class="btn wine" type="button" data-close autofocus>Đã hiểu</button>
 </dialog>
 <script src="js/v36/cong-khai.js"></script>
-<script src="js/v36/dieu-huong-index.js" id="vh-navigation"></script>
-<script src="js/v36/index.js"></script>
-<script src="js/lich-viet.js"></script>
+<script src="js/v36/dieu-huong.js?v=41" id="vh-navigation"></script>
+<script src="js/v36/anh-video.js?v=451"></script>
+<script src="js/v36/index.js?v=48"></script>
 </body>
 </html>

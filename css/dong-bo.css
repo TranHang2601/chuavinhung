@@ -1,0 +1,130 @@
+/* V39 dùng chung • Bảng màu và khoảng cách */
+:root,#header-container,#footer-container {
+    --wine:#08796b; --deep:#103f39; --bronze:#08796b; --cream:#f2f9f6;
+    --ink:#183e39; --soft:#516762; --line:#ddebe5;
+}
+body,#header-container,#header-container #home-header { background:white }
+#header-container #home-header { box-shadow:0 1px 0 #1948360d }
+#header-container .brand {color:var(--deep)}
+#header-container .main-cta {border-radius:40px;box-shadow:none; min-height:44px}
+#header-container .main-cta:hover,.hero .gold:hover {background:#096457}
+#header-container #menu-toggle,#header-container #mobile-links a[aria-current] {background:var(--cream);color:var(--wine)}
+#header-container #nav-items a:hover {color:var(--wine)}
+#header-container .real-logo {filter:hue-rotate(166deg) saturate(.65)}
+#header-container .vh-progress {background:#78baaa}
+#header-container .bar {min-height:var(--bar)}
+/* Giữ bố cục và tranh chùa của chân trang V37. Màu các lớp núi nằm trong SVG của từng HTML. */
+#footer-container {--sun:#cde9e0;--ivory:#f9fdfb;--pearl:#deeee7;--edge:#ffffff38}
+#footer-container #home-footer {background:linear-gradient(#103f39 0 38%,#0a3631 100%)}
+#footer-container .vh-sunset {background:linear-gradient(white 4%,#f1faf6 56%,#e1f4ea)}
+#footer-container .vh-motto p {color:#103f39;text-shadow:0 1px 12px #fff}
+#footer-container .real-logo {filter:hue-rotate(166deg) saturate(.65)}
+#footer-container #visit-photo span {background:#103f39ed}
+#footer-container #motion-toggle {position:static;margin:0 auto 18px;display:flex;background:transparent;color:#def5ed;border:0;box-shadow:none}
+#footer-container #motion-toggle svg {color:inherit}
+/* Tiêu đề và ảnh riêng từng chuyên mục */
+html[data-vh-public] body {background:#fff;color:var(--ink)}
+#noi-dung .news-intro {position:relative;isolation:isolate;background:#eff9f5;border:0;overflow:hidden}
+#noi-dung .news-intro .wrap {position:relative;isolation:isolate;min-height:clamp(190px,16vw,252px)}
+#noi-dung .news-intro .intro-copy {position:relative;max-width:57%;padding:30px 0;overflow-wrap:anywhere}
+.v39-mark {display:flex;align-items:center;gap:9px;color:var(--wine);letter-spacing:.12em;font-size:12px;font-weight:800;text-transform:uppercase}
+.v39-mark .icon {width:26px;height:26px;stroke-width:1.35}
+#noi-dung .news-intro h1 {margin:9px 0 0;max-width:100%;color:var(--deep);font-size:clamp(33px,3.3vw,52px);letter-spacing:-.035em;line-height:1.26;text-wrap:balance}
+#noi-dung .news-intro h1 span {color:var(--wine)}
+#noi-dung .news-intro p {max-width:580px;color:#385b52;margin-top:9px;font-size:17px;line-height:1.55;text-wrap:pretty}
+/* Dùng chung cho bộ lọc, hộp tìm kiếm và nút thao tác */
+#noi-dung :is(.search,select,#reading button,.round),dialog :is(input,select,textarea) {border-color:#cddfd9;border-radius:14px}
+#noi-dung .search {background:#f8fcfa;border-radius:28px}
+#noi-dung .search:focus-within {background:white;border-color:var(--wine);box-shadow:0 0 0 3px #08796b19}
+#noi-dung .search input {font-size:16px;min-width:0}
+#noi-dung :is(.btn,.tag),dialog .btn {border-radius:28px}
+#noi-dung .btn.wine:hover,dialog .btn.wine:hover {background:#065e54}
+#noi-dung :is(.tag[aria-pressed=true],#pagination [aria-current]) {background:var(--wine);color:white;border-color:var(--wine)}
+#noi-dung :is(.sections button:hover,.eyebrow,.qa-title small,.period) {color:var(--wine)}
+#noi-dung :is(h2,h3,.section-title) {color:var(--deep)}
+#noi-dung :is(.empty,.feedback,.picture,.thumbnail,.photo.cover) {background:#eff7f4}
+#noi-dung .sections button {min-height:44px}
+#noi-dung .sections button::after {border-radius:4px;background:var(--wine)}
+#noi-dung #pagination button {min-height:44px;min-width:44px}
+/* Giới thiệu, dòng thời gian và tiểu sử */
+#noi-dung .timeline {border-color:#b6dace}
+#noi-dung .stage::before {background:var(--wine);box-shadow:0 0 0 5px #def4e9}
+#noi-dung .period,#noi-dung .badge {background:#e2f5ec;color:var(--wine)}
+#noi-dung .person {background:linear-gradient(#e5f6ed 30%,white 30%)}
+#noi-dung .person .picture,.profile>.zoom {box-shadow:0 0 0 1px #c5e2d7}
+#noi-dung .meditation,#noi-dung .video-banner {background:linear-gradient(118deg,#114840,#087667);color:#def3eb}
+#noi-dung .meditation .eyebrow {color:inherit}
+#noi-dung .meditation p {color:white}
+#noi-dung .meditation .round {background:#ffffff12;color:white;border-color:#ffffff40}
+/* Tin tức, chi tiết bài và nội dung dài */
+#noi-dung .story-link {border-color:var(--line);box-shadow:0 5px 22px #15483d06}
+#noi-dung :is(.story-link,.film,.person,.qa):hover {border-color:#a7d6c6;box-shadow:0 7px 23px #10423810}
+#noi-dung .item-meta .label {background:#e4f6ef;color:#086759;border-radius:18px}
+#noi-dung .item-meta .label.notice {background:#f3fbf8;color:#07685b}
+#noi-dung #news-title {color:var(--deep);overflow-wrap:anywhere;line-height:1.3;text-wrap:pretty}
+#noi-dung .utility {background:#f2faf6;border:0;border-radius:16px;margin:24px 0 30px;padding:12px 18px;gap:8px}
+#noi-dung .related-heading {border-bottom-color:#cfe5dd}
+#noi-dung .article-content,.biography .article-content,#noi-dung .qa-plain {color:#243e38;overflow-wrap:anywhere}
+#noi-dung .article-content a:not(.facebook-link),.biography .article-content a:not(.facebook-link) {color:#076c60}
+#noi-dung .article-content blockquote,.biography .article-content blockquote {color:#164e43;background:#f0f9f4;border-left-color:#50ae95}
+#noi-dung .article-content :is(iframe,img,video),.biography img {max-width:100%}
+/* Video, hỏi đáp và liên hệ */
+#noi-dung .lead {background:#ecf8f3;color:var(--deep)}
+#noi-dung .lead strong {color:var(--deep)}
+#noi-dung .lead .muted {color:#42675f}
+#noi-dung .lead .gold {background:var(--wine);color:white}
+#noi-dung .qa[open] {border-color:#a8d7c7}
+#noi-dung .qa[open] summary {background:#f1faf6;border-radius:16px 16px 0 0}
+#noi-dung .qa-title {min-width:0;overflow-wrap:anywhere}
+#noi-dung .answer {overflow-wrap:anywhere}
+#noi-dung #visit {box-shadow:0 8px 30px #103f3909}
+#noi-dung .contact-list {background:linear-gradient(150deg,#f3fbf7,white 80%)}
+#noi-dung #map-area {min-width:0}
+@media(max-width:900px){
+    #noi-dung .news-intro .intro-copy {max-width:62%}
+    #noi-dung .news-intro p {font-size:16px}
+    #noi-dung .filter-row {flex-wrap:wrap}
+}
+@media(max-width:759px){
+    #noi-dung .news-intro .wrap {min-height:154px}
+    #noi-dung .news-intro .intro-copy {max-width:76%;padding:22px 0}
+    #noi-dung .news-intro h1 {font-size:clamp(23px,6.1vw,32px);line-height:1.34;margin-top:6px}
+    #noi-dung .news-intro p {font-size:14px;line-height:1.54;margin-top:6px}
+    .v39-mark {font-size:10.5px;letter-spacing:.085em;gap:6px}
+    .v39-mark .icon {width:21px;height:21px}
+    #noi-dung .sections {gap:8px;justify-content:space-between}
+    #noi-dung .sections button {font-size:clamp(13px,3.65vw,16px);gap:5px}
+    #noi-dung :is(.tabs,.filter-row) {min-width:0}
+    #noi-dung .filter-row .search {width:100%}
+    #noi-dung #tools :is(select,.btn),#noi-dung #size {min-height:44px}
+    #noi-dung .panel {margin-top:26px}
+    #noi-dung .utility {margin:14px 0 22px;padding:8px 10px;flex-wrap:wrap}
+    #noi-dung #reading button {height:44px;width:44px}
+    #noi-dung #news-title {font-size:clamp(24px,6.3vw,31px);letter-spacing:-.025em}
+    #noi-dung .article-content,.biography .article-content {--base:16px;line-height:1.75}
+    #noi-dung .qa summary {padding:16px}
+    #noi-dung .qa-title strong {font-size:16px;line-height:1.5}
+    #noi-dung .info {font-size:16px;gap:11px}
+    #noi-dung .contact-list {padding:20px 16px}
+    #noi-dung #visit {gap:0}
+    #noi-dung .contact-list .btn {display:flex;width:100%}
+    #noi-dung .meditation {padding:20px}
+}
+@media(max-width:380px){
+    #noi-dung .sections button svg,#noi-dung #reading>span {display:none}
+    #noi-dung .sections button {font-size:12.8px}
+    #noi-dung .utility {padding-inline:6px}
+    #noi-dung #back-to-list {font-size:13px}
+}
+/* Tranh minh họa gốc nằm bên phải, giữ khoảng trống cho chữ trên điện thoại. */
+@media(max-width:760px){
+ #noi-dung .news-intro p {max-width:84%}
+ #noi-dung .news-intro .lake {mask-image:linear-gradient(to right,transparent 39%,#000 62%)}
+}
+/* Tin nổi bật • chữ và mũi tên luôn tương phản với nền nút. */
+#noi-dung .feature .read-more {background:#087568!important;color:white;border-radius:24px;padding:11px 20px;min-height:44px}
+#noi-dung .feature a:is(:hover,:focus-visible) .read-more {background:#105047!important}
+
+/* V44 • Nhãn do JavaScript tạo có màu nội tuyến. */
+#noi-dung .item-meta .label,#noi-dung .tag[style]:not([aria-pressed=true]) {background:#e7f6f0!important;color:#076356!important;border-color:#b8dfd3!important}
+#noi-dung .tag[aria-pressed=true],#noi-dung .tag[style]:hover {background:#08796b!important;color:white!important;border-color:#08796b!important}

@@ -1270,9 +1270,46 @@ pinInput.addEventListener('input',quickEnter);
    else showToast('Dùng nút Ảnh để tải hình từ máy.',true)
  });
  ed.addEventListener('drop',e=>{e.preventDefault();showToast('Hãy chèn ảnh bằng nút Ảnh trên thanh công cụ.',true)});
+ // V48 • Enter tách phần còn lại sang đoạn thường. Shift+Enter giữ dòng trong trích dẫn.
+ function leaveQuote(e){
+   if(ed.id!=='wysiwyg-editor'||e.isComposing||!e.cancelable)return false;
+   const sel=getSelection();
+   if(!sel.rangeCount)return false;
+   const range=sel.getRangeAt(0), node=range.startContainer;
+   let quote=(node.nodeType===1?node:node.parentElement)?.closest('blockquote');
+   if(!quote||!ed.contains(quote))return false;
+   while(quote.parentElement.closest('blockquote')&&ed.contains(quote.parentElement.closest('blockquote')))
+       quote=quote.parentElement.closest('blockquote');
+   if(!quote.contains(range.endContainer))return false;
+   e.preventDefault();
+   range.deleteContents();
+   range.setEnd(quote,quote.childNodes.length);
+   const tail=range.extractContents();
+   const hasContent=el=>el.textContent.replace(/[\s\u200b]/g,'')||el.querySelector('img,figure,iframe,hr,table,[data-img-preview]');
+   const para=document.createElement('p');
+   // Bỏ vỏ đoạn lồng nhau do trình duyệt tạo, giữ định dạng chữ và các đoạn tiếp theo.
+   let chunk=tail;
+   while(chunk.firstChild?.matches?.('p,div,blockquote,h1,h2,h3,h4,h5,h6')){
+       const block=chunk.firstChild;
+       block.replaceWith(...block.childNodes);
+   }
+   while(chunk.firstChild&&!chunk.firstChild.matches?.('p,div,h1,h2,h3,h4,h5,h6,blockquote,ul,ol,figure,table,pre'))
+       para.append(chunk.firstChild);
+   if(!hasContent(para))para.replaceChildren(document.createElement('br'));
+   quote.after(para,chunk);
+   if(!hasContent(quote))quote.remove();
+   sel.collapse(para,0);
+   capture();sync();
+   ed.dispatchEvent(new Event('input',{bubbles:true}));
+   return true;
+ }
+ ed.addEventListener('beforeinput',e=>{
+   if(e.inputType==='insertParagraph')leaveQuote(e);
+ });
  ed.addEventListener('keydown',e=>{
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();run('link')}
-   if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;
+   if(e.key!=='Enter'||e.shiftKey||e.isComposing||e.keyCode===229)return;
+   if(leaveQuote(e))return;
    const s=getSelection();if(!s.isCollapsed||!s.rangeCount)return;
    const el=s.anchorNode?.parentElement?.closest('blockquote,h2,h3');if(!el||!ed.contains(el))return;
    const tail=s.getRangeAt(0).cloneRange();tail.setEnd(el,el.childNodes.length);
