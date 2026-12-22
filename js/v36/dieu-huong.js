@@ -235,8 +235,29 @@
             window.dispatchEvent(new Event('vh:images'));
         }
     }
+    // V56.2 • Chỉ áp dụng cho bản đồ nhúng ở chân trang trên màn hình nhỏ.
+    // Đặt kích thước trước khi nạp Maps để iframe không co theo cột hoặc nội dung.
+    const mapStyle=make('style',`
+        @media (max-width: 960px) {
+            #map-area.vh-map56:not([hidden]) {
+                position:relative!important; display:block!important;
+                box-sizing:border-box; width:100%!important; min-width:0;
+                height:clamp(210px,55vw,280px)!important;
+                padding:0!important; overflow:hidden;
+            }
+            #map-area.vh-map56 > iframe {
+                display:block!important; position:absolute!important; inset:0!important;
+                width:100%!important; height:100%!important;
+                max-width:none!important; max-height:none!important;
+                margin:0!important; padding:0!important; border:0!important;
+                transform:none!important; scale:1!important; box-sizing:border-box;
+            }
+        }
+    `);
+    document.head.append(mapStyle);
     function populateFooter(config) {
         branding(config.branding);
+        window.trangChu49?.(config.homepage);
         const details = byId('contact-details');
         if (!details) return;
         const contact = [];
@@ -276,11 +297,14 @@
         socials.hidden=!socials.children.length;
         const map=byId('map-area');
         map.replaceChildren();
+        map.classList.remove('vh-map56');
         const src=safeLink(config.map);
         if (/^https:\/\//i.test(src)) {
             const url=new URL(src);
             if (/^(?:(?:www|maps)\.)?google\.(com|com\.vn)$/i.test(url.hostname) &&
                 (/^\/maps\/embed(?:\/|$)/.test(url.pathname) || url.searchParams.get('output')==='embed')) {
+                map.classList.add('vh-map56');
+                map.hidden=false;
                 const frame=make('iframe');
                 frame.loading='lazy';
                 frame.title='Bản đồ đến Chùa Vĩnh Hưng';

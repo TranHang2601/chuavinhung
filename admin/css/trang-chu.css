@@ -1,0 +1,70 @@
+/* Gói gọn toàn bộ kiểu trong thẻ quản lý trang chủ. */
+#tab-sec-home{color:#163151;font:15px/1.5 'Nunito Sans',system-ui,sans-serif;min-width:0}
+#tab-sec-home *{box-sizing:border-box}
+#tab-sec-home h2{font-size:clamp(21px,2vw,28px);font-weight:800}
+#tab-sec-home h3{font-size:18px;font-weight:750}
+#tab-sec-home p{font-size:14px;color:#526781;margin:5px 0 18px}
+#h49-editor{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+#h49-editor>div,.h49-actions{background:white;padding:22px;border:1px solid #dfe7f1;box-shadow:0 6px 18px #0e335107;border-radius:18px;min-width:0}
+#tab-sec-home button{border:0;border-radius:10px;min-height:40px;background:#edf4ff;color:#1d54bd;font:700 14px system-ui;padding:8px 12px;cursor:pointer}
+#tab-sec-home button:hover{filter:brightness(.94)}
+#tab-sec-home button:disabled{opacity:.48;cursor:default}
+.h49-row,.h49-actions,.h49-card>div{display:flex;align-items:center;gap:8px}
+.h49-row{padding:7px 0;border-top:1px solid #edf1f7;font-size:14px;font-weight:650}
+.h49-row span:nth-child(2),.h49-actions span,.h49-card strong{flex:1;min-width:0}
+.h49-grip{font-size:24px;color:#667d9a;cursor:grab;touch-action:none;user-select:none;padding:3px 6px}
+#tab-sec-home .h49-row button{width:38px;font-size:18px;padding:0;background:#f6f9fe}
+#tab-sec-home button[role=switch]{border-radius:22px;background:#b6c2d2;width:44px;min-height:26px;padding:4px;margin-left:5px}
+#tab-sec-home button[role=switch]:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white}
+#tab-sec-home button[aria-checked=true]{background:#2163de}
+#tab-sec-home button[aria-checked=true]:before{margin-left:auto}
+.h49-muted{color:#778394}
+.h49-drag{background:#eef6ff}
+.h49-target{box-shadow:inset 0 3px #2862d9}
+#h49-list{margin-bottom:12px}
+#h49-editor details{border-top:1px solid #dfe7f1;padding:5px 0}
+#h49-editor summary{cursor:pointer;padding:13px 0;font-weight:700}
+#h49-editor [open] summary{color:#2059ce}
+#h49-editor details:last-of-type{margin-bottom:14px}
+#tab-sec-home .h49-card{padding:14px;background:#f5f8fd;border-radius:12px;margin:10px 0}
+#tab-sec-home .h49-card button{color:#ac2148;background:#fff1f3;margin-left:auto}
+#tab-sec-home label{display:block;margin:8px 0;font-size:14px;font-weight:650}
+#tab-sec-home :is(input,textarea){display:block;width:100%;min-width:0;max-width:100%;background:white;padding:10px;font:400 16px/1.4 system-ui;border:1px solid #cdd9e9;border-radius:9px;margin-top:4px}
+#tab-sec-home textarea{height:108px;resize:vertical}
+#tab-sec-home small{color:#135ca0}
+.h49-actions{margin-top:16px;position:sticky;bottom:12px;z-index:3;padding:12px 16px;font-size:14px;color:#145bb4;box-shadow:0 -4px 22px #0e33510c}
+#tab-sec-home #h49-save{background:#225ede;color:white}
+@media(max-width:1180px){#h49-editor{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){
+ #h49-editor>div,.h49-actions{padding:12px}
+ .h49-actions{bottom:calc(70px + env(safe-area-inset-bottom));flex-wrap:wrap}
+ .h49-actions span{flex-basis:100%}
+ .h49-actions span:empty{display:none}
+ #tab-sec-home .h49-actions button{flex:1;font-size:13px;padding:6px}
+ .h49-row{gap:3px;font-size:13px}
+ #tab-sec-home .h49-row button{width:32px;min-height:40px}
+ .h49-grip{padding:5px 2px}
+ #tab-sec-home .h49-card{padding:9px}
+}
+/* V50 • Giữ chiều rộng thật của khung và thu nhỏ vừa màn hình quản trị. */
+body:has(#preview50[open]){overflow:hidden}
+#preview50{margin:auto;padding:0;border:0;background:#edf2f7;color:#163151;width:98vw;height:96dvh;max-width:98vw;max-height:96dvh;border-radius:16px;overflow:hidden;font:14px system-ui}
+#preview50[open]{display:grid;grid-template-rows:auto 1fr auto}
+#preview50::backdrop{background:#081931b8}
+#preview50 header{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:10px;background:white;position:static}
+#preview50 button{min-height:42px;border:0;cursor:pointer;padding:6px 13px;background:#edf4ff;font-weight:650;border-radius:9px;color:#234775}
+#preview50 button[aria-pressed=true]{color:white;background:#205dde}
+#screen50{position:relative;margin:12px;min-height:0;overflow:hidden}
+#screen50 iframe{position:absolute;top:50%;left:50%;max-width:none;max-height:none;border:0;background:white;box-shadow:0 3px 22px #20345022}
+#preview50 footer{position:static;text-align:center;font-size:13px;padding:8px;background:#fff}
+@media(max-width:670px){#preview50 strong{display:none}#preview50 button{font-size:13px;padding:5px 9px}#screen50{margin:5px}#tab-sec-home .h49-actions button{padding:5px 3px;font-size:12px;min-height:44px}}
+/* V53 • Chọn nhanh bài viết trong thẻ sự kiện */
+#tab-sec-home .h49-card select{display:block;width:100%;max-width:100%;min-width:0;padding:10px 8px;margin-top:4px;border:1px solid #cdd9e9;border-radius:9px;background:white;color:#163151;font:400 16px/1.4 system-ui;text-overflow:ellipsis}
+#tab-sec-home .h49-card input:invalid+small{color:#aa2343}
+/* Danh sách câu an nhiên gọn trên cả màn hình nhỏ. */
+#tab-sec-home .h55-line{display:grid;grid-template-columns:24px minmax(0,1fr) 38px;align-items:center;gap:6px;margin:6px 0}
+#tab-sec-home .h55-line span{text-align:right;font:600 14px system-ui;color:#435573}
+#tab-sec-home .h55-line input{box-sizing:border-box;height:40px;margin:0;padding:6px 9px;font-size:14px;text-overflow:ellipsis}
+#tab-sec-home .h55-line input:focus{text-overflow:clip;outline:2px solid #2563eb}
+#tab-sec-home .h55-line button{color:#ac2148;background:#fff1f3;font:22px system-ui;padding:0}
+@media(max-width:760px){#tab-sec-home .h55-line input{font-size:16px}}

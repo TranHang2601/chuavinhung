@@ -4,41 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#061d2a">
   <title>Đang bảo trì | Chùa Vĩnh Hưng</title>
-  <link rel="stylesheet" href="css/bao-tri.css?v=44">
+  <link rel="stylesheet" href="css/bao-tri.css?v=57">
   <!-- Giữ thứ tự ba tệp này để tự trở về trang chủ khi tắt bảo trì. -->
   <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
   <script defer src="/js/maintenance-config.js?v=6"></script>
 </head>
 <body>
-  <!-- Phong cảnh vẽ bằng SVG, không tải tệp hình. -->
-  <svg class="nui" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="suong" x2="0" y2="1">
-        <stop stop-color="#78baaa" stop-opacity=".42"/><stop offset="1" stop-color="#cde9e0" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path fill="url(#suong)" d="M0 62Q60 102 99 91T222 53Q240 52 285 83T410 124Q504 127 588 198T850 235Q1002 207 1074 138T1190 104Q1220 120 1296 59T1440 15V320H0Z"/>
-    <path fill="url(#suong)" d="M0 5C95 22 145 114 245 121S398 194 480 182S637 255 775 258S969 194 1082 187S1307 79 1440 105V320H0Z"/>
-    <path fill="#78baaa" opacity=".2" d="M0 132C78 148 120 215 251 205S511 296 719 294S996 247 1145 231S1365 131 1440 113V320H0Z"/>
-    <path fill="#08796b" opacity=".17" d="M0 177Q77 193 119 229T301 270T546 320H0ZM1440 189Q1292 259 1186 262T892 320H1440Z"/>
-  </svg>
+  <svg class="sao" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" fill="#ffedb6" aria-hidden="true"><circle cx="87" cy="376" r="1.3" opacity="0.6"/><circle cx="39" cy="230" r="1.3" opacity="0.4"/><circle cx="977" cy="297" r="0.9" opacity="0.6"/><circle cx="774" cy="20" r="1.3" opacity="0.22"/><circle cx="1058" cy="618" r="0.9" opacity="0.4"/><circle cx="815" cy="111" r="1.3" opacity="0.6"/><circle cx="1198" cy="699" r="0.9" opacity="0.6"/><circle cx="520" cy="663" r="1.3" opacity="0.22"/><circle cx="1157" cy="145" r="0.6" opacity="0.4"/><circle cx="1139" cy="158" r="1.3" opacity="0.4"/><circle cx="1046" cy="181" r="1.3" opacity="0.4"/><circle cx="747" cy="589" r="1.3" opacity="0.6"/><circle cx="450" cy="243" r="0.9" opacity="0.4"/><circle cx="1371" cy="222" r="0.9" opacity="0.4"/><circle cx="26" cy="653" r="0.9" opacity="0.4"/><circle cx="41" cy="397" r="0.6" opacity="0.6"/><circle cx="699" cy="449" r="1.3" opacity="0.22"/><circle cx="954" cy="560" r="1.3" opacity="0.22"/><circle cx="622" cy="0" r="0.9" opacity="0.4"/><circle cx="748" cy="376" r="1.3" opacity="0.6"/><circle cx="541" cy="18" r="0.9" opacity="0.6"/><circle cx="320" cy="141" r="0.6" opacity="0.6"/><circle cx="1402" cy="447" r="0.9" opacity="0.6"/><circle cx="329" cy="2" r="0.9" opacity="0.6"/><circle cx="852" cy="252" r="0.6" opacity="0.6"/><circle cx="1423" cy="37" r="1.3" opacity="0.22"/><circle cx="87" cy="278" r="0.9" opacity="0.22"/><circle cx="1378" cy="159" r="1.3" opacity="0.22"/><circle cx="1372" cy="43" r="1.3" opacity="0.6"/><circle cx="367" cy="24" r="0.6" opacity="0.22"/><circle cx="915" cy="550" r="0.6" opacity="0.22"/><circle cx="914" cy="175" r="1.3" opacity="0.6"/><circle cx="775" cy="170" r="1.3" opacity="0.4"/><circle cx="1025" cy="421" r="0.6" opacity="0.4"/><circle cx="276" cy="110" r="0.6" opacity="0.22"/><circle cx="292" cy="31" r="0.6" opacity="0.4"/><circle cx="248" cy="21" r="1.3" opacity="0.6"/><circle cx="542" cy="654" r="1.3" opacity="0.22"/><circle cx="724" cy="327" r="0.9" opacity="0.4"/><circle cx="781" cy="567" r="0.9" opacity="0.22"/><circle cx="784" cy="351" r="0.9" opacity="0.6"/><circle cx="814" cy="209" r="0.9" opacity="0.6"/><circle cx="1159" cy="2" r="1.3" opacity="0.4"/><circle cx="1062" cy="447" r="0.6" opacity="0.4"/><circle cx="152" cy="675" r="0.9" opacity="0.22"/><circle cx="167" cy="276" r="1.3" opacity="0.6"/><circle cx="94" cy="6" r="1.3" opacity="0.6"/><circle cx="158" cy="679" r="0.6" opacity="0.6"/><circle cx="364" cy="459" r="1.3" opacity="0.22"/><circle cx="23" cy="191" r="0.6" opacity="0.4"/><circle cx="373" cy="242" r="0.9" opacity="0.22"/><circle cx="59" cy="564" r="0.6" opacity="0.4"/><circle cx="1359" cy="239" r="0.9" opacity="0.4"/><circle cx="1415" cy="600" r="1.3" opacity="0.6"/><circle cx="1060" cy="490" r="0.6" opacity="0.4"/><circle cx="95" cy="495" r="0.6" opacity="0.22"/><circle cx="1309" cy="650" r="0.6" opacity="0.22"/><circle cx="943" cy="633" r="0.6" opacity="0.6"/><circle cx="249" cy="300" r="1.3" opacity="0.6"/><circle cx="1102" cy="689" r="0.9" opacity="0.4"/><circle cx="1426" cy="456" r="0.9" opacity="0.22"/><circle cx="241" cy="365" r="1.3" opacity="0.22"/><circle cx="469" cy="199" r="0.9" opacity="0.6"/><circle cx="287" cy="56" r="0.6" opacity="0.4"/><circle cx="542" cy="186" r="0.6" opacity="0.4"/><circle cx="706" cy="576" r="1.3" opacity="0.6"/><circle cx="617" cy="228" r="1.3" opacity="0.22"/><circle cx="652" cy="488" r="0.6" opacity="0.6"/><circle cx="1410" cy="172" r="0.6" opacity="0.6"/><circle cx="446" cy="297" r="1.3" opacity="0.22"/><circle cx="1168" cy="540" r="0.6" opacity="0.4"/><circle cx="1306" cy="393" r="0.9" opacity="0.4"/><circle cx="726" cy="656" r="0.6" opacity="0.6"/><circle cx="783" cy="385" r="0.9" opacity="0.6"/><circle cx="220" cy="278" r="0.9" opacity="0.6"/><circle cx="817" cy="263" r="0.6" opacity="0.6"/><circle cx="911" cy="670" r="0.6" opacity="0.4"/><circle cx="290" cy="624" r="0.9" opacity="0.4"/><circle cx="583" cy="353" r="1.3" opacity="0.6"/><circle cx="144" cy="300" r="0.9" opacity="0.22"/><circle cx="139" cy="573" r="0.6" opacity="0.6"/><circle cx="990" cy="544" r="1.3" opacity="0.4"/><circle cx="1433" cy="132" r="1.3" opacity="0.22"/><circle cx="1073" cy="245" r="1.3" opacity="0.6"/><circle cx="455" cy="679" r="1.3" opacity="0.6"/></svg>
   <main>
-    <!-- Dấu chùa màu đồng, nền trong suốt -->
-    <img class="dau-chua" src="images/logo-dong.png" width="144" height="144" alt="Chùa Vĩnh Hưng, phường Tân Triều, TP. Đồng Nai">
-    <p class="ten-chua">Chùa Vĩnh Hưng</p>
-    <div class="noi-dung">
-      <h1>Trang web đang bảo trì</h1>
-      <p>Nhà chùa đang cập nhật trang thông tin. Kính mong quý Phật tử hoan hỷ trở lại sau.</p>
-      <a href="/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg>Thử lại trang chủ</a>
-    </div>
-    <footer>
-      <svg width="36" height="24" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <!-- Logo và lời nhắn trong thời gian bảo trì -->
+    <div class="brand"><img src="images/logo-dong.png" width="74" height="74" alt=""><p>Chùa Vĩnh Hưng</p></div>
+    <div class="lotus" aria-hidden="true"><svg width="36" height="24" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <path d="M24 29Q10 16 24 2Q38 16 24 29ZM24 29Q7 29 6 8Q13 9 18 15M24 29Q41 29 42 8Q35 9 30 15M9 18L1 16Q6 31 24 29Q42 31 47 16L39 18"/>
       </svg>
-      Nam Mô Bổn Sư Thích Ca Mâu Ni Phật
-    </footer>
+      </div>
+    <h1>Trang web đang bảo trì</h1>
+    <p class="message">Nhà chùa đang cập nhật trang thông tin.<br>Kính mong quý Phật tử hoan hỷ trở lại sau.</p>
+    <a href="/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg>Thử lại trang chủ</a>
   </main>
+  <!-- Tranh đêm dùng lại hình tháp của trang chủ. Không cần tải ảnh nền. -->
+  <div class="scene" aria-hidden="true">
+    <svg class="lake" viewBox="0 0 1440 410" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="water" x2="0" y2="1"><stop stop-color="#256366"/><stop offset=".44" stop-color="#0a363e"/><stop offset="1" stop-color="#041b26"/></linearGradient>
+        <linearGradient id="rock" x2="0" y2="1"><stop stop-color="#397d79"/><stop offset="1" stop-color="#123e48"/></linearGradient>
+      </defs>
+      <path fill="#71b6a5" opacity=".22" d="M0 12Q90 70 132 63T340 137Q395 141 475 177T704 218Q788 197 859 186T1100 86L1180 138Q1300 75 1440 16V270H0Z"/>
+      <path fill="url(#rock)" d="M0 58Q60 57 172 108T363 161Q523 227 705 233Q845 221 942 172T1202 144Q1243 140 1440 54V270H0Z"/>
+      <path fill="#105058" d="M0 115Q148 104 245 161T522 224L677 249Q902 231 1045 190T1440 103V267H0Z"/>
+      <path fill="#0b353d" d="M0 154Q129 161 225 193T523 247L771 255Q1080 236 1440 158V271H0Z"/>
+      <path fill="url(#water)" d="M0 258H1440V410H0Z"/>
+      <g stroke="#88c9b7" stroke-width="1.2"><path d="M840 282h21" opacity=".3"/><path d="M356 403h109" opacity=".3"/><path d="M1243 381h12" opacity=".3"/><path d="M1095 407h17" opacity=".3"/><path d="M711 297h36" opacity=".2"/><path d="M1434 399h26" opacity=".4"/><path d="M778 403h8" opacity=".4"/><path d="M84 312h36" opacity=".4"/><path d="M545 310h29" opacity=".4"/><path d="M469 402h41" opacity=".2"/><path d="M936 322h29" opacity=".3"/><path d="M750 390h103" opacity=".1"/><path d="M603 370h107" opacity=".3"/><path d="M1291 366h43" opacity=".4"/><path d="M866 372h77" opacity=".3"/><path d="M18 372h19" opacity=".2"/><path d="M968 274h10" opacity=".1"/><path d="M1099 353h30" opacity=".3"/><path d="M650 402h89" opacity=".3"/><path d="M1410 296h61" opacity=".1"/><path d="M284 276h92" opacity=".1"/><path d="M1052 314h30" opacity=".2"/><path d="M906 401h25" opacity=".2"/><path d="M370 302h98" opacity=".2"/><path d="M744 329h29" opacity=".2"/><path d="M592 370h20" opacity=".3"/><path d="M1266 348h27" opacity=".3"/><path d="M153 401h81" opacity=".3"/><path d="M813 274h65" opacity=".4"/><path d="M957 359h97" opacity=".2"/><path d="M1105 369h35" opacity=".3"/><path d="M733 311h46" opacity=".1"/><path d="M2 360h26" opacity=".3"/><path d="M644 301h95" opacity=".1"/><path d="M1347 351h104" opacity=".4"/><path d="M633 353h82" opacity=".1"/><path d="M152 335h63" opacity=".1"/><path d="M963 366h47" opacity=".4"/><path d="M953 276h10" opacity=".1"/><path d="M205 405h54" opacity=".3"/><path d="M635 386h92" opacity=".4"/><path d="M1143 395h92" opacity=".2"/><path d="M507 275h72" opacity=".3"/><path d="M1313 274h96" opacity=".4"/><path d="M552 290h24" opacity=".4"/><path d="M962 381h41" opacity=".4"/><path d="M927 342h86" opacity=".3"/><path d="M1225 386h60" opacity=".1"/><path d="M480 279h94" opacity=".4"/><path d="M261 332h109" opacity=".1"/><path d="M37 320h106" opacity=".2"/><path d="M1080 381h37" opacity=".3"/><path d="M805 373h64" opacity=".2"/><path d="M843 293h47" opacity=".4"/><path d="M255 336h70" opacity=".1"/><path d="M142 272h93" opacity=".3"/><path d="M539 288h41" opacity=".3"/><path d="M1391 366h93" opacity=".4"/><path d="M457 366h83" opacity=".4"/><path d="M53 295h25" opacity=".4"/><path d="M485 313h80" opacity=".1"/><path d="M1235 375h10" opacity=".3"/><path d="M1070 343h49" opacity=".2"/><path d="M181 366h38" opacity=".2"/><path d="M494 399h72" opacity=".2"/><path d="M677 379h19" opacity=".4"/><path d="M709 378h36" opacity=".3"/><path d="M1365 372h31" opacity=".2"/><path d="M149 311h81" opacity=".4"/><path d="M791 335h104" opacity=".3"/></g>
+      <g color="#08252d"><use href="#vh-cedar" transform="translate(0 258) scale(0.31 0.41)"/><use href="#vh-cedar" transform="translate(15 258) scale(0.57 0.30)"/><use href="#vh-cedar" transform="translate(30 258) scale(0.65 0.63)"/><use href="#vh-cedar" transform="translate(45 258) scale(0.52 0.46)"/><use href="#vh-cedar" transform="translate(60 258) scale(0.38 0.36)"/><use href="#vh-cedar" transform="translate(75 258) scale(0.53 0.31)"/><use href="#vh-cedar" transform="translate(90 258) scale(0.51 0.27)"/><use href="#vh-cedar" transform="translate(105 258) scale(0.33 0.26)"/><use href="#vh-cedar" transform="translate(120 258) scale(0.46 0.34)"/><use href="#vh-cedar" transform="translate(135 258) scale(0.59 0.26)"/><use href="#vh-cedar" transform="translate(150 258) scale(0.53 0.46)"/><use href="#vh-cedar" transform="translate(165 258) scale(0.50 0.18)"/><use href="#vh-cedar" transform="translate(180 258) scale(0.64 0.24)"/><use href="#vh-cedar" transform="translate(195 258) scale(0.42 0.36)"/><use href="#vh-cedar" transform="translate(210 258) scale(0.56 0.21)"/><use href="#vh-cedar" transform="translate(225 258) scale(0.41 0.19)"/><use href="#vh-cedar" transform="translate(240 258) scale(0.64 0.15)"/><use href="#vh-cedar" transform="translate(255 258) scale(0.60 0.28)"/><use href="#vh-cedar" transform="translate(270 258) scale(0.61 0.10)"/><use href="#vh-cedar" transform="translate(285 258) scale(0.65 0.14)"/><use href="#vh-cedar" transform="translate(300 258) scale(0.56 0.19)"/><use href="#vh-cedar" transform="translate(315 258) scale(0.65 0.12)"/><use href="#vh-cedar" transform="translate(330 258) scale(0.40 0.13)"/><use href="#vh-cedar" transform="translate(345 258) scale(0.35 0.10)"/></g>
+      <path fill="#08252d" d="M0 204Q188 211 285 248L471 270 212 277 152 290 0 311ZM1440 208L1266 244 960 259 883 272 1100 278 1285 301 1440 312Z"/>
+    </svg>
+    <svg class="vh-shrine" preserveAspectRatio="xMidYMax meet" viewBox="0 0 455 235" aria-hidden="true" focusable="false"><g id="vh-reg-shrine">
+            <defs>
+                <g id="vh-tier">
+                    <path fill="#17464a" d="M-45-1H45V41H-45Z"/>
+                    <path fill="#f6bf68" d="M-33 38V23q5-9 10 0v15M-5 38V23q5-9 10 0v15M23 38V23q5-9 10 0v15"/>
+                    <path d="M-49 11H49M-40 17H40M-18 16v27M18 16v27" fill="none" stroke="#092e2b" stroke-width="3"/>
+                    <path fill="#0f3438" d="M-85-11Q-78 1-63-2Q-35-5-9-19L0-26 9-19Q35-5 63-2 78 1 85-11L82-1Q71 13 46 13H-46Q-71 13-82-1Z"/>
+                    <path d="M-85-9Q-80 3-64 2Q-28-2 0-24 28-2 64 2 80 3 85-9M-70 6Q0 15 70 6" stroke="#e7ac64" fill="none" stroke-width="1.7"/>
+                    <path d="M-74 6v11M74 6v11" stroke="#0d3936" stroke-width="1.5"/><path d="m-77 18 3-6 3 6m142 0 3-6 3 6" fill="#0d3936"/>
+                </g>
+                <g id="vh-cedar" fill="currentColor">
+                    <path d="M0-90q-4 15-17 26l11-2-20 17 13-1-22 21 20-5-25 24 35-8-2 31H6L3-18l28 7-17-20 17 2-24-22 18 4-22-20 9 4Z"/>
+                </g>
+                <radialGradient id="vh-sunglow"><stop stop-color="#ffdb90"/><stop stop-color="#edac56" offset="1"/></radialGradient>
+            </defs>
+            <circle cx="151" cy="107" r="75" fill="#f2bc71" opacity=".14"/>
+            <circle cx="151" cy="107" r="63" fill="none" stroke="#dfab61" opacity=".64"/>
+            <circle cx="151" cy="107" r="55" fill="url(#vh-sunglow)"/>
+            <path d="M10 117h93l22-6h40l-24 6h38l-42 5H72l-12-2H10Z" fill="#fff0d1" opacity=".68"/>
+            <path fill="none" stroke="#89c8b7" stroke-linecap="round" stroke-width="1.7" d="M37 67q11 0 14 4 2-6 12-9m-2-20q9 0 12 5 1-6 10-9M1 49q7-2 12 3 2-4 8-4"/>
+            <g color="#16494a"><use href="#vh-cedar" transform="translate(333 212) scale(.9 1.4)"/><use href="#vh-cedar" transform="translate(153 213) scale(.7 1)"/><use href="#vh-cedar" transform="translate(399 218) scale(.94 .98)"/></g>
+            <g transform="translate(236 51)">
+                <path d="M0-45v37" stroke="#0a3531" stroke-width="2.1"/><path d="M0-43l-4 9H4ZM0-32l-5 10H5ZM0-19l-7 9H7Z" fill="#103c37"/>
+                <use href="#vh-tier" transform="scale(.53)"/>
+                <use href="#vh-tier" transform="translate(0 24) scale(.64)"/>
+                <use href="#vh-tier" transform="translate(0 52) scale(.78)"/>
+                <use href="#vh-tier" transform="translate(0 86) scale(.95)"/>
+                <use href="#vh-tier" transform="translate(0 129) scale(1.17)"/>
+                <path d="M-73 175H73l23 9H-96Z" fill="#08252d"/>
+            </g>
+            <path fill="#08252d" d="M0 235q45-38 128-35l43-5h142l47-30 51-5 44 25v50Z"/>
+            <g color="#08252d"><use href="#vh-cedar" transform="translate(352 196) scale(.61 .9)"/><use href="#vh-cedar" transform="translate(89 223) scale(.56 .96)"/><use href="#vh-cedar" transform="translate(119 219) scale(.38 .67)"/></g>
+        </g></svg>
+    <svg class="glow" viewBox="0 0 200 75" stroke="#f3c372" fill="none" stroke-linecap="round"><path d="M36 4h111M67 8h61M82 13h39M41 18h80M126 18h18M70 23h66M86 28h16M107 28h14M61 35h66M82 42h31M91 52h32M74 60h23"/></svg>
+  </div>
+  <footer>Nam Mô Bổn Sư Thích Ca Mâu Ni Phật</footer>
 </body>
 </html>

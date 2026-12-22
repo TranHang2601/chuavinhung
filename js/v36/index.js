@@ -284,25 +284,52 @@
             return /^[\w-]{11}$/.test(key || '') ? key : '';
         } catch { return ''; }
     }
-    function video(item,main) {
-        const a=make('a',main?'talk video-main':'talk');
+    // V56 • Dùng danh sách công khai đã sắp theo ngày đăng giảm dần.
+    function video(item,newest) {
+        const a=make('a','film56');
         a.href=link(item.url);
         a.rel='noopener noreferrer';
         a.target='_blank';
-        a.setAttribute('aria-label',text(item.title)+' (mở video trong thẻ mới)');
-        const cover=make('div','cover');
-        const key=youtube(item.url);
-        const sources=window.vhAnhVideo(key,main,item.thumbnail,item.image);
-        picture(cover,sources);
-        const play=make('span','play');
+        a.setAttribute('aria-label',(newest?'Mới nhất · ':'')+text(item.title)+' (mở video trong thẻ mới)');
+        const cover=make('div','poster56');
+        picture(cover,window.vhAnhVideo(youtube(item.url),true,item.thumbnail,item.image));
+        if(newest) cover.append(make('span','latest56','Mới nhất'));
+        const play=make('span','play56');
         play.append(icon('play'));
         cover.append(play);
-        const detail=make('div');
-        if(main || item.date) detail.append(metadata(item,main?'Mới nhất':''));
-        detail.append(make('h3','',text(item.title)));
-        a.append(cover,detail);
+        a.append(cover);
+        const date=make('time');
+        if(item.date){
+            date.dateTime=new Date(item.date).toISOString();
+            date.textContent=formatDate.format(item.date);
+        }
+        a.append(date,make('h3','',text(item.title)));
         return a;
     }
+    // Cuộn tự nhiên trên điện thoại. Nút điều hướng dịch từng video.
+    const films=id('home-video-container'), filmNav=id('v56-nav');
+    const [prevFilm,nextFilm]=filmNav.querySelectorAll('button');
+    function updateFilms(){
+        const max=films.scrollWidth-films.clientWidth;
+        filmNav.hidden=max<=1 || !films.querySelector('.film56');
+        if(filmNav.hidden)return;
+        const x=Math.max(0,Math.min(max,films.scrollLeft));
+        prevFilm.disabled=x<=1;
+        nextFilm.disabled=x>=max-1;
+        const bar=filmNav.querySelector('span');
+        bar.style.width=100*films.clientWidth/films.scrollWidth+'%';
+        bar.style.transform='translateX('+100*x/films.clientWidth+'%)';
+    }
+    function stepFilm(dir){
+        if(films.children.length<2)return;
+        const step=films.children[1].offsetLeft-films.children[0].offsetLeft;
+        films.scrollBy({left:step*dir,behavior:reducedMotion.matches?'instant':'smooth'});
+    }
+    prevFilm.onclick=()=>stepFilm(-1);
+    nextFilm.onclick=()=>stepFilm(1);
+    films.addEventListener('scroll',updateFilms,{passive:true});
+    window.addEventListener('resize',updateFilms,{passive:true});
+    if(window.ResizeObserver)new ResizeObserver(updateFilms).observe(films);
     const track=id('tin-tuc-container');
     const controls=id('news-controls');
     // V48 • Mỗi lần trượt một bài. Hai đầu có bản đệm để vuốt liền qua điểm nối.
@@ -429,17 +456,10 @@
                 if (!records.length) status('Hiện chưa có bài viết mới.');
                 else renderNews(records.slice(0,8));
             } else {
-                const items=records.filter(item=>link(item.url)).slice(0,4);
+                const videos=records.filter(item=>link(item.url));
+                const items=videos.slice(0,4);
                 if(!items.length) status('Hiện chưa có video.');
-                else {
-                    host.replaceChildren(video(items[0],true));
-                    if(items.length===2)host.append(video(items[1],false));
-                    if(items.length>2){
-                        const list=make('div','video-list');
-                        list.append(...items.slice(1).map(item=>video(item,false)));
-                        host.append(list);
-                    }
-                }
+                else host.replaceChildren(...items.map((item,i)=>video(item,i===0)));
             }
         } catch (error) {
             console.warn('Không tải được '+path,error);
@@ -448,6 +468,7 @@
         } finally {
             host.setAttribute('aria-busy','false');
             if (news) requestAnimationFrame(alignNews);
+            else updateFilms();
             addReveals(host);
         }
     }
@@ -613,18 +634,18 @@
     // Chuyển động theo nhịp cuộn. Nội dung luôn đọc được nếu trình duyệt thiếu API hiệu ứng.
     const moving = new Map();
     const entered = new WeakSet();
-    const selectors = '.forms,.section-head,.about-photo,.about-text,.talk,.vh-motto,.footer-grid>div';
+    const selectors = '.forms,.section-head,.about-photo,.about-text,.talk,.footer-grid>div';
     function appear(el, delay, fromTop) {
         if (!el.animate || el.matches(':focus-within') || moving.has(el) || reducedMotion.matches) return;
         const wide = innerWidth >= 950;
         const side = wide && el.matches('.about-photo') ? -1 : wide && el.matches('.about-text') ? 1 : 0;
-        const distance = el.matches('.section-head,.vh-motto,.forms') ? 32 : 54;
+        const distance = el.matches('.section-head,.forms') ? 32 : 54;
         const start = {
             opacity:el.matches('.forms') ? .52 : .12,
             translate:side ? 60*side+'px 0' : '0 '+(fromTop ? -1 : 1)*distance+'px'
         };
         const end = { opacity:1, translate:'0 0' };
-        if (el.matches('.about-photo,.video-main')) {
+        if (el.matches('.about-photo')) {
             start.scale='.94';
             end.scale='1';
         }

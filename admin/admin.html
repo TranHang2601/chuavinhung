@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="css/the-va-lich.css">
 <link rel="stylesheet" href="css/cai-dat.css">
 <link rel="stylesheet" href="css/hinh-anh.css?v=47">
+<link rel="stylesheet" href="css/trang-chu.css?v=55">
 </head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
@@ -163,6 +164,11 @@
             <div id="nav-menu-wrapper" class="w-full">
                 <button onclick="switchTab('menu')" id="tab-btn-menu" class="tab-btn w-full px-3.5 py-3 rounded-xl flex items-center space-x-3 transition font-semibold text-xs uppercase tracking-wide text-left">
                     <svg class="vh-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#vh-i-menu"></use></svg><span>Quản lý menu</span>
+                </button>
+            </div>
+            <div id="nav-home-wrapper" class="w-full">
+                <button onclick="switchTab('home')" id="tab-btn-home" class="tab-btn w-full px-3.5 py-3 rounded-xl flex items-center space-x-3 transition font-semibold text-xs uppercase tracking-wide text-left">
+                    <svg class="vh-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#vh-i-overview"></use></svg><span>Giao diện trang chủ</span>
                 </button>
             </div>
             <div id="nav-footer-wrapper" class="w-full">
@@ -615,6 +621,12 @@
             </section>
 
             <!-- Quản trị • footer -->
+            <section id="tab-sec-home" class="hidden">
+              <h2>Quản lý giao diện trang chủ</h2>
+              <p>Dùng chung quyền Cấu hình liên hệ. Nội dung lưu tại đây được công khai.</p>
+              <div id="h49-editor"></div>
+              <div class="h49-actions"><span role="status" id="h49-status"></span><button id="h49-preview" disabled>Xem trước</button><button id="h49-reset">Hủy thay đổi</button><button id="h49-save" disabled>Lưu trang chủ</button></div>
+            </section>
             <section id="tab-sec-footer" class="hidden ds30">
     <!-- Logo và ảnh trình chiếu dùng chung quyền với mục liên hệ -->
     <form id="vh-pictures">
@@ -1152,11 +1164,20 @@
 <script src="js/tang-ni.js"></script>
 <script src="js/phat-tu.js"></script>
 <script src="js/menu.js"></script>
-<script src="js/tai-khoan.js?v=35"></script>
+<script src="js/tai-khoan.js?v=49"></script>
 <script src="js/danh-sach.js"></script>
-<script src="js/he-thong.js?v=48"></script>
+<script src="js/he-thong.js?v=49"></script>
 <script src="js/hinh-anh.js?v=47"></script>
 <script src="js/anh-du-phong.js"></script>
-<script src="../js/lich-viet.js"></script>
+<script src="../js/lich-viet.js?v=52"></script>
+<script src="../js/cau-hinh-49.js?v=53"></script>
+<script defer src="js/trang-chu.js?v=55"></script>
+<dialog id="preview50" aria-label="Xem trước trang chủ">
+ <header><strong>Bản xem trước</strong>
+ <div><button aria-pressed="true" data-size="1366">Máy tính</button><button aria-pressed="false" data-size="390">Điện thoại</button></div>
+ <button id="close50">Đóng ×</button></header>
+ <div id="screen50"></div>
+ <footer role="status">Đang tải…</footer>
+</dialog>
 </body>
 </html>

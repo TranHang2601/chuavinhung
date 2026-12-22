@@ -401,6 +401,7 @@
     }
     quote();id('change').onclick=quote;
     id('ask').onclick=()=>{dlg.showModal();id('name').focus()};
+    if(location.hash==='#gui-cau-hoi')id('ask').click();
     id('question-form').onsubmit=async e=>{
         e.preventDefault();
         const name=id('name').value.trim(),question=id('question').value.trim(),send=id('send');

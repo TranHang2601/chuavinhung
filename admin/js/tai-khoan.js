@@ -8,6 +8,7 @@ function loadAdminAccounts(){
 }
 
 function allowed(t,a=account){
+ if(t==='home')t='footer'; // Dùng đúng quyền của nhánh footer_config.
  return !!a && Object.hasOwn(TAB_LABELS,t) && (a.role==='super'||t==='overview'||
  (sections.includes(t)&&a.access?.[t]===true&&(t!=='phattuc'||a.records===true)));
 }

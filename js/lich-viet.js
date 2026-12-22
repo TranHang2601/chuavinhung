@@ -94,6 +94,9 @@
     const day=l.day===29 && lunar(n+1).day===1 && festivals['30/'+l.month] ? 30 : l.day;
     return festivals[day+'/'+l.month] || '';
   }
+  window.Lich49={today,lunar,festival,lunarLabel,dateLabel,DAY};
+  // Trang chủ chỉ dùng ngày âm của từng hoạt động. Lịch tháng nằm trong Tổng quan.
+  if(!document.getElementById('lich-viet'))return;
   const note=document.createElement('p');
   note.id='lv-event';
   el('lunar').after(note);

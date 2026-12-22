@@ -71,7 +71,7 @@ let currentAdminRole='';
             monks: 'Chư Tăng Ni',
             phattuc: 'Danh sách Phật tử',
             menu: 'Quản lý menu',
-            footer: 'Cấu hình liên hệ',
+            home: 'Giao diện trang chủ', footer: 'Cấu hình liên hệ',
             permissions: 'Quản lý phân quyền',
             settings: 'Cài đặt hệ thống'
         };
@@ -1496,7 +1496,7 @@ function openInlineImageModal() {
             }
         }
 
-        const SYSTEM_TABS = ['menu', 'footer', 'permissions', 'settings'];
+        const SYSTEM_TABS = ['menu', 'home', 'footer', 'permissions', 'settings'];
         const desktopNav = window.matchMedia('(min-width: 1024px)');
         let drawerTrigger = null;
         let drawerWatcher = null;
@@ -1506,6 +1506,7 @@ function openInlineImageModal() {
             const section = document.getElementById('tab-sec-' + tabName);
             const selected = document.getElementById('tab-btn-' + tabName);
 if(!section||!selected||!allowed(tabName))return;
+            if(tabName==='home')window.openHome49?.();
 
             document.querySelectorAll('section[id^="tab-sec-"]').forEach(el => el.classList.toggle('hidden', el !== section));
             document.querySelectorAll('#admin-sidebar .tab-btn').forEach(btn => {
@@ -1578,7 +1579,7 @@ let regType='causieu',regPage=1,regCache={},regSeq=0,regPending=null,regBusy=fal
         /* --- ADMIN ACCOUNTS & PERMISSIONS --- */
 let staffListening=false;
 
-const sections=Object.keys(TAB_LABELS).filter(t=>!['overview','permissions'].includes(t));
+const sections=Object.keys(TAB_LABELS).filter(t=>!['overview','permissions','home'].includes(t));
 const roles20={super:'Super Admin',editor:'Biên tập viên',viewer:'Chỉ xem'};
 
 window.addEventListener('pagehide',clearPin);
