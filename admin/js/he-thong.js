@@ -282,12 +282,14 @@ async function beginAuth(){
    auth.onAuthStateChanged(user=>{
      if(leaving)return;
      if(!user){
+        idleVH58.stop();
         if(account){logoutAdmin();return}
         v19id('login-submit').disabled=false;
         if(loginMode==="pin" && v19id("login-pass").value.length===6)v19id("login-pass").dispatchEvent(new Event("input"));
         return;
      }
      v19id('login-submit').disabled=true;
+     if(!idleVH58.begin(user.uid))return;
      authMsg('Đang kiểm tra quyền quản trị…');
      profileRef=database.ref('vh19_staff/'+user.uid);
      profileRef.on('value',snap=>{
@@ -342,9 +344,13 @@ async function resetVHPassword(){
 }
 async function logoutAdmin(){
  if(leaving)return;
- leaving=true;profileRef?.off();liveAdmin.stop();clearImageKitSession();
+ leaving=true;idleVH58.stop();profileRef?.off();liveAdmin.stop();clearImageKitSession();
  document.body.style.visibility='hidden';
- try{await firebase.auth().signOut()}finally{location.reload()}
+ try{await firebase.auth().signOut()}finally{
+   // Không giữ kết nối nếu trình duyệt hoãn tải lại do có bản nháp.
+   try{database.goOffline()}catch{}
+   location.reload()
+ }
 }
 
         const liveAdmin=(()=>{
@@ -994,7 +1000,8 @@ pinInput.addEventListener('input',quickEnter);
             return auth;
         }
 
-        async function uploadToImageKit(file) {
+        function uploadToImageKit(file) {return idleVH58.track(uploadFileVH58(file))}
+        async function uploadFileVH58(file) {
             // Mỗi tệp cần một chữ ký mới, kể cả khi tải nhiều ảnh cùng lúc.
             const { publicKey, token, expire, signature } = await getImageKitAuth();
             const form = new FormData();
@@ -1693,3 +1700,109 @@ let editing='',saving=false,resetting=false;
                 }
             });
         }
+
+// V58 • Mỗi tab Admin dùng phiên riêng. Cảnh báo trước khi hết hạn một phút.
+const idleVH58=(()=>{
+ 'use strict';
+ const LIMIT=30*60000, WARNING=60000, KEY='vh58-last';
+ let uid='',last=0,timer,dialog,pending=0,expired=false,stored=0;
+ function persist(force=false){
+   if(!force&&last-stored<1000)return;
+   try{sessionStorage.setItem(KEY,JSON.stringify({uid,last}));stored=last}catch{}
+ }
+ function stop(){
+   clearTimeout(timer);uid='';
+   try{sessionStorage.removeItem(KEY)}catch{}
+   if(dialog?.open)dialog.close();
+ }
+ function begin(id){
+   if(uid===id)return !expired;
+   uid=id;last=Date.now();
+   try{
+     const rec=JSON.parse(sessionStorage.getItem(KEY));
+     if(rec?.uid===id&&Number.isFinite(rec.last))last=Math.min(last,rec.last);
+   }catch{}
+   persist(true);check();return !expired;
+ }
+ function schedule(ms){clearTimeout(timer);timer=setTimeout(check,Math.max(1,ms))}
+ function message(){
+   if(!dialog){
+     dialog=document.createElement('dialog');
+     dialog.id='vh58-warning';
+     dialog.setAttribute('aria-labelledby','vh58-title');
+     dialog.setAttribute('aria-describedby','vh58-info');
+     dialog.innerHTML='<h2 id="vh58-title"></h2><p id="vh58-info"></p><button type="button">Tiếp tục làm việc</button>';
+     const style=document.createElement('style');
+     style.textContent=`
+       #vh58-warning[open]{display:block;position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(390px,92vw);height:fit-content;padding:24px;background:white;color:#142e48;border:0;border-radius:18px;box-shadow:0 16px 72px #0015253d;text-align:center;font:15px/1.6 system-ui}
+       #vh58-warning::backdrop{background:#0a203abf}
+       #vh58-warning h2{font:bold 21px/1.3 system-ui;margin:0}
+       #vh58-warning p{margin:14px 0;color:#42546a}
+       #vh58-warning button{background:#1556bc;color:white;padding:12px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+       #vh58-warning button[hidden]{display:none!important}
+       html.vh58-expired body>*:not(#vh58-warning){visibility:hidden!important}`;
+     document.head.append(style);document.body.append(dialog);
+     dialog.addEventListener('cancel',e=>e.preventDefault());
+     dialog.querySelector('button').onclick=()=>{
+       if(expired||Date.now()-last>=LIMIT)return check();
+       dialog.close();last=Date.now();persist(true);check();
+     };
+   }
+   const seconds=Math.max(0,Math.ceil((last+LIMIT-Date.now())/1000));
+   dialog.querySelector('h2').textContent=expired?'Phiên làm việc đã khóa':'Bạn còn đang làm việc?';
+   dialog.querySelector('p').textContent=expired?'Đang chờ lưu dữ liệu trước khi đăng xuất. Vui lòng giữ kết nối mạng và để tab này mở.':
+      'Bạn sẽ được đăng xuất sau '+seconds+' giây. Hãy chọn tiếp tục để lưu những thay đổi còn dang dở.';
+   dialog.querySelector('button').hidden=expired;
+   if(!dialog.open)dialog.showModal();
+ }
+ function check(){
+   if(!uid||leaving)return;
+   const left=last+LIMIT-Date.now();
+   if(left<=0||expired){
+     expired=true;
+     document.documentElement.classList.add('vh58-expired');
+     if(pending){message();schedule(1000);return}
+     logoutAdmin();return;
+   }
+   if(left<=WARNING){message();schedule(Math.min(1000,left))}
+   else schedule(left-WARNING);
+ }
+ function activity(e){
+   if(!uid||leaving||!e.isTrusted)return;
+   const now=Date.now();
+   if(expired||now-last>=LIMIT){
+     if(e.cancelable)e.preventDefault();
+     e.stopImmediatePropagation();check();return;
+   }
+   if(dialog?.open||document.hidden)return;
+   if(e.type==='pointermove'&&now-last<1000)return;
+   last=now;persist();schedule(LIMIT-WARNING);
+ }
+ for(const e of ['pointerdown','pointermove','keydown','wheel','touchstart','input','click','submit'])
+   window.addEventListener(e,activity,true);
+ document.addEventListener('visibilitychange',check);
+ window.addEventListener('pageshow',check);
+ window.addEventListener('focus',check);
+ window.addEventListener('pagehide',()=>{if(uid)persist(true)});
+ // Sau khi đã hết phiên và đăng xuất, tránh màn hình trống nếu trình duyệt chặn tải lại.
+ window.addEventListener('beforeunload',e=>{if(expired&&leaving)e.stopImmediatePropagation()},true);
+ // Theo dõi Promise ghi dữ liệu. Giữ nguyên kết quả, kể cả Reference trả về từ push().
+ function track(result){
+   if(!uid||leaving||!result||typeof result.then!=='function')return result;
+   pending++;
+   const done=()=>{pending--;if(expired)setTimeout(check,0)};
+   Promise.resolve(result).then(done,done);
+   return result;
+ }
+ const proto=Object.getPrototypeOf(database.ref());
+ for(const key of ['set','update','remove','transaction','push','setWithPriority','setPriority']){
+   const fn=proto[key];
+   if(typeof fn!=='function')continue;
+   proto[key]=function(...args){
+     const result=fn.apply(this,args);
+     if((key==='push'&&args[0]==null)||this.toString().includes('/admin_presence/'))return result;
+     return track(result);
+   };
+ }
+ return {begin,stop,track};
+})();

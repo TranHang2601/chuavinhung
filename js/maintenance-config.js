@@ -1,3 +1,63 @@
+// V58 • Tạm dừng Realtime Database ở từng trang công khai, kể cả form trong iframe.
+// Không đăng xuất khách, không xóa dữ liệu đang nhập. Thời gian tính bằng mili giây.
+(()=>{
+ 'use strict';
+ if(/^\/admin(?:\/|$)/i.test(location.pathname)||window.vhPublic58)return;
+ const IDLE=5*60000, HIDDEN=60000;
+ let last=Date.now(), hiddenAt=document.hidden?last:null, timer, stopped=null;
+ const busy=()=>document.querySelector('#review-dialog[aria-busy="true"],#question-form #send:disabled') ||
+    Array.from(document.querySelectorAll('#questions button:disabled')).some(b=>b.textContent.trim().startsWith('Hữu ích'));
+ function plan(ms){
+   clearTimeout(timer);
+   timer=setTimeout(check,Math.max(1,ms));
+ }
+ function check(){
+   if(stopped)return;
+   // V36 đã tự xử lý tab ẩn trên sáu trang đọc qua Worker.
+   if(hiddenAt!==null&&window.VH36?.follow)return;
+   const ms=(hiddenAt===null?last+IDLE:hiddenAt+HIDDEN)-Date.now();
+   if(ms>0)return plan(ms);
+   if(busy())return plan(3000);
+   const sdk=window.firebase;
+   if(!sdk?.apps?.length||!sdk.database)return plan(15000);
+   try{
+     const db=sdk.database();
+     db.goOffline();
+     stopped=db;
+   }catch{plan(15000)}
+ }
+ function wake(){
+   if(document.hidden)return;
+   last=Date.now();hiddenAt=null;
+   if(stopped){
+     try{stopped.goOnline();stopped=null}
+     catch{setTimeout(wake,3000);return}
+     window.dispatchEvent(new Event('vh58-online'));
+   }
+   plan(IDLE);
+ }
+ function visibility(){
+   if(!document.hidden)return wake();
+   if(hiddenAt===null)hiddenAt=Date.now();
+   check();
+ }
+ window.vhPublic58={get paused(){return !!stopped}};
+ for(const e of ['pointerdown','pointermove','touchstart','keydown','wheel','input','click','submit']){
+   window.addEventListener(e,ev=>{
+     if(!ev.isTrusted&&e!=='submit')return;
+     if(e==='pointermove'&&!stopped&&Date.now()-last<1000)return;
+     wake();
+   },{passive:true,capture:true});
+ }
+ // Chỉ tính cuộn trang dọc, không tính chuyển ảnh hoặc băng tin tự chạy.
+ let y=scrollY;
+ window.addEventListener('scroll',()=>{if(scrollY!==y){y=scrollY;wake()}},{passive:true});
+ document.addEventListener('visibilitychange',visibility);
+ window.addEventListener('pageshow',visibility);
+ window.addEventListener('focus',wake);
+ check();
+})();
+
 /* Chùa Vĩnh Hưng · Đổi giá trị OFFICIAL_HOST khi chuyển tên miền.
    Chỉ khai báo đúng tên máy chủ cần bảo trì, không gồm đường dẫn. */
 (() => {
@@ -29,7 +89,7 @@
     }
     // Chỉ dùng REST nếu thư viện Firebase không tải được hoặc chưa trả dữ liệu.
     async function check() {
-        if (live || pending || navigating) return;
+        if (window.vhPublic58?.paused || live || pending || navigating) return;
         pending = true;
         const controller = new AbortController();
         const stop = setTimeout(() => controller.abort(), 8000);
@@ -53,6 +113,7 @@
         if (pollId === null) pollId = setInterval(check, 15000);
         check();
     }
+    window.addEventListener('vh58-online',check);
     window.addEventListener('online',check);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
     window.addEventListener('pageshow',e=>{if(e.persisted)fallback();});
