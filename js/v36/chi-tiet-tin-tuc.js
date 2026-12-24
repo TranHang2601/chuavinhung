@@ -281,6 +281,67 @@
 
     // Chuyển nội dung đã soạn thành bài đọc và xử lý ảnh.
     function renderBody(host, html) {
+ // V65 • Phân loại bằng đường dẫn. Không đọc nội dung bên trong iframe Facebook.
+ function fbKind65(url){
+   const u=new URL(url),p=u.pathname.replace(/\/+$/,'');
+   if(u.protocol!=='https:'||u.port||u.username||u.password||!/^(?:(?:www|web|m)\.)?facebook\.com$/i.test(u.hostname))return 'button';
+   if(/^\/(?:share|groups|events|stories|photo|photo\.php|plugins|sharer|dialog|login)(?:\/|$)/i.test(p))return 'button';
+   if(/^\/(?:[^/]+\/)?(?:reel|videos?|watch)\/[\w.-]+$/i.test(p)||
+     (/^\/(?:watch|video\.php)$/i.test(p)&&u.searchParams.get('v')))return 'video';
+   if(/^\/(?:[^/]+\/)?posts\/[\w.-]+$/i.test(p)||
+     (/^\/(?:permalink|story)\.php$/i.test(p)&&u.searchParams.get('story_fbid')&&u.searchParams.get('id')))return 'post';
+   return 'button'
+ }
+ function fbControls65(box,frame,auto){
+   if(!frame)return;
+   const toggle=document.createElement('button');
+   toggle.type='button';
+   toggle.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px 0 4px 6px;padding:8px 12px;color:#315c78;background:#edf4f8;border:0;border-radius:10px;cursor:pointer;font-family:inherit;line-height:1.4;font-size:14px;font-weight:600;vertical-align:middle';
+   toggle.textContent='Thu gọn';toggle.setAttribute('aria-expanded','true');
+   box.append(toggle);
+   let timer,watch;
+   function stop(){
+     clearTimeout(timer);watch?.disconnect();
+     document.removeEventListener('securitypolicyviolation',blocked);
+     frame.removeEventListener('load',stop);
+     frame.removeEventListener('error',fail);
+   }
+   function fail(){stop();frame.remove();toggle.remove()}
+   function blocked(e){
+     if(['frame-src','child-src'].includes(e.effectiveDirective)&&e.disposition==='enforce'&&
+       (e.blockedURI===frame.src||e.blockedURI==='https://www.facebook.com'))fail()
+   }
+   function start(){
+     if(!frame.isConnected){stop();return}
+     watch?.disconnect();
+     // Chỉ tính thời gian khi khung sắp vào vùng nhìn thấy.
+     frame.loading='eager';
+     timer=setTimeout(fail,15000);
+   }
+   function monitor(){
+     if(!auto)return;
+     if(navigator.onLine===false){fail();return}
+     frame.addEventListener('load',stop);
+     frame.addEventListener('error',fail);
+     document.addEventListener('securitypolicyviolation',blocked);
+     if('IntersectionObserver' in window){
+       watch=new IntersectionObserver(entries=>{
+         if(!frame.isConnected)stop();
+         else if(entries.some(e=>e.isIntersecting))start()
+       },{rootMargin:'300px'});
+       watch.observe(frame)
+     }else queueMicrotask(start)
+   }
+   monitor();
+   toggle.onclick=()=>{
+     if(frame.parentNode){
+       stop();frame.remove();toggle.textContent='Hiện lại';toggle.setAttribute('aria-expanded','false')
+     }else{
+       monitor();if(!toggle.parentNode)return;box.prepend(frame);toggle.textContent='Thu gọn';toggle.setAttribute('aria-expanded','true')
+     }
+   };
+ }
+
         // Phân tích nội dung trong template bất hoạt. Chỉ dựng lại các thẻ và thuộc tính được phép.
         const tpl = document.createElement('template');
         tpl.innerHTML = typeof html === 'string' ? html : '';
@@ -337,10 +398,10 @@
                 const target = plugin ? secureURL(searchParams.get('href')) : url;
                 if (!target || !facebook.test(target.hostname) || target.pathname === '/' ||
                     /^\/(?:plugins|dialog|login|l\.php|sharer|sharer\.php)(?:\/|$)/i.test(target.pathname)) return null;
-                const video = plugin ? plugin[1] === 'video' : /\/(?:videos?|reel|watch)(?:\/|$)/i.test(target.pathname);
+                const video = plugin ? plugin[1] === 'video' : fbKind65(target.href)==='video'||/\/(?:videos?|reel|watch)(?:\/|$)/i.test(target.pathname);
                 src = new URL('https://www.facebook.com/plugins/' + (video ? 'video' : 'post') + '.php');
                 src.searchParams.set('href', target.href);
-                src.searchParams.set('width', '500');
+                src.searchParams.set('width', String(Math.max(250,Math.min(500,host.clientWidth||document.documentElement.clientWidth-40))));
                 src.searchParams.set('show_text', video ? 'false' : 'true');
                 title = video ? 'Video Facebook trong bài viết' : 'Bài viết Facebook';
                 cls = 'embed-facebook' + (video ? ' embed-facebook-video' : '');
@@ -436,10 +497,27 @@
                 children(node,el);
                 if (tag === 'a' && /^https?:$/.test(el.protocol) &&
                     /^(?:[a-z0-9-]+\.)?facebook\.com$/.test(el.hostname) &&
-                    node.textContent.trim() === attr('href').trim()) {
+                    (node.textContent.trim() === attr('href').trim() ||
+                     ['auto','button','embed'].includes(attr('data-vh-fb')))) {
                     el.replaceChildren(icon('fb'), 'Xem trên Facebook', icon('arrow'));
                     el.className = 'facebook-link';
-                    const frame=embed(el.href);
+                    const mode=attr('data-vh-fb');
+                    const auto=mode==='auto';
+                    const frame=mode==='button'||(auto&&fbKind65(el.href)==='button')?null:embed(el.href);
+                    if(auto||mode==='button'||mode==='embed'){
+                        const box=make('span');
+                        box.style.cssText='display:block;max-width:100%;margin:12px 0';
+                        el.style.cssText='min-height:44px;max-width:100%;box-sizing:border-box;vertical-align:middle';
+                        if(frame){
+                            frame.style.maxWidth='min(100%, 500px)';
+                            frame.style.width='100%';
+                            box.append(frame)
+                        }
+                        box.append(el);
+                        fbControls65(box,frame,auto);
+                        parent.append(box);
+                        continue;
+                    }
                     if(frame)parent.append(frame);
                 }
                 if (tag === 'table') {

@@ -8,3 +8,27 @@ main .article-content {max-width:100%;overflow-wrap:anywhere}
  main .article-content blockquote {margin-inline:0}
  main .article-content p {margin-block-end:.95em}
 }
+
+/* V66 • Chỉ thanh chuyển ảnh trên điện thoại. JS tiếp tục quản lý hidden và chỉ số. */
+@media screen and (max-width:759px) {
+ #noi-dung .hero .hero-inner .gallery-controls:not([hidden]) {
+   display:flex; left:0!important; right:auto!important; gap:4px; width:max-content; min-width:0; height:auto;
+   background:none!important; border:none!important; box-shadow:none!important;
+   padding:0; backdrop-filter:none; -webkit-backdrop-filter:none;
+ }
+ #noi-dung .hero .gallery-controls[hidden] {display:none!important}
+ #noi-dung .hero .gallery-controls #gallery-status {
+   position:absolute!important; width:1px!important; height:1px!important;
+   min-width:0!important; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+ }
+ #noi-dung .hero .gallery-controls :is(#hero-prev,#hero-next) {
+   display:grid;place-items:center;box-sizing:border-box;flex:0 0 44px;
+   width:44px;height:44px;padding:0;min-width:44px;
+   color:white;background:rgba(5,43,40,.8) padding-box;
+   border:4px solid transparent;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff80;
+   touch-action:manipulation;
+ }
+ #noi-dung .hero .gallery-controls button .icon {width:17px;height:17px}
+ #noi-dung .hero .gallery-controls button:focus-visible {outline:2px solid white;outline-offset:0}
+ #noi-dung .hero .gallery-controls button:active {transform:scale(.94)}
+}

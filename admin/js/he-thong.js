@@ -1139,7 +1139,183 @@ pinInput.addEventListener('input',quickEnter);
             }
         }
 
-        const writer=(()=>{
+        // V65 • Lựa chọn cho từng liên kết trong tin tức. Chỉ lưu thẻ a, không lưu mã nhúng.
+const newsFB65=(()=>{
+ // V65 • Phân loại bằng đường dẫn. Không đọc nội dung bên trong iframe Facebook.
+ function fbKind65(url){
+   const u=new URL(url),p=u.pathname.replace(/\/+$/,'');
+   if(u.protocol!=='https:'||u.port||u.username||u.password||!/^(?:(?:www|web|m)\.)?facebook\.com$/i.test(u.hostname))return 'button';
+   if(/^\/(?:share|groups|events|stories|photo|photo\.php|plugins|sharer|dialog|login)(?:\/|$)/i.test(p))return 'button';
+   if(/^\/(?:[^/]+\/)?(?:reel|videos?|watch)\/[\w.-]+$/i.test(p)||
+     (/^\/(?:watch|video\.php)$/i.test(p)&&u.searchParams.get('v')))return 'video';
+   if(/^\/(?:[^/]+\/)?posts\/[\w.-]+$/i.test(p)||
+     (/^\/(?:permalink|story)\.php$/i.test(p)&&u.searchParams.get('story_fbid')&&u.searchParams.get('id')))return 'post';
+   return 'button'
+ }
+ function fbControls65(box,frame,auto){
+   if(!frame)return;
+   const toggle=document.createElement('button');
+   toggle.type='button';
+   toggle.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px 0 4px 6px;padding:8px 12px;color:#315c78;background:#edf4f8;border:0;border-radius:10px;cursor:pointer;font-family:inherit;line-height:1.4;font-size:14px;font-weight:600;vertical-align:middle';
+   toggle.textContent='Thu gọn';toggle.setAttribute('aria-expanded','true');
+   box.append(toggle);
+   let timer,watch;
+   function stop(){
+     clearTimeout(timer);watch?.disconnect();
+     document.removeEventListener('securitypolicyviolation',blocked);
+     frame.removeEventListener('load',stop);
+     frame.removeEventListener('error',fail);
+   }
+   function fail(){stop();frame.remove();toggle.remove()}
+   function blocked(e){
+     if(['frame-src','child-src'].includes(e.effectiveDirective)&&e.disposition==='enforce'&&
+       (e.blockedURI===frame.src||e.blockedURI==='https://www.facebook.com'))fail()
+   }
+   function start(){
+     if(!frame.isConnected){stop();return}
+     watch?.disconnect();
+     // Chỉ tính thời gian khi khung sắp vào vùng nhìn thấy.
+     frame.loading='eager';
+     timer=setTimeout(fail,15000);
+   }
+   function monitor(){
+     if(!auto)return;
+     if(navigator.onLine===false){fail();return}
+     frame.addEventListener('load',stop);
+     frame.addEventListener('error',fail);
+     document.addEventListener('securitypolicyviolation',blocked);
+     if('IntersectionObserver' in window){
+       watch=new IntersectionObserver(entries=>{
+         if(!frame.isConnected)stop();
+         else if(entries.some(e=>e.isIntersecting))start()
+       },{rootMargin:'300px'});
+       watch.observe(frame)
+     }else queueMicrotask(start)
+   }
+   monitor();
+   toggle.onclick=()=>{
+     if(frame.parentNode){
+       stop();frame.remove();toggle.textContent='Hiện lại';toggle.setAttribute('aria-expanded','false')
+     }else{
+       monitor();if(!toggle.parentNode)return;box.prepend(frame);toggle.textContent='Thu gọn';toggle.setAttribute('aria-expanded','true')
+     }
+   };
+ }
+ const host=/^(?:(?:www|web|m)\.)?facebook\.com$/i;
+ function parse(raw){
+   try{
+     const u=new URL(raw.trim());
+     if(u.protocol!=='https:'||!host.test(u.hostname)||u.port||u.username||u.password||u.pathname==='/'||/^\/(?:plugins|login|dialog|sharer(?:\.php)?|l\.php|logout|redirect)(?:\/|$)/i.test(u.pathname))return null;
+     u.hostname='www.facebook.com';
+     u.searchParams.delete('fbclid');
+     const video=fbKind65(u.href)==='video'||/\/(?:videos?|reel|watch)(?:\/|$)/i.test(u.pathname);
+     const share=/^\/share(?:\/|$)/i.test(u.pathname);
+     return {href:u.href,video,share,kind:fbKind65(u.href)};
+   }catch{return null}
+ }
+ function mode(a){
+   if(!a||a.hasAttribute('data-img-preview')||!parse(a.getAttribute('href')))return '';
+   const m=a.getAttribute('data-vh-fb');
+   return m==='auto'||m==='button'||m==='embed'?m:(a.textContent.trim()===a.getAttribute('href').trim()?'embed':'');
+ }
+ function card(info,m){
+   const box=document.createElement('span');
+   box.style.cssText='display:block;width:100%;max-width:100%;margin:12px 0;text-align:left';
+   if(m==='embed'||(m==='auto'&&info.kind!=='button')){
+     const src=new URL('https://www.facebook.com/plugins/'+(info.video?'video':'post')+'.php');
+     src.searchParams.set('href',info.href);
+     src.searchParams.set('width',String(Math.max(250,Math.min(500,document.documentElement.clientWidth-68))));
+     src.searchParams.set('show_text',info.video?'false':'true');
+     const f=document.createElement('iframe');
+     f.title=info.video?'Video Facebook':'Bài viết Facebook';
+     f.style.cssText='width:100%;max-width:500px;display:block;border:0;border-radius:12px;margin:0 auto 12px;background:#f1f5f9;'+(info.video?'aspect-ratio:16/9;height:auto':'height:540px');
+     f.allow='encrypted-media; picture-in-picture; fullscreen';
+     f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-popups');
+     f.referrerPolicy='strict-origin-when-cross-origin';f.src=src.href;box.append(f);
+   }
+   const a=document.createElement('a');
+   a.href=info.href;a.target='_blank';a.rel='noopener noreferrer';
+   a.textContent='Xem trên Facebook ↗︎';
+   a.style.cssText='display:inline-flex;align-items:center;box-sizing:border-box;max-width:100%;min-height:44px;padding:10px 16px;border-radius:10px;color:#215592;background:#edf4fc;font:700 15px/1.4 var(--vh-ui-font,Arial,sans-serif);text-decoration:none';
+   box.append(a);fbControls65(box,box.querySelector('iframe'),m==='auto');return box
+ }
+ function preview(fragment){
+   for(const a of fragment.querySelectorAll('a[href]')){
+     const m=mode(a);if(m)a.replaceWith(card(parse(a.href),m))
+   }
+ }
+ const css=document.createElement('style');
+ css.textContent=[
+ '#wysiwyg-editor a[data-vh-fb]{cursor:pointer;display:block;width:fit-content;margin:6px 0;max-width:100%;overflow-wrap:anywhere;background:#edf4fc;color:#215592;border-radius:8px;padding:5px 10px;font-weight:700;text-decoration:none}',
+ '#fb65{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(540px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:0;background:white;color:#152946;border:0;border-radius:19px;box-shadow:0 15px 64px #10264642;font-size:15px;line-height:1.45}',
+ '#fb65::backdrop{background:#0b193a91}',
+ '#fb65 form{padding:clamp(15px,4vw,25px);margin:0;display:block}',
+ '#fb65 h3{font-size:22px;font-weight:800;margin:0 0 18px;text-transform:none;color:#152946}',
+ '#fb65 label{display:block;font-size:14px;font-weight:700;margin:0;text-transform:none;color:#253b59}',
+ '#fb65 input[type=url]{width:100%;min-height:46px;box-sizing:border-box;border:1px solid #ced9eb;border-radius:10px;margin:6px 0 15px;padding:10px;font-size:16px;background:white;color:#152946}',
+ '#fb65 .choice{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #dce4f0;border-radius:12px;margin:8px 0;cursor:pointer}',
+ '#fb65 .choice:has(:checked){background:#eff6ff;border-color:#2563eb}',
+ '#fb65 input[type=radio]{width:18px;height:18px;flex:none;accent-color:#245ddd;margin:0}',
+ '#fb65 small,#fb65 p{display:block;font-size:13px;color:#51627b;font-weight:500;margin:3px 0 0}',
+ '#fb65 [role=alert]{color:#a32939;font-size:14px;margin-top:8px}',
+ '#fb65 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}',
+ '#fb65 button{min-height:44px;padding:8px 13px;font-size:14px;font-weight:750;border-radius:10px;border:0;background:#eef3f9;color:#294972;cursor:pointer;flex:1 1 auto}',
+ '#fb65 button[type=submit]{color:white;background:#c51e60}',
+ '#fb65 button:focus-visible,#fb65 input:focus-visible{outline:2px solid #255ce1;outline-offset:2px}',
+ '#fb65 [data-view]{max-height:36vh;overflow:auto;border-radius:10px;margin-top:8px}',
+ '#fb65 [data-view]:empty{display:none}',
+ '@media(max-width:420px){#fb65 .actions{gap:6px}#fb65 .actions button{padding:8px 7px;font-size:13px}#fb65 .choice{padding:9px}#fb65 h3{margin-bottom:10px;font-size:20px}}'
+ ].join('\n');
+ document.head.append(css);
+ function open(existing,commit){
+   if(document.getElementById('fb65'))return;
+   const d=document.createElement('dialog');d.id='fb65';d.setAttribute('aria-labelledby','fb65title');
+   d.innerHTML='<form novalidate><h3 id="fb65title">Gắn liên kết Facebook</h3><label>Đường dẫn Facebook<input type="url" autofocus required placeholder="https://www.facebook.com/…" autocomplete="off"></label>'+
+   '<label class="choice"><input name="display" type="radio" value="auto" checked><span>Tự động<small>Nhúng bài viết, kể cả bài có ảnh, và video. Link khác chỉ hiện nút.</small></span></label>'+
+   '<label class="choice"><input name="display" type="radio" value="embed"><span>Nhúng trực tiếp<small>Hiện khung Facebook và nút mở bài gốc.</small></span></label>'+
+   '<label class="choice"><input name="display" type="radio" value="button"><span>Chỉ hiện nút “Xem trên Facebook”<small>Mở bài gốc trong thẻ mới.</small></span></label>'+
+   '<p data-hint role="status">Dán đường dẫn để kiểm tra cách hiển thị.</p><div role="alert"></div><div data-view></div>'+
+   '<div class="actions"><button type="button" data-cancel>Hủy</button><button type="button" data-preview>Xem trước</button><button type="submit">Chèn vào bài</button></div></form>';
+   const form=d.querySelector('form'),field=form.querySelector('input'),view=form.querySelector('[data-view]'),err=form.querySelector('[role=alert]');
+   if(existing){field.value=existing.href;form.elements.display.value=mode(existing);form.querySelector('[type=submit]').textContent='Cập nhật'}
+   function show(){
+     view.replaceChildren();err.textContent='';
+     const info=parse(field.value),m=form.elements.display.value;
+     if(!info){err.textContent='Hãy dán đường dẫn HTTPS đến bài viết hoặc video trên Facebook.';return null}
+     if(info.share&&m==='embed'){err.textContent='Link /share/ cần dùng chế độ chỉ hiện nút. Để nhúng, hãy mở bài gốc và sao chép địa chỉ trên thanh trình duyệt.';return null}
+     return {info,m}
+   }
+   function describe(){
+     const info=parse(field.value),m=form.elements.display.value;
+     const hint=form.querySelector('[data-hint]');
+     if(!info){hint.textContent='Dán đường dẫn để kiểm tra cách hiển thị.';return}
+     if(m==='button'){hint.textContent='Chỉ hiển thị nút, không tải khung Facebook.';return}
+     if(info.share||m==='auto'&&info.kind==='button'){
+       hint.textContent=info.share?'Link chia sẻ chỉ hiện nút ở chế độ tự động. Muốn nhúng, hãy dán địa chỉ bài gốc.':'Chỉ hiện nút. Với bài có ảnh, hãy sao chép link của bài viết thay vì link riêng của ảnh.';return
+     }
+     hint.textContent=(info.video?'Nhúng video':'Nhúng bài viết')+'. Nếu Facebook báo lỗi trong khung, hãy chọn chỉ hiện nút.'
+   }
+   describe();
+   form.oninput=()=>{view.replaceChildren();err.textContent='';describe()};
+   form.querySelector('[data-preview]').onclick=()=>{
+     const x=show();if(!x)return;
+     view.append(card(x.info,x.m));view.scrollTop=0;d.scrollTop=d.scrollHeight;
+   };
+   form.querySelector('[data-cancel]').onclick=()=>d.close();
+   form.onsubmit=e=>{
+     e.preventDefault();const x=show();if(!x)return;
+     const a=document.createElement('a');a.href=x.info.href;a.dataset.vhFb=x.m;
+     a.title='Bấm để đổi liên kết hoặc cách hiển thị';
+     a.textContent=(x.m==='button'||x.m==='auto'&&x.info.kind==='button')?'Xem trên Facebook':(x.info.video?'Video Facebook':'Bài viết Facebook');
+     d.close();commit(a.outerHTML)
+   };
+   d.onclose=()=>{view.replaceChildren();d.remove()};
+   document.body.append(d);d.showModal()
+ }
+ return {open,mode,preview};
+})();
+
+const writer=(()=>{
  const by=id=>document.getElementById(id),ed=by('wysiwyg-editor'),tools=by('w-tools'),form=by('news-form'),page=form.querySelector('.w-page'),root=form.parentElement;
  const peek=document.createElement('div');
  peek.id='w-peek';peek.hidden=true;peek.setAttribute('role','tooltip');
@@ -1198,6 +1374,7 @@ pinInput.addEventListener('input',quickEnter);
      if(!/^(p|div|span|b|strong|i|em|s|del|strike|u|br|hr|ul|ol|li|h[1-6]|blockquote|a|img|figure|figcaption|pre|code|table|thead|tbody|tfoot|th|tr|td|caption|mark|sub|sup|small|font|center|iframe|abbr|cite|q|ins|dl|dt|dd)$/.test(el.localName)||el.namespaceURI!=='http://www.w3.org/1999/xhtml'){el.remove();continue}
      const st=el.style,style=['text-align','font-weight','font-style','text-decoration-line','color'].map(k=>[k,st.getPropertyValue(k)]);
      for(const a of [...el.attributes]){
+       if(el.localName==='a'&&a.name==='data-vh-fb'&&['auto','button','embed'].includes(a.value))continue;
        if(['src','data-img-preview','href','data-href'].includes(a.name)){
          if(safe(a.value)||/^(?:\.\.?\/|\/[^/]|images\/|#)/.test(a.value))continue;
        }else if(['data-caption','alt','title','align','colspan','rowspan','start','color'].includes(a.name))continue;
@@ -1248,6 +1425,13 @@ pinInput.addEventListener('input',quickEnter);
  function run(op){
    restore();capture();
    if(op==='image'){insertMedia=insert;by('w-caption').value='';by('w-caption').hidden=false;openInlineImageModal();return}
+   if(op==='facebook'&&ed.id==='wysiwyg-editor'){
+     const n=getSelection().anchorNode;
+     const a=(n?.nodeType===1?n:n?.parentElement)?.closest('a[href]');
+     if(a&&ed.contains(a)&&newsFB65.mode(a))editFB(a);
+     else newsFB65.open(null,html=>insert('<p>'+html+'</p><p><br></p>'));
+     return
+   }
    if(op==='facebook'){insertMedia=insert;openFacebookEmbedModal();return}
    if(op==='link'){
      const value=prompt('Dán đường dẫn liên kết (https://…)');if(!value)return;
@@ -1268,6 +1452,16 @@ pinInput.addEventListener('input',quickEnter);
    b.innerHTML=icon?'<i aria-hidden="true" class="'+(op==='facebook'?'fa-brands':'fa-solid')+' fa-'+icon+'"></i>'+(text||''):op.toUpperCase();
    b.onmousedown=e=>e.preventDefault();b.onclick=()=>run(op);tools.append(b)
  }
+ function editFB(a){
+   newsFB65.open(a,html=>{
+     if(!ed.contains(a))return;
+     saved=document.createRange();saved.selectNode(a);insert(html)
+   })
+ }
+ if(ed.id==='wysiwyg-editor')ed.addEventListener('click',e=>{
+   const a=e.target.closest('a[href]');
+   if(a&&newsFB65.mode(a)){e.preventDefault();editFB(a)}
+ });
  syncMap.set(ed,sync);
  ed.addEventListener('input',update);ed.addEventListener('blur',capture);
  ed.addEventListener('paste',e=>{
@@ -1332,6 +1526,7 @@ pinInput.addEventListener('input',quickEnter);
       if(a.dataset.caption){const c=document.createElement('span');c.className='w-caption';c.textContent=a.dataset.caption;photo.append(c)}
       a.replaceWith(photo)
    }
+
    return t.innerHTML
  }
 
@@ -1357,10 +1552,11 @@ pinInput.addEventListener('input',quickEnter);
    const show=root.classList.toggle('preview'),host=by('w-reader');
    host.hidden=!show;
    by('w-preview').innerHTML=show?'Quay lại':'<i class="fa-regular fa-eye"></i> Xem trước';
-   if(!show){size();return}
+   if(!show){host.querySelector('article').replaceChildren();size();return}
    const url=safe(by('news-input-image').value.trim());
    const title=by('news-title').value.trim()||'Chưa có tiêu đề';
    host.querySelector('article').innerHTML='<small>'+regEsc(by('news-category').selectedOptions[0]?.text||'')+' · '+regEsc(by('news-date').value.split('-').reverse().join('/'))+'</small><h1>'+regEsc(title)+'</h1>'+(url?'<img src="'+regEsc(url)+'" alt="">':'')+previewBody();
+   newsFB65.preview(host.querySelector('article'));
    host.scrollTop=0
  }
  function start(){
