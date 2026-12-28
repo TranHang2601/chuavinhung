@@ -765,6 +765,8 @@
             if(viewer.open)viewer.close();
             postSignature=sig;
             fillArticle(item);
+            id('news-title').dataset.cover69=item.image||item.gallery[0]||id('news-content').querySelector('img')?.src||'';
+            id('news-title').dataset.cat69=topic(item).name;
         }
         const metadata=meta(item);
         metadata.querySelector('.label').id='news-tag-badge';

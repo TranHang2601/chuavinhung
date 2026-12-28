@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="css/cai-dat.css">
 <link rel="stylesheet" href="css/hinh-anh.css?v=47">
 <link rel="stylesheet" href="css/trang-chu.css?v=55">
-<link rel="stylesheet" href="css/panel68.css"></head>
+<link rel="stylesheet" href="css/panel68.css?v=696"></head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
     <symbol id="vh-i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
@@ -148,9 +148,7 @@
             <button onclick="switchTab('videos')" id="tab-btn-videos" class="tab-btn w-full px-3.5 py-3 rounded-xl flex items-center space-x-3 transition font-semibold text-xs uppercase tracking-wide text-left">
                 <svg class="vh-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#vh-i-videos"></use></svg><span>Video &amp; pháp thoại</span>
             </button>
-            <button onclick="switchTab('books')" id="tab-btn-books" class="tab-btn w-full px-3.5 py-3 rounded-xl flex items-center space-x-3 transition font-semibold text-xs uppercase tracking-wide text-left">
-                <svg class="vh-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#vh-i-gioithieu"></use></svg><span>Quản lý sách</span>
-            </button>
+            
             <button onclick="switchTab('qa')" id="tab-btn-qa" class="tab-btn w-full px-3.5 py-3 rounded-xl flex items-center space-x-3 transition font-semibold text-xs uppercase tracking-wide text-left">
                 <svg class="vh-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#vh-i-qa"></use></svg><span>Hỏi đáp Phật pháp</span>
             </button>
@@ -217,7 +215,7 @@
             
             <!-- TAB 1: OVERVIEW -->
             <!-- Quản trị • overview -->
-            <section id="tab-sec-books" class="hidden panel68" style="--c:#087969"></section><section id="tab-sec-overview" class="space-y-5 sm:space-y-6">
+            <section id="tab-sec-overview" class="space-y-5 sm:space-y-6">
                 <aside hidden id="liveAdmin"><strong>Đang đồng bộ…</strong><div></div></aside>
                 <div class="av-land"><h2>Tổng quan</h2><p><i class="fa-regular fa-calendar" aria-hidden="true"></i><span id="av-date"></span></p></div>
 <div class="av-metrics">
@@ -284,16 +282,19 @@
                     </div>
                 </div>
             <!-- V32 • Lịch tính tại máy theo giờ Việt Nam, không truy vấn Firebase -->
-                <div id="stats68" class="panel68" style="--c:#245fea"></div><div id="lich-viet" role="region" aria-label="Lịch âm dương">
-                  <div class="lv-info">
+                <div class="overview695"><div id="lich-viet">
+                  <div class="lv-info" role="region" aria-label="Lịch âm dương">
                     <h3>Lịch âm dương</h3>
                     <div aria-live="polite">
+                      <div id="lv-sheet" class="deskdate" hidden><span id="lv-weekday"></span><b id="lv-number"></b><div id="lv-period"></div></div>
                       <p id="lv-solar"></p>
                       <p id="lv-lunar"></p>
                     </div>
                     <div class="lv-key"><span>Dương lịch</span><span>Âm lịch</span><span>Mùng 1, rằm</span></div>
+                    <button type="button" id="lv-toggle" aria-expanded="false" aria-controls="lv-month">Lịch tháng <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button>
                   </div>
-                  <div class="lv-grid">
+                  <div id="stats68" class="panel68" style="--c:#245fea"></div>
+                  <div class="lv-grid" id="lv-month" role="region" aria-labelledby="lv-title" hidden>
                     <div class="lv-bar">
                       <button id="lv-prev" aria-label="Tháng trước">‹</button>
                       <strong id="lv-title" aria-live="polite"></strong>
@@ -302,8 +303,9 @@
                     </div>
                     <div class="lv-week"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
                     <div id="lv-days"></div>
+                    <button type="button" id="lv-close" aria-controls="lv-month">Thu gọn lịch tháng ↑</button>
                   </div>
-                </div>
+                </div></div>
                 <div class="av-panels">
                     <!-- THỐNG KÊ DANH SÁCH PHẬT TỬ ĐĂNG KÝ (BIỂU ĐỒ TRÒN + BẢNG THỐNG KÊ) -->
                     <div id="v19-stats" class="bg-white p-5 sm:p-7 rounded-3xl custom-shadow border border-slate-200/80 flex flex-col justify-between space-y-5">
@@ -1169,12 +1171,12 @@
 <script src="js/menu.js"></script>
 <script src="js/tai-khoan.js?v=49"></script>
 <script src="js/danh-sach.js"></script>
-<script src="js/he-thong.js?v=68"></script>
+<script src="js/he-thong.js?v=69"></script>
 <script src="js/hinh-anh.js?v=47"></script>
 <script src="js/anh-du-phong.js"></script>
-<script src="../js/lich-viet.js?v=52"></script>
+<script src="../js/lich-viet.js?v=696"></script>
 <script src="../js/cau-hinh-49.js?v=53"></script>
-<script defer src="js/trang-chu.js?v=55"></script>
+<script defer src="js/trang-chu.js?v=691"></script>
 <dialog id="preview50" aria-label="Xem trước trang chủ">
  <header><strong>Bản xem trước</strong>
  <div><button aria-pressed="true" data-size="1366">Máy tính</button><button aria-pressed="false" data-size="390">Điện thoại</button></div>
@@ -1182,6 +1184,6 @@
  <div id="screen50"></div>
  <footer role="status">Đang tải…</footer>
 </dialog>
-<script src="../js/sach67.js"></script><script src="js/bo-sung67.js?v=68"></script><script src="../js/kinh68.js"></script><script src="js/panel68.js"></script>
+<script src="js/bo-sung67.js?v=68"></script><script src="js/panel68.js?v=695"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+#home-header .bar #love69{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:100%;background:#fff0f3;color:#d94c69;transition:background .2s}
+#home-header #love69:hover,#home-header #love69:focus-visible{background:#ffdde5}
+#love69 b{position:absolute;right:-5px;top:-4px;color:white;background:#08796a;font:bold 12px/18px Arial;min-width:22px;padding:0 3px;text-align:center;border-radius:22px;border:2px solid white}
+#love69 b[hidden]{display:none}
+@media(min-width:1000px){
+#header-container #home-header .bar{column-gap:clamp(12px,1.35vw,24px)}
+#header-container #nav-items{column-gap:clamp(12px,1.65vw,28px)}
+#home-header .two-rows #love69{margin-left:auto}
+}
+@media(max-width:999px){
+#home-header #love69{order:1}#home-header #menu-toggle{order:2}
+#header-container #home-header .bar #love69{width:37px;height:37px}
+#love69 b{font-size:10px;line-height:15px;min-width:19px}
+#love69 svg{width:18px}
+}
+@media(max-width:460px){
+#header-container #home-header .bar{width:94%;gap:clamp(4px,1.8vw,9px)}
+#header-container #home-header .bar .brand{font-size:clamp(15px,4.65vw,19px);gap:5px;white-space:nowrap}
+#header-container #home-header .bar .brand :is(img,svg){width:clamp(26px,8vw,34px);height:auto}
+#header-container #home-header .bar .main-cta{padding:8px 10px;font-size:12px;min-height:39px}
+#header-container #home-header .bar .main-cta :is(span,svg){display:none}
+#header-container #home-header .bar #menu-toggle{width:36px;min-width:36px}
+}
+@media(max-width:350px){#header-container #home-header .bar .main-cta{padding:7px}#header-container #home-header .bar{gap:4px;width:96%}}
+
+#questions .qa{scroll-margin-top:110px}
+.qaActions69{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+.qaActions69 .tool67,#faq49 .tool67{font:600 15px Arial,sans-serif;cursor:pointer;color:#08695d;background:#ecf8f4;border:0;border-radius:24px;min-height:44px;padding:9px 16px}
+#faq49 .tool67{margin:0 0 14px}
+.qaActions69 .tool67[aria-pressed=true],#faq49 .tool67[aria-pressed=true]{background:#fff0f4;color:#ae2b4c}

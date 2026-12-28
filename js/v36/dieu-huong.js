@@ -121,7 +121,7 @@
         ['Trang chủ','index.html'], ['Giới thiệu','gioi-thieu.html'], ['Tin tức & Khóa tu','tin-tuc.html'],
         ['Pháp thoại','video.html'], ['Hỏi đáp','hoi-dap.html'], ['Liên hệ','lien-he.html']
     ].map(([title,url])=>({title,url}));
-    let rows = defaultRows,customLibrary=false;
+    let rows = defaultRows;
     const mq = matchMedia('(min-width:1000px)');
     // Cho menu chiếm một hàng riêng khi không còn đủ chỗ cạnh logo.
     let pendingFrame = 0;
@@ -164,14 +164,12 @@
         paint();
     }
     function drawNav() {
-        if(!customLibrary&&!rows.some(row=>/(^|\/)thu-vien(\.html)?([?#]|$)/.test(row.url))){
-            rows=[...rows,{title:'Thư viện',url:'thu-vien.html'}];
-        }
         const list = byId('nav-items');
         if (list) {
             list.hidden = false;
             list.replaceChildren(...rows.map(anchor));
-            byId('mobile-links').replaceChildren(...rows.map((item,index) => {
+            const mobile=rows.some(r=>r.url.includes('goc-cua-toi'))?rows:[...rows,{title:'♡ Góc của tôi',url:'goc-cua-toi.html'}];
+            byId('mobile-links').replaceChildren(...mobile.map((item,index) => {
                 const link = anchor(item);
                 link.style.setProperty('--link-order',Math.min(index,6));
                 link.append(glyph('next'));
@@ -355,8 +353,8 @@
     let menuPromise, footerPromise;
     function refresh() {
         if (!menuPromise) menuPromise = readMenu().then(data=>{
-            customLibrary=Object.values(data||{}).some(item=>/(^|\/)thu-vien(\.html)?([?#]|$)/.test(item?.url||''));
-            rows=menuRows(data) || defaultRows;
+
+            rows=(menuRows(data)||defaultRows).filter(r=>!/(^|\/)(thu-vien|doc-sach)(\.html)?([?#]|$)/i.test(r.url));
             drawNav();
         }).catch(()=>{ menuPromise=null; });
         if (!contactPage && !footerPromise) footerPromise = readPublic('footer_config').then(data=>{

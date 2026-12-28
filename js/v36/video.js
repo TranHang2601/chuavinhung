@@ -206,26 +206,35 @@
         id('heading').textContent=id('find').value?list.length+' kết quả':old?'Video cũ nhất':'Video mới nhất';
         const grid=id('films');
         grid.replaceChildren();
-        const slice=paginate(list,10,draw,'tools');
+        const slice=paginate(list,10,draw,'videoTools69');
         if(!list.length)grid.append(make('p','empty',videos.length?'Không tìm thấy video. Hãy thử từ khóa khác.':'Chưa có video.'));
+        const stage=make('div','stage69'),queue=make('div','queue69'),more=make('div','grid69');
+        if(slice.length)grid.append(stage);
+        if(slice.length===1)stage.classList.add('single69');
+        if(slice.length>4)grid.append(make('h2','more69','Khám phá thêm'),more);
         slice.forEach((v,i)=>{
             const key=youtube(v.url),card=make('div');
-            card.className='film'+(i===0?' lead':'');
+            card.className='clip69 '+(!i?'spot69':i<4?'side69':'tile69');
             
             const pic=photo(window.vhAnhVideo(key,i===0,v.thumbnail,v.image),'');
             const playBtn=make('span','disc');playBtn.append(icon('play'));pic.append(playBtn);
-            const copy=make('span','film-copy'),date=stamp(v.created_at);
+            const copy=make('div','caption69'),date=stamp(v.created_at);
             const meta=make('span','muted',date?dateFormat.format(date):'Pháp thoại');meta.prepend(icon(date?'calendar':'lotus'));
-            copy.append(meta,make('strong','',v.title));
+            
+            if(v===videos[0])meta.prepend(make('span','latest69','Mới nhất'));
+            copy.append(meta,make('h3','',v.title));
             const action=key?make('button','','Xem video'):link('Mở video',v.url);
-            action.className='view67 '+(i?'text-link':'btn gold');
+            action.className='view67';
             action.setAttribute('aria-label',action.textContent+' · '+v.title);
             if(key)action.onclick=()=>play(v,key);
-            action.append(icon(key?'arrow':'out'));
+            action.replaceChildren(icon(key?'play':'out'),document.createTextNode(key?'Xem ngay':'Mở video'));
             const tools=make('span','actions67');
             tools.append(action);
-            if(window.save67)tools.append(window.save67('Video',v.title,v.url));
-            copy.append(tools);card.append(pic,copy);grid.append(card);reveal(card);
+            if(window.save67)tools.append(window.save67('Video',v.title,v.url,{kind:'video',cover:window.vhAnhVideo(key,false,v.thumbnail,v.image)[0],cat:'Video'}));
+            copy.append(tools);card.append(pic,copy);if(!i)stage.append(card);
+            else if(i<4){if(i===1)stage.append(queue);queue.append(card)}
+            else more.append(card);
+            reveal(card);
         });
     }
     id('find').oninput=id('sort').onchange=()=>{page=1;draw()};

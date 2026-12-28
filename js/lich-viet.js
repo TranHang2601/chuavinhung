@@ -112,6 +112,13 @@
     el('prev').disabled=a<=start(2000,0);
     el('next').disabled=b>=start(2051,0);
     el('solar').textContent=dateLabel(n);
+    const sheet=el('sheet');
+    if(sheet){
+      el('weekday').textContent=d.toLocaleDateString('vi-VN',{weekday:'long',timeZone:'UTC'});
+      el('number').textContent=d.getUTCDate();
+      el('period').textContent='Tháng '+(m+1)+' năm '+y;
+      sheet.hidden=false;
+    }
     const selected=lunar(n), name=festival(n,selected);
     el('lunar').textContent=lunarLabel(selected);
     const home=!!document.getElementById('lich-phat-giao');

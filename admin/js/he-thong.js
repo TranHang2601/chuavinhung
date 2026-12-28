@@ -63,7 +63,7 @@ let currentAdminRole='';
         ];
 
         const TAB_LABELS = {
-            overview: 'Tổng quan', books:'Quản lý sách',
+            overview: 'Tổng quan',
             gioithieu: 'Quản lý giới thiệu',
             news: 'Tin tức & thông báo',
             videos: 'Video & pháp thoại',
@@ -1710,7 +1710,7 @@ function openInlineImageModal() {
             const section = document.getElementById('tab-sec-' + tabName);
             const selected = document.getElementById('tab-btn-' + tabName);
 if(!section||!selected||!allowed(tabName))return;
-            if(tabName==='books')window.manage68?.();
+            
             if(tabName==='overview')window.analytics68?.();
             if(tabName==='home')window.openHome49?.();
 
@@ -1785,7 +1785,7 @@ let regType='causieu',regPage=1,regCache={},regSeq=0,regPending=null,regBusy=fal
         /* --- ADMIN ACCOUNTS & PERMISSIONS --- */
 let staffListening=false;
 
-const sections=Object.keys(TAB_LABELS).filter(t=>!['overview','permissions','home','books'].includes(t));
+const sections=Object.keys(TAB_LABELS).filter(t=>!['overview','permissions','home'].includes(t));
 const roles20={super:'Super Admin',editor:'Biên tập viên',viewer:'Chỉ xem'};
 
 window.addEventListener('pagehide',clearPin);

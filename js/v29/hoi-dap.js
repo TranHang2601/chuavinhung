@@ -62,13 +62,6 @@
     const shortText=(s,n)=>s.length<=n?s:s.slice(0,n).replace(/\s+\S*$/,'').trim()+'…';
     const hidden=row=>row?.hidden===true || text(row?.hidden).toLowerCase()==='true';
     const dateFormat=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'});
-    function stamp(v){
-        if(!v||!['string','number'].includes(typeof v))return 0;
-        let t=Number(v);
-        if(!Number.isFinite(t))t=Date.parse(v);
-        if(t>0 && t<1e11)t*=1000;
-        return t>0&&t<=8.64e15?t:0;
-    }
     id('og-url').content=location.href;
     id('og-image').content=new URL('images/ngoichua3.jpg',location.href).href;
     function db(){
@@ -428,9 +421,20 @@
         }catch{id('status').textContent='Chưa lưu được đánh giá. Vui lòng thử lại.'}
         finally{waiting.delete(q.key);draw()}
     }
+    let requested69=new URLSearchParams(location.search).get('cau-hoi');
     function draw(){
         const list=questions.filter(q=>(!id('category').value||id('category').value===q.category)&&match([q.name,q.question,q.searchText].join(' ')));
         const root=id('questions');root.replaceChildren();
+        if(requested69){
+            const pos=list.findIndex(q=>q.key===requested69);
+            if(pos>=0){
+                page=1+Math.floor(pos/+id('size').value);
+                expanded.add(requested69);
+            }else{
+                id('status').textContent='Câu hỏi đã lưu hiện không có trong danh sách công khai.';
+                id('status').scrollIntoView({block:'center'});
+            }
+        }
         const slice=paginate(list,+id('size').value,draw,'tools');
         if(!list.length)root.append(make('p','empty',questions.length?'Không tìm thấy câu phù hợp. Hãy đổi từ khóa hoặc chủ đề.':'Chưa có câu hỏi được giải đáp.'));
         for(const q of slice){
@@ -440,15 +444,21 @@
             const b=make('button','text-link',(liked.has(q.key)?'Đã đánh giá':'Hữu ích')+' · '+(Number(q.likes)||0));
             b.prepend(icon('lotus'));b.disabled=waiting.has(q.key)||liked.has(q.key);b.onclick=()=>like(q,b);
             content.append(make('span','muted','Người hỏi · '+(q.name||'Ẩn danh')),answerView(q.answer),b);
+            if(window.save67){
+                const save=VHQuestions69.save(q);
+                const actions=make('div','qaActions69');actions.append(b,save);content.append(actions);
+            }
             row.append(heading,content);row.open=expanded.has(q.key);
             row.ontoggle=()=>{if(row.isConnected)row.open?expanded.add(q.key):expanded.delete(q.key)};
-            root.append(row);if(!row.open&&!id('find').value)reveal(row);
+            root.append(row);
+            if(q.key===requested69)requestAnimationFrame(()=>row.scrollIntoView({block:'start'}));
+            if(!row.open&&!id('find').value)reveal(row);
         }
+        requested69=null;
     }
     id('find').oninput=id('category').onchange=id('size').onchange=()=>{page=1;draw()};
     watch('questions',data=>{
-        questions=Object.entries(data).filter(([,q])=>q&&!hidden(q)&&(q.approved===true||q.approved==='true')&&text(q.question)&&text(q.answer))
-            .map(([key,q])=>({...q,key,searchText:searchable(q.answer)})).sort((a,b)=>stamp(b.created_at)-stamp(a.created_at));
+        questions=VHQuestions69.list(data).map(q=>({...q,searchText:searchable(q.answer)}));
         const counts=new Map();
         for(const q of questions)if(q.category)counts.set(q.category,(counts.get(q.category)||0)+1);
         const stats=id('stats');stats.replaceChildren();

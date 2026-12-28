@@ -126,5 +126,6 @@ html[data-vh-public] body {background:#fff;color:var(--ink)}
 #noi-dung .feature a:is(:hover,:focus-visible) .read-more {background:#105047!important}
 
 /* V44 • Nhãn do JavaScript tạo có màu nội tuyến. */
-#noi-dung .item-meta .label,#noi-dung .tag[style]:not([aria-pressed=true]) {background:#e7f6f0!important;color:#076356!important;border-color:#b8dfd3!important}
-#noi-dung .tag[aria-pressed=true],#noi-dung .tag[style]:hover {background:#08796b!important;color:white!important;border-color:#08796b!important}
+#noi-dung .item-meta .label[style]{border:1px solid transparent}
+#noi-dung .tag[style][aria-pressed=true]{box-shadow:inset 0 0 0 1.5px currentColor;font-weight:800}
+#noi-dung .tag[style]:hover{box-shadow:inset 0 0 0 1px currentColor}

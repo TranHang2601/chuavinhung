@@ -1,9 +1,53 @@
-// Chỉ dùng dữ liệu công khai. Không mở thêm kết nối Firebase.
+// Tải câu hỏi công khai khi người đọc đến gần mục Hỏi đáp.
 (()=>{
  const $=id=>document.getElementById(id),{today,lunar,lunarLabel,DAY}=Lich49;
  const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text??'';return e};
  const main=$('noi-dung'),hero=main.querySelector('.hero'),reg=$('dang-ky');
- let cfg,day;
+ let cfg,day,observer,started=false;
+ const faq=$('faq49');
+ function excerpt(raw){
+  let value=raw;
+  if(raw.startsWith('<div data-vh-answer="1">')){
+   const t=document.createElement('template');t.innerHTML=raw;
+   t.content.querySelectorAll('script,style').forEach(n=>n.remove());
+   t.content.querySelectorAll('p,br,li,blockquote,h2,h3,div').forEach(n=>n.after('\n'));
+   value=t.content.textContent.trim().replace(/\n{3,}/g,'\n\n');
+  }
+  return value.length>420?value.slice(0,420).replace(/\s+\S*$/,'')+'…':value;
+ }
+ async function loadFaq(){
+  if(started||cfg.off.includes('hoi-dap'))return;
+  started=true;observer?.disconnect();
+  faq.replaceChildren(el('p','Đang tải câu hỏi…'));
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+  try{
+   const batches=await Promise.all([true,'true'].map(async flag=>{
+    const res=await fetch('https://chuavinhhung-web-default-rtdb.asia-southeast1.firebasedatabase.app/questions.json?orderBy=%22approved%22&equalTo='+encodeURIComponent(JSON.stringify(flag)),{signal:ctl.signal,cache:'no-store'});
+    if(!res.ok)throw Error();
+    return res.json();
+   }));
+   const rows=VHQuestions69.list({...batches[0],...batches[1]}).slice(0,4);
+   faq.replaceChildren();
+   if(!rows.length)faq.append(el('p','Chưa có câu hỏi được giải đáp.'));
+   for(const q of rows){
+    const d=el('details'),link=el('a','Xem lời giải đáp →'),actions=el('div');
+    link.href=VHQuestions69.url(q);actions.className='qaActions69';
+    actions.append(link,VHQuestions69.save(q));
+    d.append(el('summary',q.question),el('p',excerpt(q.answer)),actions);faq.append(d);
+   }
+  }catch{
+   started=false;
+   const retry=el('button','Thử lại');retry.type='button';retry.className='tool67';retry.onclick=loadFaq;
+   faq.replaceChildren(el('p','Chưa tải được câu hỏi.'),retry);
+  }finally{clearTimeout(timer)}
+ }
+ function watchFaq(){
+  if(started)return;
+  if(!('IntersectionObserver' in window)||location.hash==='#hoi-dap')return loadFaq();
+  if(!observer)observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))loadFaq()},{rootMargin:'480px'});
+  observer.observe($('hoi-dap'));
+ }
+
  const date=n=>new Date(n*DAY).toLocaleDateString('vi-VN',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'});
  // Đọc danh sách đã tải, không truy vấn Firebase khi chuyển câu.
  let quoteTimer;
@@ -83,9 +127,7 @@
    const a=hero.querySelector('a[href="#'+key+'"],a[href="'+url+'"]');
    if(a)a.href=cfg.off.includes(key)?url:'#'+key;
   }
-  $('faq49').replaceChildren(...cfg.faq.map(q=>{
-   const d=el('details');d.append(el('summary',q.question),el('p',q.answer));return d;
-  }));
+  if(!cfg.off.includes('hoi-dap'))watchFaq();
   startQuotes();daily();window.dispatchEvent(new Event('resize'));
   if(location.hash==='#dang-ky')reg.scrollIntoView();
  };

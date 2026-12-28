@@ -1,0 +1,92 @@
+.studio69{padding:clamp(26px,4vw,56px) 0 64px;background:radial-gradient(ellipse at 12% 0,#14564d,transparent 55%),linear-gradient(125deg,#082f30,#071d25);color:white}
+.studio69 .wrap{max-width:1232px}
+.title69,.eyebrow69,.studio69 #videoTools69.controls69,.side69,#films .view67{display:flex;align-items:center;gap:12px}
+.title69{justify-content:space-between;flex-wrap:wrap}
+.eyebrow69{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#e6c88c}
+.title69 h1,.studio69 .more69{font:600 clamp(32px,4vw,52px)/1.25 var(--serif);color:#fff;margin:9px 0 0;letter-spacing:-.035em}
+.title69 em{color:#e5c68d;font-weight:400}
+.studio69 #videoTools69.controls69{padding:0;margin:0}
+#noi-dung .controls69 :is(.search,select){height:46px;border-radius:24px;background:#ffffff0c;border:1px solid #ffffff45;color:#fff;padding:0 15px;font-size:15px}
+#noi-dung .controls69 .search{width:clamp(212px,22vw,310px);gap:10px}
+.controls69 option{color:#113f37;background:white}
+#noi-dung .controls69 input{color:white;min-width:0;width:100%;font-size:16px;background:none;padding:0}
+#noi-dung .controls69 input::placeholder,#noi-dung .controls69 .icon{color:#c1d8d2}
+.studio69 #heading{color:#b3d7cb;font:700 14px/1.4 var(--sans,Arial);margin:26px 0 15px;display:flex;align-items:center;gap:18px}
+.studio69 #heading:after{content:'';height:1px;background:#ffffff24;flex:1}
+.stage69{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(365px,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.stage69.single69{display:block;max-width:840px;margin:auto}
+.clip69{position:relative;min-width:0;overflow-wrap:anywhere}
+.clip69 .picture{aspect-ratio:16/9;border-radius:15px;isolation:isolate}
+.clip69:hover img{transform:scale(1.045)}
+.clip69 .disc{color:#0c5e53;background:#fffffff0;width:38px;height:38px}
+.clip69 .disc svg{width:16px}
+.latest69{border-radius:20px;padding:5px 12px;background:#f7dfac;color:#33280e;font:bold 13px/1.35 Arial}
+.spot69{border-radius:22px;overflow:hidden;background:#061c1e;box-shadow:0 15px 42px #011a2038;display:block}
+.spot69 .picture{aspect-ratio:16/9;border-radius:0}
+.spot69 .picture img{object-fit:contain;background:#061c1e}
+.spot69 .disc{display:none}
+.spot69 .caption69{padding:18px 22px 20px}
+#films .caption69 h3{text-wrap:wrap;color:white;font:600 19px/1.38 var(--serif);margin:5px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.015em}
+#films .spot69 h3{display:block;font-size:clamp(20px,1.65vw,26px);margin:10px 0 14px;line-height:1.25}
+#films .muted{font-size:13px;color:#bed6d1;font-weight:600}
+#films .muted svg{width:14px;height:14px}
+#films .view67,#films .actions67 .tool67{border:0;border-radius:24px;font:700 14px/1.25 Arial;padding:0 16px;gap:8px;min-height:44px;background:#ffffff19;color:#fff}
+#films .view67 svg{fill:currentColor;width:14px}
+#films .spot69 .view67{background:#f6dfae;color:#163a32}
+#films .tool67[aria-pressed=true],#films .tool67:hover{background:#e1f6ed;color:#086356}
+.clip69:focus-within{outline:2px solid #f5deac;outline-offset:3px}
+.queue69{display:grid;gap:16px}
+.side69{gap:16px}
+.side69+.side69{padding-top:16px;border-top:1px solid #ffffff21}
+.side69 .picture{width:40%;flex:none;aspect-ratio:1.56}
+#films .side69 h3{font-size:clamp(16px,1.4vw,19px);margin:4px 0}
+#films :is(.side69,.tile69) .view67{position:absolute;inset:0;padding:0;min-height:0;overflow:visible;width:100%;height:100%;font-size:0;background:transparent;z-index:1}
+#films :is(.side69,.tile69) .view67 svg{display:none}
+#films :is(.side69,.tile69) .actions67{gap:0}
+#films :is(.side69,.tile69) .tool67{font-size:13px;min-height:36px;padding:0 8px;color:#a9ebd9;background:transparent;margin-left:-8px}
+#films :is(.side69,.tile69) .tool67[aria-pressed=true]{color:#ffc6cb}
+.studio69 .more69{font-size:29px;margin:44px 0 22px}
+.grid69{display:grid;gap:26px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile69 .caption69{padding-top:14px}
+#films .tile69 h3{margin-bottom:0}
+.studio69 #pagination,.studio69 #films .empty{color:#c6e5de}
+@media(max-width:920px){
+.stage69{display:block}.queue69{margin-top:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.side69{display:block}.side69+.side69{border:0;padding:0}.side69 .picture{width:100%;aspect-ratio:16/9;margin-bottom:12px}
+.grid69{gap:16px}.title69{gap:20px}
+}
+@media(max-width:700px){
+.studio69 #videoTools69.controls69{width:100%;gap:8px;display:flex;flex-direction:row}
+#noi-dung .controls69 .search{flex:1;min-width:0;padding:0 10px;gap:6px}
+#noi-dung #videoTools69.controls69 select{font-size:14px;padding:0 8px}
+.studio69 #heading{margin:20px 0 12px}
+.spot69{border-radius:16px}
+.spot69 .caption69{padding:16px}
+#films .spot69 h3{font-size:18px;margin:10px 0 14px}
+#films .spot69 .actions67{gap:8px}
+#films .spot69 :is(.view67,.tool67){font-size:13px;padding:0 11px}
+.queue69,.grid69{grid-template-columns:1fr;gap:12px}
+.side69,.tile69{display:flex;gap:12px;align-items:center}
+.side69+.side69,.tile69+.tile69{padding-top:12px;border-top:1px solid #ffffff21}
+:is(.side69,.tile69) .picture{width:38%;flex:none;aspect-ratio:1.34;margin:0;border-radius:11px}
+.tile69 .caption69{padding:0}
+#films :is(.side69,.tile69) h3{font-size:16px;margin:4px 0}
+.clip69 .disc{width:32px;height:32px}
+#films :is(.side69,.tile69) .tool67{min-height:40px}
+.studio69 .more69{font-size:24px;margin-top:28px}
+:is(.side69,.tile69) .latest69{font-size:10px;padding:3px 7px;}
+}
+#noi-dung .studio69 h2.more69,#noi-dung #films .clip69 h3{color:white}
+#noi-dung #videoTools69 .search:focus-within{background:#103a3a;border-color:#aedbd1}
+#videoTools69{scroll-margin-top:115px}
+#noi-dung #videoTools69 select{width:auto;flex:none}
+#noi-dung #videoTools69 .search{display:flex;align-items:center;min-width:0}
+@media(max-width:700px){#noi-dung #videoTools69.controls69{display:flex;flex-flow:row nowrap}#noi-dung #videoTools69 .search{width:0;flex:1 1 0}}
+
+#films .muted{flex-wrap:wrap}
+#films .spot69 .view67::after{border-radius:inherit}
+@media(min-width:921px){
+.queue69:has(>:nth-child(3)){align-self:stretch;grid-template-rows:repeat(3,1fr)}
+.side69 .picture{width:43%;aspect-ratio:16/9}
+#films .side69 h3{-webkit-line-clamp:3}
+}

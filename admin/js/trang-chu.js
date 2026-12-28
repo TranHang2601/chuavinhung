@@ -61,7 +61,7 @@
  const spec={
   events:['Lịch hoạt động',30,'Trang chủ tự ẩn mục này khi không còn lịch. Hiện tối đa 4 hoạt động từ hôm nay theo giờ Việt Nam.',[['title','Tên hoạt động'],['date','Ngày dương','date'],['time','Giờ (tùy chọn)','time'],['place','Địa điểm (tùy chọn)'],['article','Link bài viết hoặc slug (tùy chọn)','text',1500]]],
   quotes:['Một phút an nhiên',20,'Tối đa 20 câu · Đổi câu mỗi phút.',[]],
-  faq:['Hỏi đáp Phật pháp',5,'Câu hỏi thường gặp do chùa chọn riêng cho trang chủ.',[['question','Câu hỏi','text',180],['answer','Trả lời','textarea',800]]]
+
  };
  function group(k,panel){
   const [title,max,hint,fields]=spec[k],rows=data[k],details=node('details'),summary=node('summary'),body=node('div');
@@ -149,6 +149,7 @@
   left.append(node('h3','Thứ tự hiển thị'),node('p','Kéo ⠿ hoặc bấm mũi tên. Công tắc xanh là đang bật.'),list,button('Khôi phục thứ tự gốc',()=>{data.order=config().order;order();change()}));
   right.append(node('h3','Nội dung trang chủ'),node('p','Mở từng mục để chỉnh sửa.'));
   Object.keys(spec).forEach(k=>group(k,right));
+  right.append(node('h3','Hỏi đáp Phật pháp'),node('p','Trang chủ tự lấy 4 câu hỏi mới nhất đã duyệt, có câu trả lời và đang hiển thị. Chỉnh sửa trong mục Hỏi đáp Phật pháp.'));
   right.append(button('Quản lý logo, banner và tháp →',()=>switchTab('footer')));
   root.replaceChildren(left,right);order();
   $('preview').disabled=false;
@@ -177,6 +178,7 @@
   busy=true;root.inert=true;reset.disabled=save.disabled=true;msg('Đang lưu…');
   try{
    const payload={...data,revision:revision+1};
+   delete payload.faq; // Giữ nguyên dữ liệu câu hỏi trang chủ cũ trong bản ghi.
    // Chặn lưu đè nếu quản trị viên khác vừa cập nhật.
    const result=await ref().transaction(old=>old&&(old.revision||0)!==revision?undefined:{...old,...payload});
    if(!result.committed){msg('Có bản mới. Hủy thay đổi để tải lại trước khi sửa.');return}
