@@ -1,0 +1,72 @@
+.panel68{width:100%;font-size:15px;color:#172b45;line-height:1.5;max-width:1150px;margin:auto}
+.panel68 .box{background:white;padding:28px;border-radius:19px;border:1px solid #dfe6ed;box-shadow:0 4px 14px #20477304}
+.panel68 h2{font-weight:850;font-size:26px;line-height:1.1;letter-spacing:-.6px;border-left:4px solid var(--c);padding-left:12px;margin:0 0 9px}
+.panel68 small,.panel68 .dim{color:#617286;font-size:14px}
+.panel68 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel68 .pill{color:white;background:var(--c);padding:11px 17px;border-radius:10px;font-weight:800}
+.panel68 .tabs{display:flex;gap:4px;background:#f0f4f9;border-radius:12px;padding:4px}
+.panel68 .tabs b{padding:8px 17px;color:#586d84;font-size:14px}
+.panel68 .tabs b.on{color:var(--c);background:white;box-shadow:0 1px 4px #0001;border-radius:9px}
+.panel68 .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+.panel68 .stat{padding:18px 22px;border-radius:14px;background:#f5f8fc;color:#566982;font-weight:700}
+.panel68 .stat:first-child{background:#eaf2ff;color:var(--c)}
+.panel68 .stat strong{font-size:35px;font-weight:850;display:block;line-height:1.3;color:#142f50}
+.panel68 .stat:first-child strong{color:var(--c)}
+.panel68 .bars{position:relative;display:flex;align-items:flex-end;justify-content:space-around;height:215px;background:repeating-linear-gradient(0deg,#e7edf5 0 1px,transparent 1px 25%);margin:24px 0 44px}
+.panel68 .bars div{width:7.2%;position:relative;background:linear-gradient(#75a8ff,#bcd8ff);border-radius:8px 8px 0 0}
+.panel68 .bars div:last-child{background:linear-gradient(#3979f3,#2157cb)}
+.panel68 .bars b,.panel68 .bars span{position:absolute;left:50%;transform:translateX(-50%);font-size:14px}
+.panel68 .bars b{top:-26px}.panel68 .bars span{bottom:-27px;color:#617286}
+.panel68 .filters{border-top:1px solid #eef1f4;display:flex;gap:12px;margin:22px 0 18px;padding-top:22px}
+.panel68 .filters div{padding:11px 14px;border:1px solid #dae3ed;border-radius:10px;color:#435972;font-size:14px}
+.panel68 .filters div:first-child{flex:1;color:#718196}
+.panel68 .book{display:grid;grid-template-columns:2.2fr 1.25fr 1fr .8fr;align-items:center;gap:10px;border-bottom:1px solid #ecf0f3;padding:16px 12px;font-weight:750}
+.panel68 .tag{background:#e2f6ef;color:#087968;border-radius:30px;padding:4px 10px;width:max-content;font-size:13px}
+.panel68 .book.head{background:#f4f7fa;font-size:13px;color:#536881;padding:11px 12px}
+.panel68 .book .name{display:flex;align-items:center;gap:14px}
+.panel68 .mini{width:40px;height:56px;flex:none;border-radius:3px 6px 6px 3px;box-shadow:inset 4px 0 #0002,1px 2px #d8c6a6;outline:1px solid #efce9399;outline-offset:-5px;color:#ffe3a3;display:grid;place-items:center}
+.panel68 .links{display:flex;gap:14px;color:#1768be;font-size:14px}
+.panel68 .links b:last-child{color:#cc3b57}
+.panel68 .end{margin-top:20px;color:#637389;font-size:14px}
+.panel68 .mobile{display:none}
+@media(max-width:640px){
+.panel68 .mobile{display:block}.panel68 .desk,.panel68 .head.book{display:none}
+.panel68 .box{padding:17px 14px;border-radius:14px}.panel68 h2{font-size:21px}
+.panel68 .row{flex-wrap:wrap}.panel68 .tabs{width:100%;justify-content:space-around;margin-top:6px}
+.panel68 .numbers{gap:6px;margin:20px 0}.panel68 .stat{padding:12px 3px;text-align:center;font-size:12px}.panel68 .stat strong{font-size:22px}
+.panel68 .bars{height:175px}.panel68 .bars b,.panel68 .bars span{font-size:12px}
+.panel68 .book{grid-template-columns:1fr auto;padding:15px 0;gap:8px}
+.panel68 .name{grid-column:1/2}.panel68 .book .tag{grid-column:2;grid-row:1;font-size:11px;padding:4px 6px}
+.panel68 .book .name{font-size:14px;gap:8px;padding-right:0}.panel68 .links{justify-self:end}
+.panel68 .pill{padding:9px 11px;font-size:13px}.panel68 .filters{flex-wrap:wrap;margin:15px 0 0;padding-top:15px;gap:7px}
+.panel68 .filters div{font-size:13px;padding:9px 8px}.panel68 .filters div:first-child{flex:1 0 100%}
+}
+
+.panel68{min-width:0;overflow-wrap:anywhere;margin:16px auto}
+.panel68 button,.panel68 select{cursor:pointer;min-height:40px;font-weight:700;color:var(--c);padding:6px 9px;border-radius:9px}
+.panel68 button:hover{background:#e5f4f6;color:#134169}
+.panel68 button:disabled{opacity:.48;cursor:default}
+.panel68 .tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #14304316}
+.panel68 .filters,.panel68 .row{flex-wrap:wrap}
+.panel68 label{display:block;font-weight:750;margin:15px 0}
+.panel68 input,.panel68 textarea,.panel68 select{display:block;width:100%;min-width:0;padding:12px;margin-top:5px;font-size:16px;font-weight:500;border:1px solid #d7e1ed;border-radius:10px;color:#2b415b;background:white}
+.panel68 .filters>*{flex:1;min-width:130px}
+.panel68 .fields{display:grid;grid-template-columns:1.4fr 1fr;gap:0 16px;border-top:1px solid #e2eaf3;margin-top:16px}
+.panel68 .modes{display:flex;gap:6px;margin-top:8px}
+.panel68 .modes button{flex:1;border:1px solid #dae3ed;color:#263857}
+.panel68 .modes [aria-pressed=true]{background:#e6f8f3;border-color:#07806a;color:#086457}
+.panel68 .barwrap{overflow:auto;padding:8px 0}
+.panel68 .bars{height:164px;margin-bottom:32px}
+.panel68 .bars div{max-width:72px;min-height:1px}
+.panel68 .numbers{margin:18px 0}
+.panel68 .stat strong{font-size:clamp(20px,3vw,30px)}
+.panel68 .links{gap:0}.panel68 .links button:last-child{color:#bd2640}
+.panel68 [hidden]{display:none!important}
+.panel68 img{object-fit:cover}
+@media(max-width:640px){.panel68 .fields{grid-template-columns:1fr;gap:0}.panel68 label{margin:8px 0}.panel68 .modes button{padding:8px 3px;font-size:13px}.panel68 .filters input{flex-basis:100%}.panel68 .stat strong{font-size:19px}.panel68 .box{padding:14px 10px}.panel68 .book{grid-template-columns:minmax(0,1fr) auto}.panel68 .tabs button{flex:1}}
+#vh-page .panel68 .box h2{font-weight:800;font-size:clamp(21px,2vw,26px)}
+#vh-page .panel68 .barwrap{padding-top:14px}
+#vh-page .panel68 .barwrap .bars div{border-radius:6px 6px 0 0}
+#vh-page .panel68 .modes [aria-pressed=true]{font-weight:800}
+#vh-page .panel68 .fields label{min-width:0}
+@media(min-width:365px) and (max-width:640px){#vh-page .panel68 .fields{grid-template-columns:1.14fr 1fr;gap:8px}#vh-page .panel68 .fields input,#vh-page .panel68 .fields select{padding:10px 6px}}

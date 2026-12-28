@@ -1,0 +1,49 @@
+/* Bộ chọn dùng chung. Select gốc hỗ trợ bàn phím và trình đọc màn hình. */
+.vh67-picker{display:inline-grid;place-items:center;position:relative;flex:0 0 40px;width:40px;height:40px;border:1px solid #c9e1da;border-radius:50%;background:#eff9f5;color:#07685b}
+.vh67-picker svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vh67-picker svg>*{display:none}
+.vh67-picker[data-mode=light] .night,.vh67-picker[data-mode=dark] .day,.vh67-picker[data-mode=system] .auto{display:block}
+.vh67-picker select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px}
+.vh67-picker:focus-within,.vh67-choice label:focus-within{outline:3px solid #ca973b;outline-offset:2px}
+#home-header .vh67-picker{margin-right:-12px}
+@media(max-width:999px){#home-header .vh67-picker{display:none}}
+#vh-header .vh67-picker select {padding:0!important;opacity:0!important;min-width:0!important;width:100%!important;height:100%!important}
+.vh-signed-in #vh-header #vh-mobile-head{grid-template-columns:auto minmax(0,1fr) auto auto}
+#vh-mobile-head .vh-current p{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:420px){#vh-mobile-head .vh-current small{font-size:10px}#vh-header #vh-mobile-head{gap:5px}#vh-header .vh67-picker{width:36px;height:36px;flex-basis:36px}}
+/* Admin giữ màu chức năng của từng nhóm. Chỉ thay đổi lớp trình bày. */
+html[data-vh-theme=dark]{color-scheme:dark;--panel67:#132c35;--base67:#081a22;--edge67:#2c4a55;--txt67:#e8f4f4;--muted67:#b7cbce;--line:#2c4a55;--label:#c3d6db;--sand:#193842;--mahogany:#ebf6ff}
+html[data-vh-theme=dark] body{background:var(--base67)!important;color:var(--txt67)!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) .vh67-picker {color:#ffda91;background:#143639;border-color:#386360}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#vh-header,#mobile-quick-nav,#admin-sidebar,#admin-sidebar>div,#vh-drawer-head,#vh-drawer-foot,#admin-lock-screen,.av-actions,.av-panels>div,.custom-shadow,.ds-panel,.ds-head,.ds-tools,.ds30 fieldset,.gt-save,.gt-box,.gt-panels,.gt-line,.gt-tabs,.history-stage-item,.cd-card,.h49-card,.h49-actions,#h49-editor>div,#vh-pictures,.vh-logo-slot,.vh-tower-slot,.vh-edit,#vh-fit,#preview50 header,#preview50 footer,dialog,.bg-white,[class*="bg-white/"],table,tbody,tr,td,footer) {background:var(--panel67)!important;color:var(--txt67)!important;border-color:var(--edge67)!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#vh-page,#admin-content) {background:var(--base67)!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(.bg-slate-50,.bg-gray-50,.bg-blue-50,.bg-slate-100,.bg-gray-100,.bg-indigo-50,.bg-amber-50,.bg-emerald-50,.bg-rose-50,.bg-green-50,thead,th,.h49-row,.h55-line,.history-stage-item summary,.av-metrics>*,.av-land,.vh-main-head #welcome-msg,.vh-main-head a,.vh-main-head button,#vh-mobile-head :is(a,button),#vh-drawer-head button,.gt-line button,.h49-row button,.ds30 table button,#vh-pictures button:not([type=submit]),.subtab-btn:not(.active)) {background:#1b3947!important;color:#d7ebff!important;border-color:#385562!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(h1,h2,h3,h4,h5,h6,legend,label,summary,th,td,.vh-current p,.vh-who,#vh-drawer-name,.ds-head strong,.h49-row strong,[class*="text-slate-"],[class*="text-gray-"]) {color:var(--txt67)!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(p,small,.ds-tools span,.vh-current small,.av-land p,.av-brand p,.ds30 table small,#admin-sidebar :is(a,button),#mobile-quick-nav button,#admin-sidebar span,.vh-brand,summary span) {color:var(--muted67)!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(input:not([type=radio],[type=checkbox],[type=color],[type=range],[type=hidden]),textarea,select,option,[contenteditable=true]) {background:#091e26!important;border-color:#45616b!important;color:#f1f7fc!important;caret-color:#8cfbe5}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(input,textarea)::placeholder {color:#96b2bd!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(input,textarea,select,[contenteditable]):focus {outline:2px solid #61cbbd!important;outline-offset:1px}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(.vh-main-head button,#vh-page table button[onclick^=delete],.gt-remove,.h55-line button,[class*="text-rose-"],[class*="text-red-"],#login-msg) {color:#ffa5ad!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(.vh-main-head a,.vh-main-head a i,[class*="text-blue-"],[class*="text-indigo-"],#vh-login #change-login,#vh-login #reset-pass) {color:#9ccaff!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is([class*="text-emerald-"],[class*="text-green-"]) {color:#8be1bd!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is([class*="text-amber-"],[class*="text-orange-"]) {color:#ffda91!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#admin-sidebar .active,#mobile-quick-nav .active,#admin-sidebar button:hover,tr:hover td,.gt-tabs button[aria-selected=true]) {background:#214854!important;color:#a9ffee!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#admin-sidebar .active,#mobile-quick-nav .active) span {color:#a9ffee!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#admin-sidebar,#vh-page,dialog) :is(fieldset,div,section,td,tr,th,summary,header,footer,article)[class*="border-"] {border-color:var(--edge67)!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) #login-submit {background:linear-gradient(115deg,#ffe7aa,#edbd69)!important;color:#132828!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) [contenteditable=true] :is(p,blockquote,li,h2,h3) {color:inherit!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) [contenteditable=true] blockquote {background:#173e44!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#tab-sec-settings>h2,#tab-sec-home>h2,#tab-sec-home>p,#lich-viet,.lv-grid,.wtop,.writer,.w-page,.w-side section,#w-reader article,#w-tools,.vh-tools,.vh-profile-dialog,.vh-profile-dialog>div:first-child,.vh-compose,.vh-profile-fields,.vh-save-row,.vh-profile-tabs,#vh-review-dialog article,#answer-form,.qa-work,#qa-context,.qa-reply,#modal-tag-manager,#preview50,.w-tabs,.w-foot,.w-title,#imagekit-dropzone,#dropzone-loading,.h49-drag,.reg-detail,.reg-confirm,.reg-person,.reg-owner,[class*="bg-gradient-to-"]:not(button)) {background:#122c36!important;color:#e4f0fa!important;border-color:#33515a!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(.lv-info,.lv-bar button,.lv-key,.lv-week,.lv-week span,#lv-days button,.ds-actions button:not(.ds-primary),#btn-edit-footer,.cd-btn,#h49-preview,#h49-reset,#sidebar-role-badge,#maintenance-status-label,.vh-review,.vh-profile-tabs button,#reg-tabs button,.reg-tools button,#reg-nav button,#reg-list button,#reg-tabs button span,#w-preview,#answer-form button:not([type=submit]),.vh-tools button,#w-tools button,.w-tabs button,#preview50 button,.bg-amber-100,.bg-slate-200,.gt-tabs button,#modal-news button[aria-label],.tt-confirm,#own-start) {background:#1b3d4b!important;color:#cae3ff!important;border-color:#315761!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#vh-page section h2+p,#vh-page .ds-head,#vh-page .ds-tools,.gt-save strong,.gt-tabs span,.av-metrics span,#lv-solar,#lv-title,.w-foot,.w-prose,.vh-write,#h49-editor,#h49-editor summary,#vh-pictures,.vh-edit,.cd-card,.h49-card,.h49-row,.h49-actions,#tab-sec-settings,.av-panels,.reg-tools,.reg-person,.reg-owner,.reg-detail,#imagekit-dropzone b,#welcome-msg,#h49-status,.vh-profile-fields,.vh-comp-head strong) {color:#d8e9f2!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#lv-days small,#lv-lunar) {color:#d3bafa!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) #lv-days .lv-mark small {color:#fcd482!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#lv-days button[aria-pressed=true],#lv-days button:hover,.gt-tabs button.active,.gt-tabs button[aria-selected=true],#reg-tabs button[aria-selected=true],.vh-tools button[aria-pressed=true],#w-tools button[aria-pressed=true],.vh-profile-tabs button[aria-pressed=true],.w-tabs button[aria-selected=true]) {background:#275c87!important;color:white!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(.cd-clear,#reg-clear,.remove,.vh-delete,.tt-delete) {color:#ffadb2!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(.w-prose,.vh-write) a {color:#8babff!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#modal-news,.vh-profile-dialog,#answer-form) :is(header,section,aside,div,nav,footer) {border-color:#2c4a55!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#admin-sidebar .tab-btn.active,#admin-sidebar .tab-btn.active span,.tab-btn.active i,#vh-page .gt-tabs button.active span) {color:#9bf5dd!important}
+html[data-vh-theme=dark] body:is(body,#vh67):is(body,#adm67) :is(#vh-page .av-actions button,#vh-page .av-actions a):not([class*=bg-]) {background:#1b3947!important;color:#ace1ef!important}
+html[data-vh-theme=dark] #vh-page :is(#tab-sec-settings>h2,#vh-pictures>h2,.ds-head):after {color:#b7cbce!important}
+html[data-vh-theme=dark] #vh-page .av-land:before {opacity:.12}
+html[data-vh-theme=dark] #admin-lock-screen .av-lock-art {background-color:#173e45;background-blend-mode:multiply}

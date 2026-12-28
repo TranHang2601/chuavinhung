@@ -174,10 +174,11 @@ function openNewsModal() {
             document.getElementById('news-preview-container').classList.add('hidden');
             document.getElementById('wysiwyg-editor').innerHTML = '';
             
-            document.getElementById('modal-news').classList.remove('hidden');writer.start();
+            document.getElementById('modal-news').classList.remove('hidden');writer.start();draft67.open();
         }
 
 function closeNewsModal() {
+            draft67.close();
             document.getElementById('modal-news').classList.add('hidden');
             document.querySelector('#w-reader article').replaceChildren();
         }
@@ -210,7 +211,7 @@ function editNews(key) {
             }
             writer.ed.innerHTML=writer.clean(item.content||'');
 
-            document.getElementById('modal-news').classList.remove('hidden');writer.start();
+            document.getElementById('modal-news').classList.remove('hidden');writer.start();draft67.open();
         }
 
 async function saveNews(e) {
@@ -256,7 +257,7 @@ async function saveNews(e) {
                     await database.ref('news').push(payload);
                     showToast("Thêm bài viết mới thành công!");
                 }
-                closeNewsModal();
+                draft67.close(true);closeNewsModal();
                 loadNews();
             } catch (err) {
                 showToast("Lỗi lưu bài viết: " + err.message, true);

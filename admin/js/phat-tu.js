@@ -88,7 +88,8 @@ async function reloadReg(){
  const seq=++regSeq;
  regCache={};drawReg();
  const data=await Promise.all(Object.keys(regTypes).map(async k=>[k,await fetchRegistrationRecords(k)]));
- if(seq===regSeq){regCache=Object.fromEntries(data);drawReg()}
+ if(seq===regSeq){regCache=Object.fromEntries(data);drawReg();
+ regId('sync68').hidden=currentAdminRole!=='super';}
 }
 
 function regData(r,k){
@@ -166,13 +167,22 @@ async function commitClear(){
  const check=await fetchRegistrationRecords(k);
  if(currentAdminRole!=='super'||k!==regType||JSON.stringify(check.paths)!==JSON.stringify(rows.paths)||JSON.stringify(check)!==JSON.stringify(rows)||String(check.errors)!==String(rows.errors)){
  regBusy=false;showToast('Danh sách đã thay đổi. Hãy kiểm tra lại trước khi xóa.',true);return reloadReg()}
- await removeReg(rows.paths);
+ await removeReg(rows.paths,check);
 }
 
-async function removeReg(paths){
+async function removeReg(paths,regPending68=null){
  regBusy=true;drawReg();
  try{
- await database.ref().update(Object.fromEntries(paths.map(path=>[path,null])));
+ const updates=Object.fromEntries(paths.map(path=>[path,null]));
+ const k=regType,removed=new Set(paths);
+ const latest=regPending68||await fetchRegistrationRecords(k);
+ if(latest.errors.includes(paths[0].split('/').slice(0,-1).join('/'))||!paths.every(p=>latest.paths.includes(p)))throw Error();
+ const keys=await keyed68(k,latest), remaining=new Map();
+ for(const [r,h] of keys)if(h&&!removed.has(r._firebasePath))remaining.set(h,r._firebaseKey);
+ for(const [r,h] of keys)if(h&&removed.has(r._firebasePath)){
+   updates['vh68Index/'+k+'/'+h]=remaining.has(h)?{ok:true,id:remaining.get(h)}:null;
+ }
+ await database.ref().update(updates);
  showToast('Đã xóa phiếu đăng ký.');await updateOverviewPhatTuStats();
  }catch(err){showToast('Không thể xác nhận xóa. Vui lòng kiểm tra lại danh sách và quyền truy cập.',true)}
  finally{regBusy=false;await reloadReg()}
@@ -245,4 +255,23 @@ function exportReg(){
  else sheet('Phiếu đăng ký',['STT','Ngày gửi','Họ và tên','Pháp danh','Điện thoại','Địa chỉ','Ngày sinh','Giới tính','Phát nguyện','Ghi chú'],[9,23,26,22,18,36,17,14,38,34],summary);
  XLSX.writeFile(wb,'Danh_Sach_'+file+'_'+now.toLocaleDateString('sv-SE',vn)+'.xlsx');
  }catch(e){showToast('Không thể tạo tệp Excel. Vui lòng thử lại.',true)}
+}
+
+function keyed68(k,rows){
+ return Promise.all(rows.map(async r=>[r,await registrationKey68(k,extractSenderInfo(r))]));
+}
+async function sync68Index(){
+ if(regBusy||currentAdminRole!=='super')return;
+ regBusy=true;drawReg();regId('sync68').disabled=true;
+ try{
+  const changes={};
+  for(const k of Object.keys(regTypes)){
+   const rows=await fetchRegistrationRecords(k);
+   if(rows.errors.length===3)throw Error();
+   for(const [r,h] of await keyed68(k,rows))if(h)changes['vh68Index/'+k+'/'+h]={ok:true,id:r._firebaseKey};
+  }
+  if(Object.keys(changes).length)await database.ref().update(changes);
+  showToast('Đã đồng bộ '+Object.keys(changes).length+' cặp tên và điện thoại từ các nguồn đọc được.');
+ }catch{showToast('Chưa đồng bộ được. Kiểm tra HTTPS và quyền Firebase.',true)}
+ finally{regBusy=false;regId('sync68').disabled=false;await reloadReg()}
 }

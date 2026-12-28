@@ -35,7 +35,46 @@
         $('retry').hidden=!error;
         notice.querySelector('.return-link').hidden=status==='loading';
     }
+    let approved='';
+    function warnDuplicate(hash){
+        approved=hash;
+        showError($('send-error'),'Danh sách hiện tại đã có phiếu cùng họ tên và số điện thoại người đăng ký. Quý Phật tử vui lòng kiểm tra lại. Chỉ bấm “Vẫn gửi thêm” nếu thực sự cần gửi một phiếu khác.');
+        $('send-error').scrollIntoView({block:'nearest'});
+        return false;
+    }
+    async function submitChecked(record){
+        if(!window.crypto?.subtle){
+            if(!window.confirm('Không thể kiểm tra trùng trên kết nối này. Quý Phật tử vẫn muốn gửi?'))return false;
+            await request(app.dataset.path,record);return true;
+        }
+        const hash=await registrationKey68(key,record.sender||record);
+        if(!review.open||pending!==record||gate!=='open')return false;
+        if(!hash){await request(app.dataset.path,record);return true}
+        const marker='vh68Index/'+key+'/'+hash;
+        if(approved===hash){
+            await request(app.dataset.path,record);
+            return true;
+        }
+        // Ghi phiếu và dấu kiểm tra cùng lúc để tránh hai máy gửi đồng thời.
+        const id='-'+Array.from(crypto.getRandomValues(new Uint8Array(19)),n=>'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz-'[n%64]).join('');
+        const updates={[app.dataset.path+'/'+id]:record,[marker]:{id,ok:true}};
+        const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),18000);
+        try{
+            const result=await fetch(DB+'/.json?print=silent',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates),signal:ctl.signal});
+            if(result.ok)return true;
+            if([401,403].includes(result.status)){
+                try{if(await request(marker+'/ok')===true)return warnDuplicate(hash)}
+                catch(e){
+                    if(![401,403].includes(e.status))throw e;
+                    if(!confirm('Chưa kiểm tra được đăng ký trùng. Quý Phật tử vẫn muốn gửi?'))return false;
+                    await request(app.dataset.path,record);return true;
+                }
+            }
+            throw Error('Chưa gửi được phiếu.');
+        }finally{clearTimeout(timeout)}
+    }
     function gateTo(next) {
+        if(next==='closed')approved='';
         if (next===gate) return;
         const wasOpen=gate==='open';
         gate=next;
@@ -239,7 +278,7 @@
             invalid[0].scrollIntoView({block:'center'});
             return;
         }
-        pending=collect();
+        approved='';busy(false);pending=collect();
         renderSummary($('review-content'),pending);
         $('send-error').hidden=true;
         review.showModal();
@@ -256,7 +295,7 @@
     function busy(on) {
         sending=on;
         for (const id of ['x','edit','confirm','submitBtn']) $(id).disabled=on;
-        $('confirm').querySelector('span').textContent=on?'Đang gửi…':'Xác nhận gửi';
+        $('confirm').querySelector('span').textContent=on?'Đang gửi…':approved?'Vẫn gửi thêm':'Xác nhận gửi';
         setIcon($('confirm'),on?'wait':'right');
         review.setAttribute('aria-busy',String(on));
     }
@@ -277,7 +316,7 @@
                 return;
             }
             checking=false;
-            await request(app.dataset.path,record);
+            if(!await submitChecked(record))return;
             saved=true;
             pending=null;
             renderSummary($('receipt'),record);

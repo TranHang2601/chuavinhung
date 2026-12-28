@@ -2,6 +2,14 @@
 // Điều hướng và chân trang có sẵn trong trang chủ, cập nhật từ các mục công khai của Admin.
 (() => {
     'use strict';
+    // Chỉ dùng mã công khai của Cloudflare Web Analytics, không nhập API key.
+    const webAnalyticsToken='';
+    if(/^[a-f0-9]{32}$/i.test(webAnalyticsToken)&&location.protocol==='https:'&&self===top&&!['localhost','127.0.0.1'].includes(location.hostname)&&!document.querySelector('script[data-cf-beacon]')){
+        const beacon=document.createElement('script');
+        beacon.dataset.cfBeacon=JSON.stringify({token:webAnalyticsToken});
+        beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.async=true;document.head.append(beacon);
+    }
     const homePage=document.documentElement.hasAttribute('data-vh-home');
     const contactPage=document.currentScript.hasAttribute('data-contact');
     const databaseURL = 'https://chuavinhhung-web-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -113,7 +121,7 @@
         ['Trang chủ','index.html'], ['Giới thiệu','gioi-thieu.html'], ['Tin tức & Khóa tu','tin-tuc.html'],
         ['Pháp thoại','video.html'], ['Hỏi đáp','hoi-dap.html'], ['Liên hệ','lien-he.html']
     ].map(([title,url])=>({title,url}));
-    let rows = defaultRows;
+    let rows = defaultRows,customLibrary=false;
     const mq = matchMedia('(min-width:1000px)');
     // Cho menu chiếm một hàng riêng khi không còn đủ chỗ cạnh logo.
     let pendingFrame = 0;
@@ -156,6 +164,9 @@
         paint();
     }
     function drawNav() {
+        if(!customLibrary&&!rows.some(row=>/(^|\/)thu-vien(\.html)?([?#]|$)/.test(row.url))){
+            rows=[...rows,{title:'Thư viện',url:'thu-vien.html'}];
+        }
         const list = byId('nav-items');
         if (list) {
             list.hidden = false;
@@ -344,6 +355,7 @@
     let menuPromise, footerPromise;
     function refresh() {
         if (!menuPromise) menuPromise = readMenu().then(data=>{
+            customLibrary=Object.values(data||{}).some(item=>/(^|\/)thu-vien(\.html)?([?#]|$)/.test(item?.url||''));
             rows=menuRows(data) || defaultRows;
             drawNav();
         }).catch(()=>{ menuPromise=null; });
@@ -365,4 +377,24 @@
         window.addEventListener('online',refresh);
     }
     start();
+})();
+
+// Một lượt cho mỗi trình duyệt mỗi ngày Việt Nam. Không lưu định danh trên máy chủ.
+(()=>{
+ if(self!==top||new URLSearchParams(location.search).has("preview")||['localhost','127.0.0.1'].includes(location.hostname))return;
+ async function count(){
+  const hour=Math.floor(Date.now()/3600000),day=String(Math.floor((hour+7)/24));
+  const key='vh68.visit';
+  try{
+   if(localStorage.getItem(key)===day||document.hidden)return;
+   localStorage.setItem(key,day);
+   const res=await fetch('https://chuavinhhung-web-default-rtdb.asia-southeast1.firebasedatabase.app/vh68Visits/h'+hour+'.json?print=silent',{
+    method:'PUT',keepalive:true,body:JSON.stringify({hour,n:{'.sv':{increment:1}}})
+   });
+   if(!res.ok)throw Error();
+  }catch{try{if(localStorage.getItem(key)===day)localStorage.removeItem(key)}catch{}}
+ }
+ function start(){if(navigator.locks)navigator.locks.request('vh68.visit',count).catch(()=>{});else count()}
+ if(!document.hidden)start();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});
 })();

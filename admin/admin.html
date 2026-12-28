@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="css/cai-dat.css">
 <link rel="stylesheet" href="css/hinh-anh.css?v=47">
 <link rel="stylesheet" href="css/trang-chu.css?v=55">
-</head>
+<link rel="stylesheet" href="css/panel68.css"></head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
     <symbol id="vh-i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
@@ -148,6 +148,9 @@
             <button onclick="switchTab('videos')" id="tab-btn-videos" class="tab-btn w-full px-3.5 py-3 rounded-xl flex items-center space-x-3 transition font-semibold text-xs uppercase tracking-wide text-left">
                 <svg class="vh-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#vh-i-videos"></use></svg><span>Video &amp; pháp thoại</span>
             </button>
+            <button onclick="switchTab('books')" id="tab-btn-books" class="tab-btn w-full px-3.5 py-3 rounded-xl flex items-center space-x-3 transition font-semibold text-xs uppercase tracking-wide text-left">
+                <svg class="vh-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#vh-i-gioithieu"></use></svg><span>Quản lý sách</span>
+            </button>
             <button onclick="switchTab('qa')" id="tab-btn-qa" class="tab-btn w-full px-3.5 py-3 rounded-xl flex items-center space-x-3 transition font-semibold text-xs uppercase tracking-wide text-left">
                 <svg class="vh-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#vh-i-qa"></use></svg><span>Hỏi đáp Phật pháp</span>
             </button>
@@ -214,7 +217,7 @@
             
             <!-- TAB 1: OVERVIEW -->
             <!-- Quản trị • overview -->
-            <section id="tab-sec-overview" class="space-y-5 sm:space-y-6">
+            <section id="tab-sec-books" class="hidden panel68" style="--c:#087969"></section><section id="tab-sec-overview" class="space-y-5 sm:space-y-6">
                 <aside hidden id="liveAdmin"><strong>Đang đồng bộ…</strong><div></div></aside>
                 <div class="av-land"><h2>Tổng quan</h2><p><i class="fa-regular fa-calendar" aria-hidden="true"></i><span id="av-date"></span></p></div>
 <div class="av-metrics">
@@ -281,7 +284,7 @@
                     </div>
                 </div>
             <!-- V32 • Lịch tính tại máy theo giờ Việt Nam, không truy vấn Firebase -->
-                <div id="lich-viet" role="region" aria-label="Lịch âm dương">
+                <div id="stats68" class="panel68" style="--c:#245fea"></div><div id="lich-viet" role="region" aria-label="Lịch âm dương">
                   <div class="lv-info">
                     <h3>Lịch âm dương</h3>
                     <div aria-live="polite">
@@ -569,7 +572,7 @@
                     </div>
 
                     
-<div id="reg-tabs"></div>
+<div id="reg-tabs"></div><button id="sync68" type="button" hidden style="color:#12645e;padding:10px" onclick="sync68Index()">Đồng bộ kiểm tra trùng cho phiếu cũ</button>
 <div class="reg-tools">
 <label><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="reg-search" aria-label="Tìm trong danh sách" placeholder="Tìm tên, pháp danh, điện thoại…" oninput="regPage=1;drawReg()"></label>
 <button onclick="reloadReg()" title="Làm mới" aria-label="Làm mới" id="reg-refresh"><i class="fa-solid fa-rotate"></i></button>
@@ -831,7 +834,7 @@
 <div class="w-title"><label for="news-title">Tiêu đề bài viết</label><textarea id="news-title" required rows="1" oninput="autoGenerateSlug();writer.size()" placeholder="Nhập tiêu đề bài viết…"></textarea></div>
 <div id="w-tools" role="toolbar" aria-label="Định dạng bài viết"></div>
 <div id="wysiwyg-editor" role="textbox" aria-label="Nội dung bài viết" aria-multiline="true" contenteditable="true" class="w-prose" spellcheck="true"></div>
-<div class="w-foot"><span id="w-count"></span><span>Enter để thoát trích dẫn · Shift + Enter để xuống dòng</span></div>
+<div class="w-foot"><span id="w-count"></span><span id="draft-status67" role="status"></span><span>Enter để thoát trích dẫn · Shift + Enter để xuống dòng</span></div>
 </div>
 <aside class="w-side">
 <section><h4><i class="fa-solid fa-sliders"></i> Thiết lập bài viết</h4>
@@ -1158,15 +1161,15 @@
     <script src="js/gioi-thieu.js"></script>
 <script src="js/the-tin.js"></script>
 <script src="js/lien-he.js?v=41"></script>
-<script src="js/tin-tuc.js"></script>
+<script src="js/tin-tuc.js?v=68"></script>
 <script src="js/video.js"></script>
 <script src="js/hoi-dap.js"></script>
 <script src="js/tang-ni.js"></script>
-<script src="js/phat-tu.js"></script>
+<script src="../js/trung68.js"></script><script src="js/phat-tu.js?v=68"></script>
 <script src="js/menu.js"></script>
 <script src="js/tai-khoan.js?v=49"></script>
 <script src="js/danh-sach.js"></script>
-<script src="js/he-thong.js?v=49"></script>
+<script src="js/he-thong.js?v=68"></script>
 <script src="js/hinh-anh.js?v=47"></script>
 <script src="js/anh-du-phong.js"></script>
 <script src="../js/lich-viet.js?v=52"></script>
@@ -1179,5 +1182,6 @@
  <div id="screen50"></div>
  <footer role="status">Đang tải…</footer>
 </dialog>
+<script src="../js/sach67.js"></script><script src="js/bo-sung67.js?v=68"></script><script src="../js/kinh68.js"></script><script src="js/panel68.js"></script>
 </body>
 </html>

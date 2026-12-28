@@ -209,16 +209,23 @@
         const slice=paginate(list,10,draw,'tools');
         if(!list.length)grid.append(make('p','empty',videos.length?'Không tìm thấy video. Hãy thử từ khóa khác.':'Chưa có video.'));
         slice.forEach((v,i)=>{
-            const key=youtube(v.url),card=key?make('button'):link('',v.url);
+            const key=youtube(v.url),card=make('div');
             card.className='film'+(i===0?' lead':'');
-            if(key)card.onclick=()=>play(v,key);
+            
             const pic=photo(window.vhAnhVideo(key,i===0,v.thumbnail,v.image),'');
             const playBtn=make('span','disc');playBtn.append(icon('play'));pic.append(playBtn);
             const copy=make('span','film-copy'),date=stamp(v.created_at);
             const meta=make('span','muted',date?dateFormat.format(date):'Pháp thoại');meta.prepend(icon(date?'calendar':'lotus'));
             copy.append(meta,make('strong','',v.title));
-            const action=make('span',i?'text-link':'btn gold',key?'Xem video':'Mở video');action.append(icon(key?'arrow':'out'));
-            copy.append(action);card.append(pic,copy);grid.append(card);reveal(card);
+            const action=key?make('button','','Xem video'):link('Mở video',v.url);
+            action.className='view67 '+(i?'text-link':'btn gold');
+            action.setAttribute('aria-label',action.textContent+' · '+v.title);
+            if(key)action.onclick=()=>play(v,key);
+            action.append(icon(key?'arrow':'out'));
+            const tools=make('span','actions67');
+            tools.append(action);
+            if(window.save67)tools.append(window.save67('Video',v.title,v.url));
+            copy.append(tools);card.append(pic,copy);grid.append(card);reveal(card);
         });
     }
     id('find').oninput=id('sort').onchange=()=>{page=1;draw()};
