@@ -1,7 +1,6 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const store='vh67.favorites';
 function node(tag,text,cls=''){
  const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;
 }

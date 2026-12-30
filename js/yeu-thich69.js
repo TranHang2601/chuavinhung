@@ -8,7 +8,7 @@ function read(){
  try{const data=JSON.parse(localStorage.getItem(key));return Array.isArray(data)?data.filter(r=>valid(r?.url)):[]}catch{return []}
 }
 function refresh(){
- const a=read().filter(r=>kind(r)!=="book"),n=a.length;count.hidden=!n;count.textContent=n>99?'99+':n;
+ const a=read().filter(r=>["news","video","qa"].includes(kind(r))),n=a.length;count.hidden=!n;count.textContent=n>99?'99+':n;
  heart.setAttribute('aria-label','Góc của tôi · '+n+' mục đã lưu');
  document.querySelectorAll('[data-save69]').forEach(b=>{
   const saved=a.some(r=>r.url===b.dataset.save69);
@@ -20,7 +20,7 @@ function write(rows,quiet=false){
  try{localStorage.setItem(key,JSON.stringify(rows))}catch{if(!quiet)alert('Không lưu được. Hãy kiểm tra bộ nhớ trình duyệt.');return}
  refresh();
 }
-function kind(r){return r.kind||(r.type==='Video'?'video':r.type==='Bài viết'?'news':'book')}
+function kind(r){return r.kind||(r.type==='Video'?'video':r.type==='Bài viết'?'news':null)}
 function img(v){return valid(v)&&v.length<3000?v:''}
 window.saved69={read,write,kind,img};
 window.save67=(type,title,url,extra={})=>{

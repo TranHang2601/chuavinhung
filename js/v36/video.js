@@ -56,10 +56,6 @@
     reveal(document.querySelector('.vh-motto'));
     reveal(document.querySelector('.footer-grid'));
     const fold=s=>text(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ');
-    const slugify=s=>fold(s).replace(/[^a-z0-9 -]/g,'').replace(/[ -]+/g,'-').replace(/^-|-$/g,'');
-    const trimSlug=s=>text(s).replace(/^\/+|\/+$/g,'');
-    const normTag=s=>trimSlug(s)==='tuoi-tre-quy-y'?'tuoi-tre':trimSlug(s);
-    const shortText=(s,n)=>s.length<=n?s:s.slice(0,n).replace(/\s+\S*$/,'').trim()+'…';
     const hidden=row=>row?.hidden===true || text(row?.hidden).toLowerCase()==='true';
     const dateFormat=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'});
     function stamp(v){

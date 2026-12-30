@@ -140,7 +140,7 @@
    });
    const add=button(k==='quotes'?'+ Thêm câu':k==='events'?'+ Thêm hoạt động':'+ Thêm mục',()=>{rows.push({});change();paint();body.querySelector(k==='quotes'?'.h55-line:last-of-type input':'.h49-card:last-of-type :is(input,textarea)').focus()});
    add.disabled=rows.length>=max;body.append(add);
-   if(!rows.length&&['faq','quotes'].includes(k))body.append(node('p','Khi lưu sẽ dùng nội dung mặc định. Muốn ẩn, tắt phần này ở danh sách bố cục.'));
+   if(!rows.length&&k==='quotes')body.append(node('p','Khi lưu sẽ dùng nội dung mặc định. Muốn ẩn, tắt phần này ở danh sách bố cục.'));
   }
   paint();
  }

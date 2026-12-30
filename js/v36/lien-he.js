@@ -55,20 +55,6 @@
     function reveal(el){if(el)reveals?.observe(el);}
     reveal(document.querySelector('.vh-motto'));
     reveal(document.querySelector('.footer-grid'));
-    const fold=s=>text(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ');
-    const slugify=s=>fold(s).replace(/[^a-z0-9 -]/g,'').replace(/[ -]+/g,'-').replace(/^-|-$/g,'');
-    const trimSlug=s=>text(s).replace(/^\/+|\/+$/g,'');
-    const normTag=s=>trimSlug(s)==='tuoi-tre-quy-y'?'tuoi-tre':trimSlug(s);
-    const shortText=(s,n)=>s.length<=n?s:s.slice(0,n).replace(/\s+\S*$/,'').trim()+'…';
-    const hidden=row=>row?.hidden===true || text(row?.hidden).toLowerCase()==='true';
-    const dateFormat=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'});
-    function stamp(v){
-        if(!v||!['string','number'].includes(typeof v))return 0;
-        let t=Number(v);
-        if(!Number.isFinite(t))t=Date.parse(v);
-        if(t>0 && t<1e11)t*=1000;
-        return t>0&&t<=8.64e15?t:0;
-    }
     id('og-url').content=location.href;
     id('og-image').content=new URL('images/ngoichua3.jpg',location.href).href;
     function db(){
@@ -129,7 +115,6 @@
         window.addEventListener('online',fallback);
         setInterval(()=>{if(!document.hidden)fallback()},45000);
     }
-    const items=obj=>Object.values(obj||{}).filter(x=>x&&!hidden(x));
     function external(raw){
         const s=cleanUrl(raw);
         return /^https?:\/\//i.test(s)?s:'';
@@ -148,29 +133,6 @@
         if(pool.length){wrap.append(img);next()}
         return wrap;
     }
-    function modal(name){
-        const dlg=make('dialog','popup');dlg.setAttribute('aria-label',name);
-        const close=make('button','round dismiss');close.setAttribute('aria-label','Đóng');
-        close.type='button';close.append(icon('close'));close.onclick=()=>dlg.close();
-        dlg.append(close);document.body.append(dlg);
-        dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
-        return dlg;
-    }
-    let page=1;
-    function paginate(list,size,render,target){
-        const max=Math.ceil(list.length/size);
-        page=Math.max(1,Math.min(page,max));
-        const nav=id('pagination');nav.hidden=max<2;nav.replaceChildren();
-        for(const step of [-1,1]){
-            const b=make('button','round');b.append(icon(step<0?'prev':'next'));
-            b.disabled=page+step<1||page+step>max;b.setAttribute('aria-label',step<0?'Trang trước':'Trang sau');
-            b.onclick=()=>{page+=step;render();id(target).scrollIntoView({block:'start'})};
-            nav.append(b);
-            if(step<0)nav.append(make('span','','Trang '+page+' / '+max));
-        }
-        return list.slice((page-1)*size,page*size);
-    }
-    function match(value){return fold(id('find').value).split(' ').every(term=>fold(value).includes(term))}
     watch('footer_config',data=>{
         window.refreshContactFooter(data);
         const left=make('section','contact-list'),right=make('section','map-panel');
