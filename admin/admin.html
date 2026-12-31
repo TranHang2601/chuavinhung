@@ -759,8 +759,8 @@
       <input type="text" id="setting-imagekit-auth-url" placeholder="https://ten-worker.ten-tai-khoan.workers.dev" autocomplete="off" spellcheck="false">
       <button class="cd-btn cd-save" onclick="saveImageKitSetting()">Lưu cấu hình</button>
     </div>
-    <p>Chỉ lưu trên trình duyệt này. Dùng địa chỉ HTTPS, không nhập khóa riêng ImageKit.</p>
-    <button class="cd-clear" onclick="clearImageKitSession(); showToast('Đã quên quyền tải ảnh trong tab này.')">Quên quyền tải ảnh trong tab này</button>
+    <p>Đã có sẵn địa chỉ tải ảnh của chùa. Nếu bạn đổi địa chỉ, thay đổi chỉ áp dụng trên trình duyệt này. Không nhập khóa riêng ImageKit.</p>
+    <button class="cd-clear" onclick="clearImageKitSession(); showToast('Đã quên quyền tải ảnh trong tab này.')">Quên mã tải ảnh cũ trong tab này</button>
     <div class="cd-row cd-db">
       <div><h3><svg class="vh-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#vh-i-permissions"/></svg>Firebase Realtime Database</h3><p id="connection-status" role="status"></p></div>
       <button class="cd-btn" onclick="testCloudConnection()">Kiểm tra kết nối</button>
@@ -867,8 +867,10 @@
         
         <div class="space-y-4 text-xs sm:text-sm">
             <div>
-                <label class="block font-bold text-slate-700 uppercase mb-2">Chọn ảnh từ máy tính</label>
-                <input type="file" id="inline-file-input" accept="image/*" class="w-full px-3 sm:px-4 py-3 border border-slate-300 rounded-2xl outline-none bg-slate-50 font-medium text-xs" onchange="processInlineImageFile(event)">
+                <label for="inline-file-input" style="position:relative;display:flex;align-items:center;justify-content:center;gap:10px;background:#eff6ff;border:1px dashed #94b5e8;min-height:62px;border-radius:14px;font-size:15px;color:#1e54ae;font-weight:700;cursor:pointer">
+                    <i class="fa-solid fa-images" aria-hidden="true"></i> Chọn một hoặc nhiều ảnh
+                    <input type="file" id="inline-file-input" multiple aria-label="Chọn một hoặc nhiều ảnh" aria-describedby="inline-quota" accept="image/*" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer" onchange="processInlineImageFile(event)">
+                </label>
             </div>
             <div class="relative text-center border-t border-slate-200 pt-3">
                 <span class="bg-white px-3 text-slate-400 font-bold text-xs uppercase">Hoặc Dán URL Ảnh Có Sẵn</span>
@@ -876,6 +878,9 @@
             <div>
                 <input type="text" id="inline-image-url" placeholder="https://ik.imagekit.io/.../image.webp" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-xs sm:text-sm outline-none bg-slate-50 font-medium"><input type="text" id="w-caption" hidden placeholder="Chú thích ảnh (không bắt buộc)" aria-label="Chú thích ảnh" style="margin-top:12px">
             </div>
+<p id="inline-quota" hidden style="font-size:14px;color:#334155"></p>
+<div id="inline-batch" hidden style="max-height:29dvh;overflow:auto"></div>
+<div id="inline-image-notice" role="status" aria-live="polite" hidden style="padding:12px;border-radius:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere"></div>
 <div class="vh-save-row">
                 <button type="button" onclick="closeInlineImageModal()" class="w-full sm:w-auto px-6 py-3 bg-slate-100 rounded-2xl font-bold uppercase text-xs">Hủy</button>
                 <button type="button" onclick="confirmInsertInlineImage()" class="w-full sm:w-auto px-7 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md shadow-rose-600/20 transition uppercase text-xs">Chèn ảnh</button>
@@ -1163,7 +1168,7 @@
     <script src="js/gioi-thieu.js"></script>
 <script src="js/the-tin.js"></script>
 <script src="js/lien-he.js?v=41"></script>
-<script src="js/tin-tuc.js?v=68"></script>
+<script src="js/tin-tuc.js?v=69.9"></script>
 <script src="js/video.js"></script>
 <script src="js/hoi-dap.js"></script>
 <script src="js/tang-ni.js"></script>
@@ -1171,7 +1176,7 @@
 <script src="js/menu.js"></script>
 <script src="js/tai-khoan.js?v=49"></script>
 <script src="js/danh-sach.js"></script>
-<script src="js/he-thong.js?v=69"></script>
+<script src="js/he-thong.js?v=69.9"></script>
 <script src="js/hinh-anh.js?v=47"></script>
 <script src="js/anh-du-phong.js"></script>
 <script src="../js/lich-viet.js?v=696"></script>

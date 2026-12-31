@@ -44,7 +44,7 @@ let currentAdminRole='';
         let monkCropChanged = false;
 
         // Đặt URL Worker tại đây để dùng chung cho mọi trình duyệt. Chỉ Worker giữ khóa riêng.
-        const IMAGEKIT_DEFAULT_AUTH_URL = '/api/imagekit-auth';
+        const IMAGEKIT_DEFAULT_AUTH_URL = 'https://chuavinhhung-imagekit.chuavinhhung.workers.dev';
         const IMAGEKIT_AUTH_STORAGE = 'vinhhung_imagekit_auth_url';
         let imageKitAccess = null;
         const UPLOAD_VIEW = 'vinhhung_upload_view_v1';
@@ -809,7 +809,11 @@ pinInput.addEventListener('input',quickEnter);
 
         // Tải ảnh. Địa chỉ Worker được đọc từ thiết lập hiện có.
         function getImageKitAuthUrl() {
-            return localStorage.getItem(IMAGEKIT_AUTH_STORAGE) || IMAGEKIT_DEFAULT_AUTH_URL;
+            let saved;
+            try { saved = localStorage.getItem(IMAGEKIT_AUTH_STORAGE)?.trim(); }
+            catch { return IMAGEKIT_DEFAULT_AUTH_URL; }
+            // Giữ địa chỉ riêng đã thiết lập, bỏ qua giá trị mặc định cũ.
+            return saved && saved !== '/api/imagekit-auth' ? saved : IMAGEKIT_DEFAULT_AUTH_URL;
         }
 
         function saveImageKitSetting() {
@@ -832,8 +836,12 @@ pinInput.addEventListener('input',quickEnter);
             if (new URL(getImageKitAuthUrl(), location.href).href !== new URL(value, location.href).href) {
                 clearImageKitSession();
             }
-            localStorage.setItem(IMAGEKIT_AUTH_STORAGE, value);
-            input.value = value;
+            if (value === IMAGEKIT_DEFAULT_AUTH_URL) {
+                localStorage.removeItem(IMAGEKIT_AUTH_STORAGE);
+            } else {
+                localStorage.setItem(IMAGEKIT_AUTH_STORAGE, new URL(value, location.href).href);
+            }
+            input.value = getImageKitAuthUrl();
             showToast("Đã lưu cấu hình ImageKit trên trình duyệt này!");
         }
 
@@ -942,6 +950,8 @@ pinInput.addEventListener('input',quickEnter);
                 }
                 const data = await response.json().catch(() => null);
                 checkContext();
+                const issues={LOGIN_REQUIRED:'Phiên đăng nhập hết hạn. Hãy đăng nhập lại Admin.',NO_UPLOAD:'Tài khoản chưa có quyền tải ảnh.',STAFF_READ:'Không đọc được quyền quản trị trên Firebase.',AUTH_SERVICE:'Không kết nối được dịch vụ xác thực Firebase.'};
+                if(!response.ok && Object.hasOwn(issues,data?.code))throw new ImageKitAuthError(issues[data.code]);
                 if (response.status === 401 && data?.code === 'UPLOAD_TOKEN_REQUIRED') {
                     supported = data.tabSession === true;
                     return null;
@@ -953,12 +963,30 @@ pinInput.addEventListener('input',quickEnter);
                 if (!response.ok || typeof data?.publicKey !== 'string' || !data.publicKey.startsWith('public_') ||
                     typeof data.token !== 'string' || !data.token || typeof data.signature !== 'string' ||
                     !data.signature || !Number.isInteger(data.expire)) {
-                    throw new ImageKitAuthError("Không nhận được chữ ký ImageKit. Kiểm tra URL Worker trong Cài đặt hệ thống.");
+                    const reason = ({
+                        401: 'Worker yêu cầu xác thực. Kiểm tra quyền tải ảnh.',
+                        403: 'Worker từ chối truy cập. Kiểm tra ALLOWED_ORIGIN và quyền tải ảnh.',
+                        404: 'Không tìm thấy đường dẫn ký ảnh.',
+                        405: 'Đường dẫn này không nhận yêu cầu POST.',
+                        429: 'Quá nhiều yêu cầu. Vui lòng thử lại sau.'
+                    })[response.status] || (!response.ok ? 'Worker báo lỗi.' :
+                        !data ? 'Worker không trả về dữ liệu JSON.' : 'Dữ liệu ký ảnh thiếu hoặc sai định dạng.');
+                    throw new ImageKitAuthError(reason + ' (HTTP ' + response.status + ') Kiểm tra Cài đặt hệ thống → Tải ảnh qua ImageKit.');
                 }
                 return data;
             }
 
             checkContext();
+            // Chỉ gửi phiên Firebase tới Worker cố định của chùa.
+            if(endpoint.href===new URL(IMAGEKIT_DEFAULT_AUTH_URL).href){
+                const user=firebase.auth().currentUser;
+                if(!user||user.uid!==account?.uid||leaving)throw new ImageKitAuthError('Hãy đăng nhập lại Admin.');
+                const token=await user.getIdToken();
+                if(firebase.auth().currentUser!==user||leaving)throw new ImageKitAuthError('Phiên đã thay đổi.');
+                const auth=await request(token);
+                if(auth)return auth;
+                // Worker cũ vẫn dùng hộp nhập mã cho tới khi cập nhật.
+            }
             const view = imageKitViewFor(endpoint.href);
             const access = !view && imageKitAccess?.endpoint === endpoint.href && imageKitAccess.until > Date.now()
                 ? imageKitAccess.value : '';
@@ -1316,6 +1344,13 @@ const newsFB65=(()=>{
  return {open,mode,preview};
 })();
 
+const NEWS_IMAGE_MAX=15;
+function newsImageCount(source){
+    if(typeof source==='string'){
+        const t=document.createElement('template');t.innerHTML=source;source=t.content;
+    }
+    return source.querySelectorAll('a[data-img-preview],img:not(a[data-img-preview] img)').length;
+}
 const writer=(()=>{
  const by=id=>document.getElementById(id),ed=by('wysiwyg-editor'),tools=by('w-tools'),form=by('news-form'),page=form.querySelector('.w-page'),root=form.parentElement;
  const peek=document.createElement('div');
@@ -1324,14 +1359,25 @@ const writer=(()=>{
  document.body.append(peek);
  let active=null;
  function dismiss(){peek.hidden=true;active=null}
+ function quickPreviewUrl(src){
+   const url=new URL(src);
+   // Chỉ thu nhỏ đường dẫn ImageKit trực tiếp, giữ nguyên link ký hoặc đã biến đổi.
+   if(url.origin!=='https://ik.imagekit.io'||url.search||url.hash||url.pathname.includes('/tr:'))return src;
+   return src+'?tr=w-360';
+ }
  function showImage(a){
    if(!a||!a.closest('.vh-write,#wysiwyg-editor'))return;
    const src=safe(a.dataset.imgPreview);if(!src)return;
+   if(active===a&&!peek.hidden)return;
    active=a;
    const img=peek.firstChild,caption=a.dataset.caption||a.title||'Ảnh trong bài';
    img.hidden=false;img.alt=caption;
-   img.onerror=()=>{img.hidden=true;peek.lastChild.textContent='Không tải được ảnh xem trước'};
-   peek.lastChild.textContent=caption;img.src=src;peek.hidden=false;
+   img.onerror=()=>{
+     if(active!==a)return;
+     if(img.src!==src){img.src=src;return}
+     img.hidden=true;peek.lastChild.textContent='Không tải được ảnh xem trước';
+   };
+   peek.lastChild.textContent=caption;img.src=quickPreviewUrl(src);peek.hidden=false;
    const r=a.getBoundingClientRect(),w=peek.offsetWidth,h=peek.offsetHeight;
    peek.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2))+'px';
    peek.style.top=Math.max(8,r.top>=h+12?r.top-h-8:Math.min(innerHeight-h-8,r.bottom+8))+'px';
@@ -1408,7 +1454,7 @@ const writer=(()=>{
  }
  function update(){
    const words=ed.textContent.trim().split(/\s+/).filter(Boolean).length;
-   meter.textContent=words+' từ  ·  '+ed.querySelectorAll('img,a[data-img-preview]').length+' ảnh';
+   meter.textContent=words+' từ  ·  '+newsImageCount(ed)+(ed.id==='wysiwyg-editor'?' / '+NEWS_IMAGE_MAX:'')+' ảnh';
  }
  function sync(){
    if(!ed.contains(getSelection().anchorNode))return;
@@ -1425,7 +1471,7 @@ const writer=(()=>{
  }
  function run(op){
    restore();capture();
-   if(op==='image'){insertMedia=insert;by('w-caption').value='';by('w-caption').hidden=false;openInlineImageModal();return}
+   if(op==='image'){inlineNews=ed.id==='wysiwyg-editor';insertMedia=insert;by('w-caption').value='';by('w-caption').hidden=false;openInlineImageModal();return}
    if(op==='facebook'&&ed.id==='wysiwyg-editor'){
      const n=getSelection().anchorNode;
      const a=(n?.nodeType===1?n:n?.parentElement)?.closest('a[href]');
@@ -1468,7 +1514,13 @@ const writer=(()=>{
  ed.addEventListener('paste',e=>{
    e.preventDefault();capture();
    const html=e.clipboardData.getData('text/html'),plain=e.clipboardData.getData('text/plain');
-   if(html)insert(clean(html));else if(plain)document.execCommand('insertText',false,plain);
+   if(html){
+     const safeHtml=clean(html);
+     const extra=newsImageCount(safeHtml);
+     if(ed.id==='wysiwyg-editor' && extra && newsImageCount(ed)+extra>NEWS_IMAGE_MAX)
+        return showToast('Tối đa 15 ảnh trong bài. Hãy giảm số ảnh trước khi dán.',true);
+     insert(safeHtml);
+   }else if(plain)document.execCommand('insertText',false,plain);
    else showToast('Dùng nút Ảnh để tải hình từ máy.',true)
  });
  ed.addEventListener('drop',e=>{e.preventDefault();showToast('Hãy chèn ảnh bằng nút Ảnh trên thanh công cụ.',true)});
@@ -1523,7 +1575,7 @@ const writer=(()=>{
    for(const a of t.content.querySelectorAll('a[data-img-preview]')){
       const src=safe(a.dataset.imgPreview);if(!src)continue;
       const photo=document.createElement('span'),img=document.createElement('img');
-      img.src=src;img.alt=a.dataset.caption||a.title||'Ảnh trong bài';photo.append(img);
+      img.loading='lazy';img.decoding='async';img.src=src;img.alt=a.dataset.caption||a.title||'Ảnh trong bài';photo.append(img);
       if(a.dataset.caption){const c=document.createElement('span');c.className='w-caption';c.textContent=a.dataset.caption;photo.append(c)}
       a.replaceWith(photo)
    }
@@ -1603,39 +1655,147 @@ const writer=(()=>{
  document.getElementById('monk-form').addEventListener('invalid',()=>bioPanel(true),true);
  document.getElementById('vh-review-dialog').addEventListener('close',e=>e.target.querySelector('article').replaceChildren());
 
-function openInlineImageModal() {
-            document.getElementById('inline-image-url').value = '';
+let inlineImageRun = 0, inlineNews=false;
+        function remainingSlots(){
+            return inlineNews?Math.max(0,NEWS_IMAGE_MAX-newsImageCount(writer.ed)):Infinity;
+        }
+        function refreshQuota(){
+            const quota=document.getElementById('inline-quota');
+            quota.hidden=!inlineNews;
+            if(!inlineNews)return;
+            const url=document.getElementById('inline-image-url').value.trim();
+            const left=Math.max(0,remainingSlots()-inlineBatch.length-(writer.safe(url)?1:0));
+            quota.textContent='Tối đa 15 ảnh trong bài · Còn '+left+' chỗ. Ảnh đại diện tính riêng.';
+        }
+        function inlineImageNotice(message, error = false) {
+            const box = document.getElementById('inline-image-notice');
+            box.textContent = message;
+            box.hidden = !message;
+            box.style.color = error ? '#9f1239' : '#065f46';
+            box.style.background = error ? '#fff1f2' : '#ecfdf5';
+            if(message) box.scrollIntoView({block:'nearest'});
+        }
+
+        function inlineImageBusy(busy) {
+            const btn=document.querySelector('#modal-inline-image button[onclick="confirmInsertInlineImage()"]');
+            btn.disabled = busy;
+            btn.textContent = busy ? 'Đang tải ảnh…' : 'CHÈN ẢNH';
+            document.getElementById('inline-image-url').disabled = busy;
+            document.getElementById('inline-file-input').disabled = busy;
+        }
+
+        function openInlineImageModal() {
+            ++inlineImageRun;
+            inlineImageBusy(false);
+            inlineBatch=[];
+            document.getElementById('inline-batch').inert=false;
+            renderInlineBatch();
+            inlineImageNotice('');
+            const input = document.getElementById('inline-image-url');
+            input.value = '';refreshQuota();
+            input.oninput = () => {inlineImageNotice('');refreshQuota()};
             document.getElementById('inline-file-input').value = '';
             document.getElementById('modal-inline-image').classList.remove('hidden');
         }
 
-        function closeInlineImageModal() { document.getElementById('w-caption').hidden=true;
+        function closeInlineImageModal() {
+            ++inlineImageRun;
+            document.getElementById('w-caption').hidden=true;
             document.getElementById('modal-inline-image').classList.add('hidden');
         }
 
-        async function processInlineImageFile(event){
-            const file=event.target.files[0];if(!file)return;
-            const input=document.getElementById('inline-image-url'),btn=document.querySelector('#modal-inline-image button[onclick="confirmInsertInlineImage()"]');
-            const old=btn.textContent;btn.disabled=true;btn.textContent='Đang tải ảnh…';input.disabled=true;input.value='';
-            try{
-                const result=await compressAndConvertToWebP(file,1200,0.82);
-                const src=await uploadToImageKit(result.file);
-                if(event.target.files[0]===file)input.value=src;
-            }catch(err){showToast('Không thể tải ảnh. '+err.message,true)}
-            finally{btn.disabled=false;btn.textContent=old;input.disabled=false;event.target.value=''}
-        }
-
-        function confirmInsertInlineImage() {
-            const url = document.getElementById('inline-image-url').value.trim();
-            if (!url) {
-                showToast("Vui lòng chọn hoặc nhập URL ảnh!", true);
-                return;
+        let inlineBatch=[];
+        function renderInlineBatch(){
+            const list=document.getElementById('inline-batch');
+            list.replaceChildren();
+            document.getElementById('w-caption').hidden=inlineBatch.length>0;
+            for(const [idx,row] of inlineBatch.entries()){
+                const line=document.createElement('div');
+                line.style.cssText='display:flex;gap:6px;align-items:center;min-width:0;margin:7px 0';
+                const label=document.createElement('label');
+                label.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere';
+                label.textContent=(idx+1)+'. '+row.name;
+                const field=document.createElement('input');
+                field.type='text';field.placeholder='Chú thích (tùy chọn)';field.value=row.caption;
+                field.style.cssText='width:100%;padding:8px 10px;font-size:16px;margin:3px 0;border:1px solid #dae2ec;border-radius:9px;background:#f8fafc';
+                field.oninput=()=>row.caption=field.value;
+                label.append(field);
+                const remove=document.createElement('button');
+                remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Bỏ ảnh '+(idx+1));
+                remove.style.cssText='color:#be123c;width:44px;height:44px;font-size:22px';
+                remove.onclick=()=>{inlineBatch.splice(idx,1);renderInlineBatch();inlineImageNotice('')};
+                line.append(label,remove);list.append(line);
             }
-            const src=writer.safe(url);
-            if(!src)return showToast('Hãy nhập liên kết ảnh http hoặc https hợp lệ.',true);
-            const caption=regEsc(document.getElementById('w-caption').value.trim());
-            closeInlineImageModal();
-            insertMedia('<a href="'+regEsc(src)+'" data-img-preview="'+regEsc(src)+'" data-caption="'+caption+'" contenteditable="false" tabindex="0">'+(caption?'Ảnh · '+caption:'Xem ảnh')+'</a>&nbsp;');
+            list.hidden=!inlineBatch.length;refreshQuota();
+            const btn=document.querySelector('#modal-inline-image .vh-save-row button:last-child');
+            btn.textContent=inlineBatch.length?'Chèn '+inlineBatch.length+' ảnh':'Chèn ảnh';
+        }
+        async function processInlineImageFile(event){
+            const files=Array.from(event.target.files);
+            if(!files.length)return;
+            const slots=remainingSlots()-inlineBatch.length-(writer.safe(document.getElementById('inline-image-url').value.trim())?1:0);
+            if(files.length>slots){
+                event.target.value='';
+                return inlineImageNotice(slots>0?'Chỉ còn '+slots+' chỗ. Hãy chọn lại tối đa '+slots+' ảnh. Chưa tải nhóm vừa chọn.':'Đã đủ 15 ảnh. Hãy bỏ bớt ảnh trước khi thêm.',true);
+            }
+            const run=++inlineImageRun;
+            const input=document.getElementById('inline-image-url');
+            const list=document.getElementById('inline-batch');
+            const caption=document.getElementById('w-caption');
+            const errors=[],added=[];
+            inlineImageBusy(true);
+            list.inert=true;
+            try{
+                for(const [i,file] of files.entries()){
+                    inlineImageNotice('Đang xử lý ảnh '+(i+1)+' / '+files.length+' · '+file.name);
+                    try{
+                        const result=await compressAndConvertToWebP(file,1200,0.82);
+                        if(run!==inlineImageRun)return;
+                        const src=await uploadToImageKit(result.file);
+                        if(run!==inlineImageRun)return;
+                        added.push({src,name:file.name,caption:''});
+                    }catch(err){
+                        if(run!==inlineImageRun)return;
+                        errors.push(file.name+' — '+err.message);
+                        if(err instanceof ImageKitAuthError)break;
+                    }
+                }
+                if(added.length){
+                    if(!inlineBatch.length && writer.safe(input.value.trim())){
+                        inlineBatch.push({src:writer.safe(input.value.trim()),caption:caption.value,name:'Ảnh đã chọn'});
+                        input.value='';caption.value='';
+                    }
+                    if(files.length===1&&!inlineBatch.length){
+                        input.value=added[0].src;
+                    }else{
+                        if(!inlineBatch.length)added[0].caption=caption.value;
+                        caption.value='';input.value='';inlineBatch.push(...added);
+                    }
+                }
+                inlineImageNotice('Đã tải '+added.length+'/'+files.length+' ảnh. '+(errors.length?
+                    errors.slice(0,2).join(' · ')+' Có thể chọn lại tệp bị lỗi hoặc dán URL.':'Bấm Chèn ảnh để thêm vào bài.'),!!errors.length);
+            }finally{
+                if(run===inlineImageRun){
+                    list.inert=false;inlineImageBusy(false);event.target.value='';renderInlineBatch();
+                }
+            }
+        }
+        function confirmInsertInlineImage() {
+            const input=document.getElementById('inline-image-url');
+            if(input.disabled)return;
+            const rows=[...inlineBatch],url=input.value.trim();
+            if(url){
+                const src=writer.safe(url);
+                if(!src)return inlineImageNotice('Hãy nhập liên kết ảnh HTTP hoặc HTTPS hợp lệ.',true);
+                rows.push({src,caption:rows.length?'':document.getElementById('w-caption').value});
+            }
+            if(!rows.length)return inlineImageNotice('Vui lòng chọn ảnh hoặc dán URL ảnh.',true);
+            if(rows.length>remainingSlots())return inlineImageNotice('Tối đa 15 ảnh trong nội dung. Hãy bỏ bớt ảnh hoặc URL.',true);
+            const html=rows.map(row=>{
+                const src=regEsc(row.src),caption=regEsc(row.caption.trim());
+                return '<a href="'+src+'" data-img-preview="'+src+'" data-caption="'+caption+'" contenteditable="false" tabindex="0">'+(caption?'Ảnh · '+caption:'Xem ảnh')+'</a>&nbsp;';
+            }).join(' ');
+            closeInlineImageModal();insertMedia(html);
         }
 
         function openFacebookEmbedModal() {

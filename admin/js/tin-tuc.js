@@ -224,6 +224,9 @@ async function saveNews(e) {
             const tag = category === 'thong-bao' ? document.getElementById('news-tag').value : 'tin-tuc';
             const image = document.getElementById('news-input-image').value.trim();
             const content=writer.clean(writer.ed.innerHTML);
+            const previous=key?newsImageCount(writer.clean(newsData[key]?.content||'')):0;
+            if(newsImageCount(content)>Math.max(NEWS_IMAGE_MAX,previous))
+                return showToast('Nội dung bài viết chỉ được thêm tối đa 15 ảnh. Vui lòng bỏ bớt ảnh.',true);
             if(currentAdminRole==='viewer')return showToast('Tài khoản này chỉ được xem.',true);
             if(!title||!slug)return showToast('Vui lòng nhập tiêu đề và đường dẫn bài viết.',true);
             if(!writer.ed.textContent.trim()&&!writer.ed.querySelector('img,iframe,a[data-img-preview]'))return showToast('Vui lòng nhập nội dung bài viết.',true);
