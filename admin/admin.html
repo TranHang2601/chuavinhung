@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="css/cai-dat.css">
 <link rel="stylesheet" href="css/hinh-anh.css?v=47">
 <link rel="stylesheet" href="css/trang-chu.css?v=55">
-<link rel="stylesheet" href="css/panel68.css?v=697"><link rel="stylesheet" href="css/xem70.css?v=70"></head>
+<link rel="stylesheet" href="css/panel68.css?v=697"><link rel="stylesheet" href="css/xem70.css?v=70b"></head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
     <symbol id="vh-i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
@@ -934,33 +934,16 @@
               <h4>Ảnh bìa video <span aria-hidden="true">*</span></h4>
               <div class="vc-modes">
                 <button type="button" data-vc="youtube">YouTube</button>
-                <button type="button" data-vc="image">Chọn ảnh</button>
-                <button type="button" data-vc="time">Theo thời gian</button>
+                <button type="button" data-vc="image">Ảnh từ thiết bị</button>
               </div>
               <div data-pane="youtube">
                 <button type="button" onclick="autoExtractYoutubeThumb()">Lấy bìa từ YouTube</button>
               </div>
-              <div data-pane="time" hidden>
-                <div class="vc-clock">
-                  <label>Phút<input type="number" id="vc-min" min="0" step="1" value="0" inputmode="numeric"></label>
-                  <label>Giây<input type="number" id="vc-sec" min="0" max="59" step="1" value="0" inputmode="numeric"></label>
-                  <button type="button" id="vc-seek">Xem mốc này</button>
-                </div>
-                <div id="vc-player"></div>
-                <p id="vc-tip">Mở mốc trên YouTube, tạm dừng rồi dán ảnh chụp bằng Ctrl + V hoặc chọn ảnh bên dưới.</p>
-                <label class="vc-file">Chọn video gốc để lấy khung hình<input id="vc-file" type="file" accept="video/*"></label>
-                <div id="vc-local" hidden>
-                  <video id="vc-video" controls playsinline muted></video>
-                  <button type="button" id="vc-grab">Dùng khung hình này</button>
-                  <button type="button" id="vc-release">Bỏ tệp video</button>
-                </div>
-              </div>
-              <div id="vc-images" hidden>
+              <div data-pane="image" hidden>
                 <label class="vc-file">Chọn ảnh từ thiết bị<input id="vc-upload" accept="image/*" type="file"></label>
                 <p>Hoặc dán ảnh bằng Ctrl + V trên máy tính.</p>
               </div>
-              <label for="video-thumbnail">Đường dẫn ảnh bìa</label>
-              <input type="url" id="video-thumbnail" placeholder="https://…" autocomplete="off" oninput="previewVideoThumb(this.value.trim())">
+              <input type="hidden" id="video-thumbnail">
               <div id="video-thumb-preview-wrap" class="hidden"><img id="video-thumb-preview-img" alt="Xem trước ảnh bìa video"></div>
               <p id="vc-status" role="status" aria-live="polite"></p>
             </section>
@@ -1192,7 +1175,7 @@
 <script src="js/the-tin.js"></script>
 <script src="js/lien-he.js?v=41"></script>
 <script src="js/tin-tuc.js?v=70"></script>
-<script src="js/video.js?v=70"></script>
+<script src="js/video.js?v=70b"></script>
 <script src="js/hoi-dap.js"></script>
 <script src="js/tang-ni.js"></script>
 <script src="../js/trung68.js"></script><script src="js/phat-tu.js?v=68"></script>

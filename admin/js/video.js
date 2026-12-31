@@ -109,34 +109,26 @@ function extractYoutubeId(raw) {
         } catch { return ''; }
     }
 const vc70=(()=>{
- const $=id=>document.getElementById(id), root=$('vc70'),thumb=$('video-thumbnail'),url=$('video-url'),video=$('vc-video'),button=$('video-form').querySelector('[type=submit]');
- let mode='youtube',blob='',run=0,busy=false,automatic=false;
+ const $=id=>document.getElementById(id), root=$('vc70'),thumb=$('video-thumbnail'),url=$('video-url'),button=$('video-form').querySelector('[type=submit]');
+ let run=0,busy=false,automatic=false;
  function note(value,error=false){
     const el=$('vc-status');el.dataset.error=String(error);el.textContent=value;
     if(error)el.scrollIntoView({block:'nearest'});
  }
  function wait(value){busy=value;button.disabled=value;root.inert=value}
- function release(){
-   video.pause();video.removeAttribute('src');video.load();$('vc-local').hidden=true;
-   if(blob)URL.revokeObjectURL(blob);blob='';
-   $('vc-file').value='';$('vc-tip').hidden=false;
- }
  function modeTo(name){
-    mode=name;
-    $('vc-min').disabled=$('vc-sec').disabled=mode!=='time';
-    root.querySelectorAll('[data-vc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vc===mode)));
-    root.querySelectorAll('[data-pane]').forEach(el=>el.hidden=el.dataset.pane!==mode);
-    $('vc-images').hidden=mode==='youtube';$('vc-player').replaceChildren();
-    if(mode!=='time')release();
+    root.querySelectorAll('[data-vc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vc===name)));
+    root.querySelectorAll('[data-pane]').forEach(el=>el.hidden=el.dataset.pane!==name);
  }
  function reset(){
     ++run;wait(false);modeTo('youtube');note('');automatic=false;
-    $('vc-min').value=$('vc-sec').value='0';$('vc-upload').value='';
+    $('vc-upload').value='';
     $('video-thumb-preview-img').removeAttribute('src');
     $('video-thumb-preview-wrap').classList.add('hidden');
     $('modal-video').firstElementChild.scrollTop=0;
  }
  function preview(src,auto=false){
+    if(src)modeTo(auto?'youtube':'image');
     automatic=auto;note('');
     const img=$('video-thumb-preview-img'),wrap=$('video-thumb-preview-wrap');
     img.onerror=null;
@@ -156,32 +148,11 @@ const vc70=(()=>{
         preview(thumb.value,true);
     }
  }
- function seek(){
-    const min=$('vc-min').valueAsNumber,sec=$('vc-sec').valueAsNumber;
-    if(!Number.isSafeInteger(min)||min<0||!Number.isInteger(sec)||sec<0||sec>59)return note('Nhập phút từ 0 và giây từ 0 đến 59.',true);
-    const t=min*60+sec;note('');
-    if(blob){
-        if(!Number.isFinite(video.duration)||t>=video.duration)return note('Mốc này nằm ngoài thời lượng video hoặc tệp chưa đọc xong.',true);
-        video.pause();video.currentTime=t;return;
-    }
-    const id=extractYoutubeId(url.value.trim());
-    if(!id)return note('Nhập link YouTube hoặc chọn tệp video gốc.',true);
-    const frame=document.createElement('iframe');
-    frame.title='Xem video tại mốc đã chọn';frame.allowFullscreen=true;
-    frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+t+'&playsinline=1';
-    frame.referrerPolicy='strict-origin-when-cross-origin';
-    const link=document.createElement('a');
-    link.href='https://www.youtube.com/watch?v='+id+'&t='+t+'s';
-    link.target='_blank';link.rel='noopener noreferrer';link.textContent='Mở tại mốc này trên YouTube ↗';
-    $('vc-player').replaceChildren(frame,link);
- }
- async function upload(getFile){
+ async function upload(file){
     if(busy)return;
     const ticket=++run;
     wait(true);note('Đang tạo ảnh bìa…');
     try{
-      const file=await getFile();
-      if(ticket!==run)return;
       const result=await compressAndConvertToWebP(file,1200,0.82);
       if(ticket!==run)return;
       const src=await uploadToImageKit(result.file);
@@ -192,44 +163,18 @@ const vc70=(()=>{
     finally{if(ticket===run)wait(false)}
  }
  root.querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>modeTo(b.dataset.vc));
- $('vc-seek').onclick=seek;
- $('vc-release').onclick=release;
- $('vc-file').onchange=e=>{
-    const file=e.target.files[0];if(!file)return;
-    release();$('vc-player').replaceChildren();note('');
-    blob=URL.createObjectURL(file);video.src=blob;
-    $('vc-local').hidden=false;$('vc-tip').hidden=true;
-    video.onloadedmetadata=()=>{if(blob)seek()};
- };
- video.onerror=()=>{if(blob)note('Trình duyệt không đọc được video này. Hãy chọn tệp khác hoặc ảnh chụp.',true)};
- video.ontimeupdate=()=>{if(blob&&!video.paused){$('vc-min').value=Math.floor(video.currentTime/60);$('vc-sec').value=Math.floor(video.currentTime%60)}};
- $('vc-grab').onclick=()=>{
-    if(!blob||video.readyState<2||video.seeking)return note('Vui lòng đợi hình ảnh hiện lên.',true);
-    video.pause();
-    upload(async()=>{
-        const c=document.createElement('canvas'),s=Math.min(1,1200/Math.max(video.videoWidth,video.videoHeight));
-        c.width=Math.round(video.videoWidth*s);c.height=Math.round(video.videoHeight*s);
-        c.getContext('2d').drawImage(video,0,0,c.width,c.height);
-        const data=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
-        if(!data)throw Error('Không đọc được khung hình.');
-        return new File([data],'bia-video.png',{type:data.type});
-    });
- };
  $('vc-upload').onchange=e=>{
-    const file=e.target.files[0];e.target.value='';if(file)upload(()=>file);
+    const file=e.target.files[0];e.target.value='';if(file)upload(file);
  };
  document.addEventListener('paste',e=>{
     if($('modal-video').classList.contains('hidden')||busy)return;
     const file=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith('image/'));
-    if(file){e.preventDefault();upload(()=>file)}
+    if(file){e.preventDefault();modeTo('image');upload(file)}
  });
- url.addEventListener('input',()=>$('vc-player').replaceChildren());
  return {reset,preview,youtube,note,wait,get busy(){return busy},get run(){return run}};
 })();
 function onVideoUrlChange(){vc70.youtube(false)}
 function autoExtractYoutubeThumb(){vc70.youtube(true)}
-function previewVideoThumb(src){vc70.preview(src)}
-
 function openVideoModal() {
             vc70.reset();
             document.getElementById('video-modal-title').textContent = "Thêm Video Mới";
