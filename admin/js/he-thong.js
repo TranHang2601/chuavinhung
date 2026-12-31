@@ -1112,6 +1112,7 @@ pinInput.addEventListener('input',quickEnter);
                 statusText.textContent = `Đã nén WebP (Tiết kiệm ${webpResult.savedPercent}%). Đang tải lên ImageKit...`;
 
                 const imageUrl = await uploadToImageKit(webpResult.file);
+                document.getElementById('news-error70').textContent='';
                 document.getElementById('news-input-image').value = imageUrl;
                 document.getElementById('news-preview-img').src = imageUrl;
                 document.getElementById('news-preview-container').classList.remove('hidden');
@@ -1128,6 +1129,7 @@ pinInput.addEventListener('input',quickEnter);
         }
 
         function previewDirectUrl(url) {
+            document.getElementById('news-error70').textContent='';
             if (url && url.startsWith('http')) {
                 document.getElementById('news-preview-img').src = url;
                 document.getElementById('news-preview-container').classList.remove('hidden');
@@ -1608,13 +1610,13 @@ const writer=(()=>{
    if(!show){host.querySelector('article').replaceChildren();size();return}
    const url=safe(by('news-input-image').value.trim());
    const title=by('news-title').value.trim()||'Chưa có tiêu đề';
-   host.querySelector('article').innerHTML='<small>'+regEsc(by('news-category').selectedOptions[0]?.text||'')+' · '+regEsc(by('news-date').value.split('-').reverse().join('/'))+'</small><h1>'+regEsc(title)+'</h1>'+(url?'<img src="'+regEsc(url)+'" alt="">':'')+previewBody();
+   host.querySelector('article').innerHTML='<small>'+regEsc(by('news-category').selectedOptions[0]?.text||'')+' · '+regEsc(by('news-date').value.split('-').reverse().join('/'))+'</small><h1>'+regEsc(title.normalize('NFC'))+'</h1>'+(url?'<img src="'+regEsc(url)+'" alt="">':'')+previewBody();
    newsFB65.preview(host.querySelector('article'));
    host.scrollTop=0
  }
  function start(){
    if(root.classList.contains('preview'))preview();
-   reset(ed.innerHTML);panel(false);page.scrollTop=0;form.querySelector('aside').scrollTop=0;
+   by('news-error70').textContent='';reset(ed.innerHTML);panel(false);page.scrollTop=0;form.querySelector('aside').scrollTop=0;
    by('news-file-input').value='';by('news-slug').dataset.manual=by('news-key').value?'1':'';
    by('news-modal-title').textContent=by('news-key').value?'Sửa bài viết':'Viết bài mới';
    if(!by('news-key').value)by('w-count').textContent='0 từ';
@@ -1640,7 +1642,7 @@ const writer=(()=>{
        }else{
           title=document.getElementById('about-arch-title').value;label=document.getElementById('about-arch-badge').value;
        }
-       body.innerHTML='<small>'+regEsc(label)+'</small><h1>'+regEsc(title||box.querySelector('strong').textContent)+'</h1>'+(unit.previewBody()||'<p>Chưa có nội dung.</p>');
+       body.innerHTML='<small>'+regEsc(label)+'</small><h1>'+regEsc((title||box.querySelector('strong').textContent).normalize('NFC'))+'</h1>'+(unit.previewBody()||'<p>Chưa có nội dung.</p>');
        dialog.showModal();body.scrollTop=0
     };
     return unit

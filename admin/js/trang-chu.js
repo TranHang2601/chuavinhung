@@ -59,16 +59,29 @@
  }
  // Mỗi dòng gồm tên trường, nhãn, loại ô nhập và độ dài tối đa.
  const spec={
-  events:['Lịch hoạt động',30,'Trang chủ tự ẩn mục này khi không còn lịch. Hiện tối đa 4 hoạt động từ hôm nay theo giờ Việt Nam.',[['title','Tên hoạt động'],['date','Ngày dương','date'],['time','Giờ (tùy chọn)','time'],['place','Địa điểm (tùy chọn)'],['article','Link bài viết hoặc slug (tùy chọn)','text',1500]]],
+  events:['Lịch hoạt động',30,'Lịch đã qua ngày được ẩn cả ở đây và trên trang chủ. Hiện tối đa 4 hoạt động từ hôm nay theo giờ Việt Nam.',[['title','Tên hoạt động'],['date','Ngày dương','date'],['time','Giờ (tùy chọn)','time'],['place','Địa điểm (tùy chọn)'],['article','Link bài viết hoặc slug (tùy chọn)','text',1500]]],
   quotes:['Một phút an nhiên',20,'Tối đa 20 câu · Đổi câu mỗi phút.',[]],
 
  };
+ let refreshEvents=()=>{};
+ function refreshDay(){if(!busy)refreshEvents()}
+ document.addEventListener('visibilitychange',refreshDay);
+ window.addEventListener('focus',refreshDay);
+ function midnight(){
+   const day=86400000;
+   setTimeout(()=>{refreshDay();midnight()},day-(Date.now()+7*3600000)%day+100);
+ }
+ midnight();
  function group(k,panel){
   const [title,max,hint,fields]=spec[k],rows=data[k],details=node('details'),summary=node('summary'),body=node('div');
   details.append(summary,node('p',hint),body);panel.append(details);
+  let drawnDay;
+  if(k==='events')refreshEvents=()=>{if(drawnDay!==Lich49.today())paint()};
   function paint(){
-   summary.textContent=title+' ('+rows.length+')';body.replaceChildren();
-   rows.forEach((row,i)=>{
+   drawnDay=Lich49.today();
+   const visible=k==='events'?rows.filter(r=>!(Date.parse(r.date)/Lich49.DAY<drawnDay)):rows;
+   summary.textContent=title+' ('+visible.length+')';body.replaceChildren();
+   visible.forEach((row,i)=>{
     // Mỗi câu chiếm một hàng. Số thứ tự tự cập nhật sau khi xóa.
     if(k==='quotes'){
      const line=node('div','','h55-line'),input=node('input'),num=i+1;
@@ -79,12 +92,12 @@
      function validate(){input.setCustomValidity(input.value.trim()?'':'Hãy nhập nội dung câu.')}
      input.oninput=()=>{row.text=input.value.trim().normalize('NFC');validate();change()};
      validate();
-     const remove=button('×',()=>{rows.splice(i,1);change();paint()},'Xóa câu '+num);
+     const remove=button('×',()=>{rows.splice(rows.indexOf(row),1);change();paint()},'Xóa câu '+num);
      line.append(node('span',num+'.'),input,remove);body.append(line);
      return;
     }
     const card=node('div','','h49-card'),head=node('div');
-    head.append(node('strong','Mục '+(i+1)),button('Xóa',()=>{rows.splice(i,1);change();paint()}));
+    head.append(node('strong','Mục '+(i+1)),button('Xóa',()=>{rows.splice(rows.indexOf(row),1);change();paint()}));
     card.append(head);
     for(const [key,name,type='text',limit=120] of fields){
      const label=node('label',name),field=node(type==='textarea'?'textarea':'input');
@@ -132,14 +145,16 @@
        note.textContent='Âm lịch · '+Lich49.lunarLabel(Lich49.lunar(n))+(n<Lich49.today()?' · Đã qua':'');
       }
      }
-     if(type==='date'){field.min='2000-01-01';field.max='2050-12-31'}
+     if(type==='date'){field.min=new Date(drawnDay*Lich49.DAY).toISOString().slice(0,10);field.max='2050-12-31'}
      field.oninput=()=>{row[key]=field.value.trim();check();change()};check();
      label.append(field,note);card.append(label);
     }
-    body.append(card);
+    if(!editable('home'))card.inert=true;body.append(card);
    });
    const add=button(k==='quotes'?'+ Thêm câu':k==='events'?'+ Thêm hoạt động':'+ Thêm mục',()=>{rows.push({});change();paint();body.querySelector(k==='quotes'?'.h55-line:last-of-type input':'.h49-card:last-of-type :is(input,textarea)').focus()});
-   add.disabled=rows.length>=max;body.append(add);
+   add.disabled=!editable('home')||visible.length>=max;
+   if(k==='events'&&!visible.length)body.append(node('p','Chưa có hoạt động sắp tới.'));
+   body.append(add);
    if(!rows.length&&k==='quotes')body.append(node('p','Khi lưu sẽ dùng nội dung mặc định. Muốn ẩn, tắt phần này ở danh sách bố cục.'));
   }
   paint();

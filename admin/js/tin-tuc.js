@@ -1,3 +1,39 @@
+function newsCover70(body){
+    const first=body.querySelector('a[data-img-preview],img');
+    return writer.safe(first?.dataset.imgPreview||first?.getAttribute('src')||'');
+}
+function legacyNewsCover(item){
+    if(item.image)return item.image;
+    const t=document.createElement('template');
+    t.innerHTML=item.content||'';
+    return newsCover70(t.content)||'../images/ngoichua1.jpg';
+}
+function firstNewsCover(){
+    const src=newsCover70(writer.ed);
+    if(!src)return newsError70('Chưa có ảnh trong nội dung. Hãy chọn tệp hoặc dán URL ảnh.');
+    document.getElementById('news-input-image').value=src;
+    previewDirectUrl(src);
+    document.getElementById('news-input-image').dispatchEvent(new Event('change',{bubbles:true}));
+}
+function newsError70(message){
+    if(document.querySelector('#modal-news .writer.preview'))writer.preview();
+    writer.panel(true);
+    const error=document.getElementById('news-error70');
+    error.textContent=message;
+    document.getElementById('imagekit-dropzone').focus({preventScroll:true});
+    error.scrollIntoView({block:'center'});
+}
+function validCover70(src){
+    if(!writer.safe(src))return Promise.resolve(false);
+    return new Promise(resolve=>{
+        const img=new Image();
+        const done=ok=>{clearTimeout(timer);img.onload=img.onerror=null;resolve(ok)};
+        const timer=setTimeout(()=>done(false),12000);
+        img.onload=()=>done(img.naturalWidth>0);
+        img.onerror=()=>done(false);
+        img.src=src;
+    });
+}
 /* Chùa Vĩnh Hưng • Quản trị tin-tuc • Các hàm dùng chung dữ liệu và quyền trong he-thong.js. */
 async function loadNews() {
             try {
@@ -30,7 +66,7 @@ function renderOverviewRecentNews() {
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 bg-slate-50/80 rounded-2xl border border-slate-200/70 hover:bg-slate-100 transition shadow-xs">
                         <div class="flex items-center space-x-3 sm:space-x-4 overflow-hidden min-w-0">
                             <div class="w-16 h-14 sm:w-24 sm:h-20 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-200 flex-shrink-0 shadow-sm">
-                                <img src="${regEsc(item.image || 'https://placehold.co/150x120/f1f5f9/64748b?text=News')}" alt="Thumb" class="w-full h-full object-cover">
+                                <img src="${regEsc(legacyNewsCover(item))}" alt="Thumb" class="w-full h-full object-cover">
                             </div>
                             <div class="overflow-hidden space-y-1 sm:space-y-1.5 min-w-0">
                                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -109,7 +145,7 @@ function renderNewsTable() {
                         <td class="py-3.5 px-4 text-center font-mono text-slate-400 text-xs">${actualIndex}</td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="w-16 h-12 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mx-auto shadow-sm">
-                                <img src="${regEsc(item.image || 'https://placehold.co/150x100/f1f5f9/64748b?text=News')}" alt="Ảnh" class="w-full h-full object-cover">
+                                <img src="${regEsc(legacyNewsCover(item))}" alt="Ảnh" class="w-full h-full object-cover">
                             </div>
                         </td>
                         <td class="py-3.5 px-4">
@@ -224,6 +260,7 @@ async function saveNews(e) {
             const tag = category === 'thong-bao' ? document.getElementById('news-tag').value : 'tin-tuc';
             const image = document.getElementById('news-input-image').value.trim();
             const content=writer.clean(writer.ed.innerHTML);
+            if(!image)return newsError70('Cần chọn ảnh bìa trước khi lưu bài.');
             const previous=key?newsImageCount(writer.clean(newsData[key]?.content||'')):0;
             if(newsImageCount(content)>Math.max(NEWS_IMAGE_MAX,previous))
                 return showToast('Nội dung bài viết chỉ được thêm tối đa 15 ảnh. Vui lòng bỏ bớt ảnh.',true);
@@ -233,6 +270,15 @@ async function saveNews(e) {
             if(!document.getElementById('dropzone-loading').classList.contains('hidden'))return showToast('Vui lòng chờ ảnh tải xong.',true);
             const button=document.getElementById('w-save');
             if(button.disabled)return;
+            button.disabled=true;
+            const form=document.getElementById('news-form');
+            const snapshot=()=>JSON.stringify([writer.ed.innerHTML,...Array.from(form.elements,el=>el.value)]);
+            const initial=snapshot();
+            const ready=await validCover70(image);
+            button.disabled=false;
+            if(document.getElementById('modal-news').classList.contains('hidden')||document.getElementById('news-key').value!==key)return;
+            if(initial!==snapshot())return showToast('Bài viết vừa thay đổi. Hãy bấm Lưu bài lần nữa.',true);
+            if(image!==document.getElementById('news-input-image').value.trim()||!ready)return newsError70('Ảnh bìa chưa tải được. Kiểm tra đường dẫn hoặc chọn ảnh khác.');
             button.disabled=true;
 
             let timestamp = Date.now();

@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="css/cai-dat.css">
 <link rel="stylesheet" href="css/hinh-anh.css?v=47">
 <link rel="stylesheet" href="css/trang-chu.css?v=55">
-<link rel="stylesheet" href="css/panel68.css?v=697"></head>
+<link rel="stylesheet" href="css/panel68.css?v=697"><link rel="stylesheet" href="css/xem70.css?v=70"></head>
 <body class="min-h-screen flex flex-col">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
     <symbol id="vh-i-bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
@@ -846,14 +846,16 @@
 <div id="news-tag-group"><label for="news-tag">Thẻ chủ đề</label><select id="news-tag"></select></div>
 <label for="news-slug">Đường dẫn bài viết</label><input id="news-slug" oninput="this.dataset.manual=this.value?'1':''" placeholder="Tạo tự động theo tiêu đề">
 </section>
-<section><h4><i class="fa-regular fa-image"></i> Ảnh đại diện</h4>
+<section><h4><i class="fa-regular fa-image"></i> Ảnh bìa <span style="color:#be123c">*</span></h4>
 <div id="imagekit-dropzone" tabindex="0" role="button" onkeydown="if(event.target===this && ['Enter',' '].includes(event.key)){event.preventDefault();this.click()}" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="if(event.target!==this.querySelector('input'))document.getElementById('news-file-input').click()">
 <input type="file" hidden id="news-file-input" accept="image/*" onchange="handleFileSelect(event)">
 <div id="dropzone-prompt"><i class="fa-solid fa-cloud-arrow-up"></i><b>Chọn ảnh hoặc kéo thả</b><small>Tự động nén sang WebP</small></div>
 <div id="dropzone-loading" class="hidden"><span id="dropzone-status-text"></span></div>
 </div>
-<div class="w-url"><input id="news-input-image" type="text" aria-label="Đường dẫn ảnh đại diện" placeholder="Hoặc dán liên kết ảnh" oninput="previewDirectUrl(this.value)"><button type="button" title="Xóa ảnh" aria-label="Xóa ảnh" onclick="clearNewsImage()"><i class="fa-regular fa-trash-can"></i></button></div>
-<div id="news-preview-container" class="hidden"><img id="news-preview-img" alt="Ảnh đại diện"></div>
+<div class="w-url"><input id="news-input-image" aria-required="true" aria-describedby="news-error70" type="text" aria-label="Đường dẫn ảnh đại diện" placeholder="Hoặc dán liên kết ảnh" oninput="previewDirectUrl(this.value)"><button type="button" title="Xóa ảnh" aria-label="Xóa ảnh" onclick="clearNewsImage()"><i class="fa-regular fa-trash-can"></i></button></div>
+<button type="button" id="use-first70" onclick="firstNewsCover()">Dùng ảnh đầu trong bài làm bìa</button>
+<p id="news-error70" role="alert"></p>
+<div id="news-preview-container"  class="hidden"><img id="news-preview-img" alt="Ảnh đại diện"></div>
 </section></aside></form>
 <div id="w-reader" hidden><article class="w-prose"></article></div>
 </div></div>
@@ -917,8 +919,8 @@
         <form id="video-form" onsubmit="saveVideo(event)" class="space-y-4 sm:space-y-5 text-xs sm:text-sm">
             <input type="hidden" id="video-key">
             <div>
-                <label class="block font-bold text-slate-700 uppercase mb-2">Tiêu đề video pháp thoại <span class="text-rose-600">*</span></label>
-                <input type="text" id="video-title" required placeholder="Nội dung bài giảng..." class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-sm sm:text-base outline-none bg-slate-50 font-semibold text-slate-800 shadow-inner">
+                <label class="block font-bold text-slate-700 uppercase mb-2">Tiêu đề video <span class="text-rose-600">*</span></label>
+                <input type="text" id="video-title" required placeholder="Nhập tiêu đề video…" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-sm sm:text-base outline-none bg-slate-50 font-semibold text-slate-800 shadow-inner">
             </div>
             <div>
                 <label class="block font-bold text-slate-700 uppercase mb-2">Ngày đăng video <span class="text-rose-600">*</span></label>
@@ -928,19 +930,40 @@
                 <label class="block font-bold text-slate-700 uppercase mb-2">Đường dẫn YouTube (URL) <span class="text-rose-600">*</span></label>
                 <input type="url" id="video-url" required placeholder="https://www.youtube.com/watch?v=..." oninput="onVideoUrlChange(this.value)" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-xs sm:text-sm outline-none bg-slate-50 font-mono text-slate-700 shadow-inner">
             </div>
-            <div>
-                <label class="block font-bold text-slate-700 uppercase mb-2">Ảnh thu nhỏ </label>
-                <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
-                    <input type="url" id="video-thumbnail" placeholder="Tự động lấy từ YouTube hoặc dán URL ảnh..." class="flex-1 px-4 sm:px-5 py-3.5 sm:py-4 border border-slate-300 rounded-2xl text-xs sm:text-sm outline-none bg-slate-50 shadow-inner" oninput="previewVideoThumb(this.value)">
-                    <button type="button" onclick="autoExtractYoutubeThumb()" class="px-5 py-3.5 sm:py-4 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-2xl font-bold transition text-xs whitespace-nowrap shadow-sm">Lấy từ YouTube</button>
+            <section id="vc70">
+              <h4>Ảnh bìa video <span aria-hidden="true">*</span></h4>
+              <div class="vc-modes">
+                <button type="button" data-vc="youtube">YouTube</button>
+                <button type="button" data-vc="image">Chọn ảnh</button>
+                <button type="button" data-vc="time">Theo thời gian</button>
+              </div>
+              <div data-pane="youtube">
+                <button type="button" onclick="autoExtractYoutubeThumb()">Lấy bìa từ YouTube</button>
+              </div>
+              <div data-pane="time" hidden>
+                <div class="vc-clock">
+                  <label>Phút<input type="number" id="vc-min" min="0" step="1" value="0" inputmode="numeric"></label>
+                  <label>Giây<input type="number" id="vc-sec" min="0" max="59" step="1" value="0" inputmode="numeric"></label>
+                  <button type="button" id="vc-seek">Xem mốc này</button>
                 </div>
-            </div>
-            <div id="video-thumb-preview-wrap" class="hidden">
-                <span class="block font-bold text-slate-500 uppercase text-xs mb-2">Xem trước ảnh video:</span>
-                <div class="w-full h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-amber-200 bg-slate-50 shadow-md relative">
-                    <img id="video-thumb-preview-img" alt="Thumbnail preview" class="w-full h-full object-cover">
+                <div id="vc-player"></div>
+                <p id="vc-tip">Mở mốc trên YouTube, tạm dừng rồi dán ảnh chụp bằng Ctrl + V hoặc chọn ảnh bên dưới.</p>
+                <label class="vc-file">Chọn video gốc để lấy khung hình<input id="vc-file" type="file" accept="video/*"></label>
+                <div id="vc-local" hidden>
+                  <video id="vc-video" controls playsinline muted></video>
+                  <button type="button" id="vc-grab">Dùng khung hình này</button>
+                  <button type="button" id="vc-release">Bỏ tệp video</button>
                 </div>
-            </div>
+              </div>
+              <div id="vc-images" hidden>
+                <label class="vc-file">Chọn ảnh từ thiết bị<input id="vc-upload" accept="image/*" type="file"></label>
+                <p>Hoặc dán ảnh bằng Ctrl + V trên máy tính.</p>
+              </div>
+              <label for="video-thumbnail">Đường dẫn ảnh bìa</label>
+              <input type="url" id="video-thumbnail" placeholder="https://…" autocomplete="off" oninput="previewVideoThumb(this.value.trim())">
+              <div id="video-thumb-preview-wrap" class="hidden"><img id="video-thumb-preview-img" alt="Xem trước ảnh bìa video"></div>
+              <p id="vc-status" role="status" aria-live="polite"></p>
+            </section>
 <div class="vh-save-row">
                 <button type="button" onclick="closeVideoModal()" class="w-full sm:w-auto px-6 py-3.5 bg-slate-100 hover:bg-slate-200 rounded-2xl font-bold uppercase text-xs">Hủy</button>
                 <button type="submit" class="w-full sm:w-auto px-7 py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-2xl shadow-md shadow-amber-600/20 transition uppercase text-xs">Lưu Video</button>
@@ -1168,20 +1191,20 @@
     <script src="js/gioi-thieu.js"></script>
 <script src="js/the-tin.js"></script>
 <script src="js/lien-he.js?v=41"></script>
-<script src="js/tin-tuc.js?v=69.9"></script>
-<script src="js/video.js"></script>
+<script src="js/tin-tuc.js?v=70"></script>
+<script src="js/video.js?v=70"></script>
 <script src="js/hoi-dap.js"></script>
 <script src="js/tang-ni.js"></script>
 <script src="../js/trung68.js"></script><script src="js/phat-tu.js?v=68"></script>
 <script src="js/menu.js"></script>
 <script src="js/tai-khoan.js?v=49"></script>
 <script src="js/danh-sach.js"></script>
-<script src="js/he-thong.js?v=69.9"></script>
+<script src="js/he-thong.js?v=70"></script>
 <script src="js/hinh-anh.js?v=47"></script>
 <script src="js/anh-du-phong.js"></script>
 <script src="../js/lich-viet.js?v=696"></script>
 <script src="../js/cau-hinh-49.js?v=697"></script>
-<script defer src="js/trang-chu.js?v=697"></script>
+<script defer src="js/trang-chu.js?v=70"></script>
 <dialog id="preview50" aria-label="Xem trước trang chủ">
  <header><strong>Bản xem trước</strong>
  <div><button aria-pressed="true" data-size="1366">Máy tính</button><button aria-pressed="false" data-size="390">Điện thoại</button></div>
